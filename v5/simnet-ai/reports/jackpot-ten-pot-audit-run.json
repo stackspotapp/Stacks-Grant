@@ -820,7 +820,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c1",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4724
     },
@@ -830,7 +830,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c1",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4724
+    },
+    {
+      "scenario": "1C-jp1c1",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c1",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4724
+    },
+    {
+      "scenario": "1C-jp1c1",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c1",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4724
     },
@@ -840,7 +860,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c2",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4725
     },
@@ -850,7 +870,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c2",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4725
+    },
+    {
+      "scenario": "1C-jp1c2",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c2",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4725
+    },
+    {
+      "scenario": "1C-jp1c2",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c2",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4725
     },
@@ -860,7 +900,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c3",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4726
     },
@@ -870,7 +910,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c3",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4726
+    },
+    {
+      "scenario": "1C-jp1c3",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c3",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4726
+    },
+    {
+      "scenario": "1C-jp1c3",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c3",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4726
     },
@@ -880,7 +940,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c4",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4727
     },
@@ -890,7 +950,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c4",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4727
+    },
+    {
+      "scenario": "1C-jp1c4",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c4",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4727
+    },
+    {
+      "scenario": "1C-jp1c4",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c4",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4727
     },
@@ -900,7 +980,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c5",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4728
     },
@@ -910,7 +990,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c5",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4728
+    },
+    {
+      "scenario": "1C-jp1c5",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c5",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 4633,
+      "stacks": 4728
+    },
+    {
+      "scenario": "1C-jp1c5",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c5",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4728
     },
@@ -920,7 +1020,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c1",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 13033,
       "stacks": 13153
     },
@@ -930,7 +1030,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c1",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 13033,
+      "stacks": 13153
+    },
+    {
+      "scenario": "5C-jp5c1",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c1",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 13033,
+      "stacks": 13153
+    },
+    {
+      "scenario": "5C-jp5c1",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c1",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 13033,
       "stacks": 13153
     },
@@ -940,7 +1060,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c2",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 13033,
       "stacks": 13154
     },
@@ -950,7 +1070,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c2",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 13033,
+      "stacks": 13154
+    },
+    {
+      "scenario": "5C-jp5c2",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c2",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 13033,
+      "stacks": 13154
+    },
+    {
+      "scenario": "5C-jp5c2",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c2",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 13033,
       "stacks": 13154
     },
@@ -960,7 +1100,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c3",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 13033,
       "stacks": 13155
     },
@@ -970,7 +1110,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c3",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 13033,
+      "stacks": 13155
+    },
+    {
+      "scenario": "5C-jp5c3",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c3",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 13033,
+      "stacks": 13155
+    },
+    {
+      "scenario": "5C-jp5c3",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c3",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 13033,
       "stacks": 13155
     },
@@ -980,7 +1140,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c4",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 13033,
       "stacks": 13156
     },
@@ -990,7 +1150,27 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c4",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 13033,
+      "stacks": 13156
+    },
+    {
+      "scenario": "5C-jp5c4",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c4",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 13033,
+      "stacks": 13156
+    },
+    {
+      "scenario": "5C-jp5c4",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c4",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 13033,
       "stacks": 13156
     },
@@ -1000,7 +1180,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp10c1",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 23533,
       "stacks": 23687
     },
@@ -1010,26 +1190,468 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp10c1",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
+      "burn": 23533,
+      "stacks": 23687
+    },
+    {
+      "scenario": "10C-jp10c1",
+      "step": "get-pot-details-winner",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp10c1",
+      "fn": "get-pot-details",
+      "result": "ok",
+      "burn": 23533,
+      "stacks": 23687
+    },
+    {
+      "scenario": "10C-jp10c1",
+      "step": "get-winner-reroll",
+      "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp10c1",
+      "fn": "get-winner",
+      "result": "ok",
       "burn": 23533,
       "stacks": 23687
     }
   ],
   "findings": [
-    "1C jp1c1 claim err u1016",
-    "1C jp1c2 claim err u1016",
-    "1C jp1c3 claim err u1016",
-    "1C jp1c4 claim err u1016",
-    "1C jp1c5 claim err u1016",
-    "5C jp5c1 claim err u1016",
-    "5C jp5c2 claim err u1016",
-    "5C jp5c3 claim err u1016",
-    "5C jp5c4 claim err u1016",
-    "10C jp10c1 claim err u1016",
-    "ten-pot winners=0 pots=10"
+    "WINNER 1C-jp1c1 stored id=0 p1/wallet_3 reroll id=0 p1/wallet_3 same=true",
+    "SBTC 1C-jp1c1 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=0 d=0 claimer extra/wallet_8 sbtc=0 d=0 winner p1/wallet_3 sbtc=0 d=0",
+    "WINNER 1C-jp1c2 stored id=2 p3/wallet_5 reroll id=2 p3/wallet_5 same=true",
+    "SBTC 1C-jp1c2 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=0 d=0 claimer extra/wallet_8 sbtc=0 d=0 winner p3/wallet_5 sbtc=0 d=0",
+    "WINNER 1C-jp1c3 stored id=0 p1/wallet_3 reroll id=0 p1/wallet_3 same=true",
+    "SBTC 1C-jp1c3 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=0 d=0 claimer extra/wallet_8 sbtc=0 d=0 winner p1/wallet_3 sbtc=0 d=0",
+    "WINNER 1C-jp1c4 stored id=0 p1/wallet_3 reroll id=0 p1/wallet_3 same=true",
+    "SBTC 1C-jp1c4 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=0 d=0 claimer extra/wallet_8 sbtc=0 d=0 winner p1/wallet_3 sbtc=0 d=0",
+    "WINNER 1C-jp1c5 stored id=2 p3/wallet_5 reroll id=2 p3/wallet_5 same=true",
+    "SBTC 1C-jp1c5 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=0 d=0 claimer extra/wallet_8 sbtc=0 d=0 winner p3/wallet_5 sbtc=0 d=0",
+    "WINNER 5C-jp5c1 stored id=1 p2/wallet_4 reroll id=1 p2/wallet_4 same=true",
+    "SBTC 5C-jp5c1 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=2370 d=2370 claimer extra/wallet_8 sbtc=677 d=677 winner p2/wallet_4 sbtc=30478 d=30478",
+    "WINNER 5C-jp5c2 stored id=2 p3/wallet_5 reroll id=2 p3/wallet_5 same=true",
+    "SBTC 5C-jp5c2 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=4740 d=2370 claimer extra/wallet_8 sbtc=1354 d=677 winner p3/wallet_5 sbtc=30478 d=30478",
+    "WINNER 5C-jp5c3 stored id=2 p3/wallet_5 reroll id=2 p3/wallet_5 same=true",
+    "SBTC 5C-jp5c3 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=7110 d=2370 claimer extra/wallet_8 sbtc=2031 d=677 winner p3/wallet_5 sbtc=60956 d=30478",
+    "WINNER 5C-jp5c4 stored id=1 p2/wallet_4 reroll id=1 p2/wallet_4 same=true",
+    "SBTC 5C-jp5c4 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=9480 d=2370 claimer extra/wallet_8 sbtc=2708 d=677 winner p2/wallet_4 sbtc=60956 d=30478",
+    "WINNER 10C-jp10c1 stored id=1 p2/wallet_4 reroll id=1 p2/wallet_4 same=true",
+    "SBTC 10C-jp10c1 pot pre=0 post=0 details-reward=0 starter potDeployer/wallet_2 sbtc=14703 d=5223 claimer extra/wallet_8 sbtc=4200 d=1492 winner p2/wallet_4 sbtc=128125 d=67169",
+    "ten-pot winners=10 pots=10"
   ],
-  "winners": [],
-  "payouts": [],
+  "winners": [
+    {
+      "scenario": "1C-jp1c1",
+      "stored": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "reroll": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "same": true
+    },
+    {
+      "scenario": "1C-jp1c2",
+      "stored": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "reroll": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "same": true
+    },
+    {
+      "scenario": "1C-jp1c3",
+      "stored": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "reroll": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "same": true
+    },
+    {
+      "scenario": "1C-jp1c4",
+      "stored": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "reroll": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "same": true
+    },
+    {
+      "scenario": "1C-jp1c5",
+      "stored": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "reroll": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "same": true
+    },
+    {
+      "scenario": "5C-jp5c1",
+      "stored": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "reroll": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "same": true
+    },
+    {
+      "scenario": "5C-jp5c2",
+      "stored": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "reroll": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "same": true
+    },
+    {
+      "scenario": "5C-jp5c3",
+      "stored": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "reroll": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "same": true
+    },
+    {
+      "scenario": "5C-jp5c4",
+      "stored": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "reroll": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "same": true
+    },
+    {
+      "scenario": "10C-jp10c1",
+      "stored": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "reroll": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "same": true
+    }
+  ],
+  "payouts": [
+    {
+      "scenario": "1C-jp1c1",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c1",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "starterSbtc": "0",
+      "claimerSbtc": "0",
+      "winnerSbtc": "0",
+      "starterDelta": "0",
+      "claimerDelta": "0",
+      "winnerDelta": "0"
+    },
+    {
+      "scenario": "1C-jp1c2",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c2",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "starterSbtc": "0",
+      "claimerSbtc": "0",
+      "winnerSbtc": "0",
+      "starterDelta": "0",
+      "claimerDelta": "0",
+      "winnerDelta": "0"
+    },
+    {
+      "scenario": "1C-jp1c3",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c3",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "starterSbtc": "0",
+      "claimerSbtc": "0",
+      "winnerSbtc": "0",
+      "starterDelta": "0",
+      "claimerDelta": "0",
+      "winnerDelta": "0"
+    },
+    {
+      "scenario": "1C-jp1c4",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c4",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "0",
+        "address": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
+        "party": "p1/wallet_3"
+      },
+      "starterSbtc": "0",
+      "claimerSbtc": "0",
+      "winnerSbtc": "0",
+      "starterDelta": "0",
+      "claimerDelta": "0",
+      "winnerDelta": "0"
+    },
+    {
+      "scenario": "1C-jp1c5",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp1c5",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "starterSbtc": "0",
+      "claimerSbtc": "0",
+      "winnerSbtc": "0",
+      "starterDelta": "0",
+      "claimerDelta": "0",
+      "winnerDelta": "0"
+    },
+    {
+      "scenario": "5C-jp5c1",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c1",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "starterSbtc": "2370",
+      "claimerSbtc": "677",
+      "winnerSbtc": "30478",
+      "starterDelta": "2370",
+      "claimerDelta": "677",
+      "winnerDelta": "30478"
+    },
+    {
+      "scenario": "5C-jp5c2",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c2",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "starterSbtc": "4740",
+      "claimerSbtc": "1354",
+      "winnerSbtc": "30478",
+      "starterDelta": "2370",
+      "claimerDelta": "677",
+      "winnerDelta": "30478"
+    },
+    {
+      "scenario": "5C-jp5c3",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c3",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "2",
+        "address": "ST2REHHS5J3CERCRBEPMGH7921Q6PYKAADT7JP2VB",
+        "party": "p3/wallet_5"
+      },
+      "starterSbtc": "7110",
+      "claimerSbtc": "2031",
+      "winnerSbtc": "60956",
+      "starterDelta": "2370",
+      "claimerDelta": "677",
+      "winnerDelta": "30478"
+    },
+    {
+      "scenario": "5C-jp5c4",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp5c4",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "starterSbtc": "9480",
+      "claimerSbtc": "2708",
+      "winnerSbtc": "60956",
+      "starterDelta": "2370",
+      "claimerDelta": "677",
+      "winnerDelta": "30478"
+    },
+    {
+      "scenario": "10C-jp10c1",
+      "pot": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.jp10c1",
+      "potPre": "0",
+      "potPost": "0",
+      "starter": {
+        "id": "pot-starter-address",
+        "address": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+        "party": "potDeployer/wallet_2"
+      },
+      "claimer": {
+        "id": "pot-claimer-address",
+        "address": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
+        "party": "extra/wallet_8"
+      },
+      "winner": {
+        "id": "1",
+        "address": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+        "party": "p2/wallet_4"
+      },
+      "starterSbtc": "14703",
+      "claimerSbtc": "4200",
+      "winnerSbtc": "128125",
+      "starterDelta": "5223",
+      "claimerDelta": "1492",
+      "winnerDelta": "67169"
+    }
+  ],
   "snaps": [
     {
       "label": "pre-boot",
@@ -1263,7 +1885,7 @@
       "label": "1C-jp1c1-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1275,19 +1897,19 @@
           "sbtc": "0"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999100000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
+          "stx": "99998200000000",
           "sbtc": "0"
         },
         "p3": {
-          "stx": "99997000000000",
+          "stx": "99997300000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99991000000000",
           "sbtc": "0"
         },
         "extra": {
@@ -1308,7 +1930,7 @@
       "label": "1C-jp1c2-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1320,19 +1942,19 @@
           "sbtc": "0"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999200000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
+          "stx": "99998400000000",
           "sbtc": "0"
         },
         "p3": {
-          "stx": "99997000000000",
+          "stx": "99997600000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99992000000000",
           "sbtc": "0"
         },
         "extra": {
@@ -1353,7 +1975,7 @@
       "label": "1C-jp1c3-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1365,19 +1987,19 @@
           "sbtc": "0"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999300000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
+          "stx": "99998600000000",
           "sbtc": "0"
         },
         "p3": {
-          "stx": "99997000000000",
+          "stx": "99997900000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99993000000000",
           "sbtc": "0"
         },
         "extra": {
@@ -1398,7 +2020,7 @@
       "label": "1C-jp1c4-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1410,19 +2032,19 @@
           "sbtc": "0"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999400000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
+          "stx": "99998800000000",
           "sbtc": "0"
         },
         "p3": {
-          "stx": "99997000000000",
+          "stx": "99998200000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99994000000000",
           "sbtc": "0"
         },
         "extra": {
@@ -1443,7 +2065,7 @@
       "label": "1C-jp1c5-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1455,19 +2077,19 @@
           "sbtc": "0"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999500000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
+          "stx": "99999000000000",
           "sbtc": "0"
         },
         "p3": {
-          "stx": "99997000000000",
+          "stx": "99998500000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99995000000000",
           "sbtc": "0"
         },
         "extra": {
@@ -1488,7 +2110,7 @@
       "label": "5C-jp5c1-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1497,35 +2119,35 @@
         },
         "potDeployer": {
           "stx": "99999999000000",
-          "sbtc": "0"
+          "sbtc": "2370"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999600000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
-          "sbtc": "0"
+          "stx": "99999200000000",
+          "sbtc": "30478"
         },
         "p3": {
-          "stx": "99997000000000",
+          "stx": "99998800000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99996000000000",
           "sbtc": "0"
         },
         "extra": {
           "stx": "100000000000000",
-          "sbtc": "0"
+          "sbtc": "677"
         },
         "stackspots": {
           "stx": "1000000",
-          "sbtc": "0"
+          "sbtc": "338"
         },
         "fastpool": {
           "stx": "1000000000000",
-          "sbtc": "93499990"
+          "sbtc": "93466127"
         }
       }
     },
@@ -1533,7 +2155,7 @@
       "label": "5C-jp5c2-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1542,35 +2164,35 @@
         },
         "potDeployer": {
           "stx": "99999999000000",
-          "sbtc": "0"
+          "sbtc": "4740"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999700000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
-          "sbtc": "0"
+          "stx": "99999400000000",
+          "sbtc": "30478"
         },
         "p3": {
-          "stx": "99997000000000",
-          "sbtc": "0"
+          "stx": "99999100000000",
+          "sbtc": "30478"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99997000000000",
           "sbtc": "0"
         },
         "extra": {
           "stx": "100000000000000",
-          "sbtc": "0"
+          "sbtc": "1354"
         },
         "stackspots": {
           "stx": "1000000",
-          "sbtc": "0"
+          "sbtc": "676"
         },
         "fastpool": {
           "stx": "1000000000000",
-          "sbtc": "93499990"
+          "sbtc": "93432264"
         }
       }
     },
@@ -1578,7 +2200,7 @@
       "label": "5C-jp5c3-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1587,35 +2209,35 @@
         },
         "potDeployer": {
           "stx": "99999999000000",
-          "sbtc": "0"
+          "sbtc": "7110"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999800000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
-          "sbtc": "0"
+          "stx": "99999600000000",
+          "sbtc": "30478"
         },
         "p3": {
-          "stx": "99997000000000",
-          "sbtc": "0"
+          "stx": "99999400000000",
+          "sbtc": "60956"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99998000000000",
           "sbtc": "0"
         },
         "extra": {
           "stx": "100000000000000",
-          "sbtc": "0"
+          "sbtc": "2031"
         },
         "stackspots": {
           "stx": "1000000",
-          "sbtc": "0"
+          "sbtc": "1014"
         },
         "fastpool": {
           "stx": "1000000000000",
-          "sbtc": "93499990"
+          "sbtc": "93398401"
         }
       }
     },
@@ -1623,7 +2245,7 @@
       "label": "5C-jp5c4-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1632,35 +2254,35 @@
         },
         "potDeployer": {
           "stx": "99999999000000",
-          "sbtc": "0"
+          "sbtc": "9480"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "99999900000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
-          "sbtc": "0"
+          "stx": "99999800000000",
+          "sbtc": "60956"
         },
         "p3": {
-          "stx": "99997000000000",
-          "sbtc": "0"
+          "stx": "99999700000000",
+          "sbtc": "60956"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "99999000000000",
           "sbtc": "0"
         },
         "extra": {
           "stx": "100000000000000",
-          "sbtc": "0"
+          "sbtc": "2708"
         },
         "stackspots": {
           "stx": "1000000",
-          "sbtc": "0"
+          "sbtc": "1352"
         },
         "fastpool": {
           "stx": "1000000000000",
-          "sbtc": "93499990"
+          "sbtc": "93364538"
         }
       }
     },
@@ -1668,7 +2290,7 @@
       "label": "10C-jp10c1-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1677,35 +2299,35 @@
         },
         "potDeployer": {
           "stx": "99999999000000",
-          "sbtc": "0"
+          "sbtc": "14703"
         },
         "p1": {
-          "stx": "99999000000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99998000000000",
-          "sbtc": "0"
+          "stx": "100000000000000",
+          "sbtc": "128125"
         },
         "p3": {
-          "stx": "99997000000000",
-          "sbtc": "0"
+          "stx": "100000000000000",
+          "sbtc": "60956"
         },
         "sponsor": {
-          "stx": "99990000000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "extra": {
           "stx": "100000000000000",
-          "sbtc": "0"
+          "sbtc": "4200"
         },
         "stackspots": {
           "stx": "1000000",
-          "sbtc": "0"
+          "sbtc": "2098"
         },
         "fastpool": {
           "stx": "1000000000000",
-          "sbtc": "178499980"
+          "sbtc": "178289898"
         }
       }
     }

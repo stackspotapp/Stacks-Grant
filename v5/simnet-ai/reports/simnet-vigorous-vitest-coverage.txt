@@ -1,0 +1,74 @@
+
+ RUN  v4.1.11 /mnt/c/users/cryptosmith/Documents/React-Projects/StacksPot/Stacks-Grant/v5/simnet-ai
+
+The Vitest environment clarinet defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+0x0c0000000e116275726e2d626c6f636b2d6865696768740100000000000000000000000000000003056576656e740d000000087072652d696e69740f66756e64696e672d616464726573730a051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce09706f742d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d636f6e7472616374061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0a63726f77642d66756e6409706f742d6379636c6501000000000000000000000000000000010b706f742d69732d696e69740414706f742d6d61782d7061727469636970616e747301000000000000000000000000000000000e706f742d6d696e2d616d6f756e740100000000000000000000000005f5e10008706f742d6e616d650d0000000009706f742d6f776e6572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d7472656173757279061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0a63726f77642d66756e6408706f742d747970650d0000000a63726f77642d66756e640673656e646572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce (crowd-fund:868)
+0x0c0000000e116275726e2d626c6f636b2d6865696768740100000000000000000000000000000003056576656e740d000000087072652d696e69740f66756e64696e672d616464726573730a051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce09706f742d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d636f6e7472616374061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0a63726f77642d66756e6409706f742d6379636c6501000000000000000000000000000000010b706f742d69732d696e69740414706f742d6d61782d7061727469636970616e747301000000000000000000000000000000000e706f742d6d696e2d616d6f756e740100000000000000000000000005f5e10008706f742d6e616d650d0000000009706f742d6f776e6572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d7472656173757279061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0a63726f77642d66756e6408706f742d747970650d0000000a63726f77642d66756e640673656e646572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce (stackspot-pre-init-logs:9)
+0x0c0000000d116275726e2d626c6f636b2d6865696768740100000000000000000000000000000003056576656e740d000000087072652d696e697409706f742d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d636f6e7472616374061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce076a61636b706f7409706f742d6379636c6501000000000000000000000000000000010b706f742d69732d696e69740414706f742d6d61782d7061727469636970616e747301000000000000000000000000000000000e706f742d6d696e2d616d6f756e740100000000000000000000000005f5e10008706f742d6e616d650d0000000009706f742d6f776e6572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d7472656173757279061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce076a61636b706f7408706f742d747970650d000000076a61636b706f740673656e646572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce (jackpot:877)
+0x0c0000000d116275726e2d626c6f636b2d6865696768740100000000000000000000000000000003056576656e740d000000087072652d696e697409706f742d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d636f6e7472616374061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce076a61636b706f7409706f742d6379636c6501000000000000000000000000000000010b706f742d69732d696e69740414706f742d6d61782d7061727469636970616e747301000000000000000000000000000000000e706f742d6d696e2d616d6f756e740100000000000000000000000005f5e10008706f742d6e616d650d0000000009706f742d6f776e6572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d7472656173757279061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce076a61636b706f7408706f742d747970650d000000076a61636b706f740673656e646572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce (stackspot-pre-init-logs:9)
+0x0c0000000e116275726e2d626c6f636b2d6865696768740100000000000000000000000000000003056576656e740d000000087072652d696e69740f66756e64696e672d616464726573730909706f742d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d636f6e7472616374061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0a73657175656e7469616c09706f742d6379636c6501000000000000000000000000000000010b706f742d69732d696e69740414706f742d6d61782d7061727469636970616e747301000000000000000000000000000000000e706f742d6d696e2d616d6f756e740100000000000000000000000005f5e10008706f742d6e616d650d0000000009706f742d6f776e6572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d7472656173757279061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0a73657175656e7469616c08706f742d747970650d0000000a73657175656e7469616c0673656e646572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce (sequential:935)
+0x0c0000000e116275726e2d626c6f636b2d6865696768740100000000000000000000000000000003056576656e740d000000087072652d696e69740f66756e64696e672d616464726573730909706f742d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d636f6e7472616374061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0a73657175656e7469616c09706f742d6379636c6501000000000000000000000000000000010b706f742d69732d696e69740414706f742d6d61782d7061727469636970616e747301000000000000000000000000000000000e706f742d6d696e2d616d6f756e740100000000000000000000000005f5e10008706f742d6e616d650d0000000009706f742d6f776e6572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0c706f742d7472656173757279061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce0a73657175656e7469616c08706f742d747970650d0000000a73657175656e7469616c0673656e646572051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce (stackspot-pre-init-logs:9)
+(some 0x0c00000004056576656e740d000000157365742d706f742d636f6e74726163742d6861736804686173680200000020977674bc0ba8054f659990c664f9b678abc9de367de3b52264c93ea04d513f150573746174650310757064617465642d62792d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce) (stackspots:101)
+(some 0x0c00000004056576656e740d000000157365742d706f742d636f6e74726163742d686173680468617368020000002018572053e8713e2f77c9f7f75e7863c0282e0dd087db0da2b6611381de8356360573746174650310757064617465642d62792d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce) (stackspots:101)
+(some 0x0c00000004056576656e740d000000157365742d706f742d636f6e74726163742d6861736804686173680200000020cf79eb6c6778679e635309cfef1ab3fd9ede8db15115d43d9f751ecc5b93cfe00573746174650310757064617465642d62792d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce) (stackspots:101)
+stdout | tests/StacksPotAccelerationProposal.test.ts > StacksPotAccelerationProposal — 10-cycle campaign > deploys 23 pots at PoX cycle N, claims at cycle N+2, and returns the 500k allocation
+{ auth-id: u1, signer-key: 0x038fd4985f8af0b0a3360ca5bdd2fe7b2a5d25b9727dd93424d092d925c18e6a1d, signer-manager: 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool, topic: "grant-signer-key" } (sim-pox-5:2798)
+{ signer: 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool, signer-key: 0x038fd4985f8af0b0a3360ca5bdd2fe7b2a5d25b9727dd93424d092d925c18e6a1d, topic: "register-signer" } (sim-pox-5:969)
+{ amount-ustx: u1000000000000, first-reward-cycle: u1, num-cycles: u96, signer: 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool, staker: 'STJC2NR4MTAS5F6HS62RJQ5BRPCYA9DD2B3N36X0, topic: "stake", unlock-burn-height: u203700, unlock-cycle: u97 } (sim-pox-5:1082)
+
+stdout | tests/StacksPotAccelerationProposal.test.ts > StacksPotAccelerationProposal — 10-cycle campaign > deploys 23 pots at PoX cycle N, claims at cycle N+2, and returns the 500k allocation
+├── ( burn-height-to-reward-cycle burn-block-height )  sim-pox-5:2921:5
+│   │ ↳ args: u3
+│   └── u0
+└── u0
+
+ ❯ tests/StacksPotAccelerationProposal.test.ts (7 tests | 1 failed) 465ms
+     × deploys 23 pots at PoX cycle N, claims at cycle N+2, and returns the 500k allocation 218ms
+stderr | tests/qa-platform-audit.test.ts > QA + Clarity auditor — platform battery > maps functions, roles, deployments, activation, pots, sponsors, joins, events, and lifecycle
+Error: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.jackpot
+
+stdout | tests/qa-platform-audit.test.ts > QA + Clarity auditor — platform battery > maps functions, roles, deployments, activation, pots, sponsors, joins, events, and lifecycle
+Error: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.jackpot
+
+ ❯ tests/qa-platform-audit.test.ts (1 test | 1 failed) 94ms
+     × maps functions, roles, deployments, activation, pots, sponsors, joins, events, and lifecycle 72ms
+stdout | tests/stackspots-sponsor.test.ts > sponsor-platform stackspots log > prints a sponsor-platform event on stackspots
+(some 0x0c0000000410636f6e74726163742d61646472657373061a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce11737461636b73706f742d73706f6e736f72056576656e740d000000207570646174652d706c6174666f726d2d73706f6e736f722d636f6e7472616374046861736802000000207aa3c703735badb70533caea3cf581b23525b98cb95f6126165eb8291cc4f8b510757064617465642d62792d61646d696e051a6d78de7b0625dfbfc16c3a8a5735f6dc3dc3f2ce) (stackspots:152)
+{ auth-id: u1, signer-key: 0x03a60b505d8006884f55cbd60ab521778c483063ba75c76b4492d4d0be8ee2ff5f, signer-manager: 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool, topic: "grant-signer-key" } (sim-pox-5:2798)
+{ signer: 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool, signer-key: 0x03a60b505d8006884f55cbd60ab521778c483063ba75c76b4492d4d0be8ee2ff5f, topic: "register-signer" } (sim-pox-5:969)
+{ amount-ustx: u1000000000000, first-reward-cycle: u1, num-cycles: u96, signer: 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool, staker: 'ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5, topic: "stake", unlock-burn-height: u203700, unlock-cycle: u97 } (sim-pox-5:1082)
+
+stderr | tests/stackspots-sponsor.test.ts > sponsor-platform stackspots log > prints a sponsor-platform event on stackspots
+Error: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspot-sponsor
+
+stdout | tests/stackspots-sponsor.test.ts > sponsor-platform stackspots log > prints a sponsor-platform event on stackspots
+Error: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspot-sponsor
+
+ ❯ tests/stackspots-sponsor.test.ts (3 tests | 2 failed) 189ms
+     × prints a sponsor-platform event on stackspots 123ms
+     × binds sponsor tickets on pot init and logs them 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/StacksPotAccelerationProposal.test.ts > StacksPotAccelerationProposal — 10-cycle campaign > deploys 23 pots at PoX cycle N, claims at cycle N+2, and returns the 500k allocation
+Unknown Error: Contract deployment runtime error: ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5.c01a00 -> use of undeclared trait <stackspot-pots-trait>
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/qa-platform-audit.test.ts > QA + Clarity auditor — platform battery > maps functions, roles, deployments, activation, pots, sponsors, joins, events, and lifecycle
+Unknown Error: Call contract function error: jackpot::get-pot-is-init() -> Method 'get-pot-is-init' does not exist on contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.jackpot'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/stackspots-sponsor.test.ts > sponsor-platform stackspots log > prints a sponsor-platform event on stackspots
+Unknown Error: Call contract function error: stackspot-sponsor::sponsor-platform(u40000000, u10, (list { label: "pot balance meets reward requirement", required: u100, score: u100, state: true } { label: "participant count meets reward requirement", required: u100, score: u100, state: true } { label: "pot started within reward time window", required: u0, score: u100, state: false })) -> Error calling contract function 'sponsor-platform': Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspot-sponsor: RuntimeCheck(IncorrectArgumentCount(5, 3))
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/stackspots-sponsor.test.ts > sponsor-platform stackspots log > binds sponsor tickets on pot init and logs them
+Unknown Error: Contract deployment runtime error: ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5.jp-ticket -> use of undeclared trait <stackspot-pots-trait>
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 18 passed (21)
+      Tests  4 failed | 76 passed (80)
+   Start at  18:43:15
+   Duration  37.53s (transform 618ms, setup 393ms, import 4.85s, tests 29.63s, environment 1.76s)
+

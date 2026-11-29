@@ -2,14 +2,14 @@
   "summary": {
     "SponsorContracts": "3/3",
     "Jackpot": "SUCCESS",
-    "Sequential": "SUCCESS",
+    "Sequential": "PARTIAL 2/3",
     "Crowdfund": "SUCCESS",
     "SponsorRewards": {
       "s1": 250474,
       "s2": 250774,
       "s3": 0,
       "jackpot": 0,
-      "sequential": 0,
+      "sequential": 5023,
       "crowdfund": 0,
       "funding": 7528
     },
@@ -20,7 +20,7 @@
       },
       "potDeployer": {
         "stx": 99999999700000,
-        "sbtc": 2631
+        "sbtc": 2615
       },
       "lp_wallet7": {
         "stx": 99000000000000,
@@ -60,7 +60,7 @@
       },
       "sequential": {
         "stx": 0,
-        "sbtc": 0
+        "sbtc": 5023
       },
       "crowdfund": {
         "stx": 0,
@@ -68,15 +68,15 @@
       },
       "joiner1": {
         "stx": 100000000000000,
-        "sbtc": 4894
+        "sbtc": 8937
       },
       "joiner2": {
         "stx": 100000000000000,
-        "sbtc": 4622
+        "sbtc": 196
       },
       "joiner3": {
         "stx": 100000000000000,
-        "sbtc": 4622
+        "sbtc": 0
       },
       "joiner4": {
         "stx": 100000000000000,
@@ -88,21 +88,23 @@
       }
     },
     "FailedTransactions": [
+      "[TX 078] Sequential Claim 3 err u1402",
       "[TX 081] Mine to sequential STX unlock / reward-release calculate-rewards @ burn 8833 err u30",
-      "[TX 086] settle-staker-rewards sponsor1 cycle 1 err u1001",
-      "[TX 087] fastpool payout sponsor1 cycle 1 err u1016",
-      "[TX 090] settle-staker-rewards jackpot cycle 2 err u1001",
-      "[TX 091] fastpool payout jackpot cycle 2 err u1016",
-      "[TX 092] settle-staker-rewards crowdfund cycle 2 err u1001",
-      "[TX 093] fastpool payout crowdfund cycle 2 err u1016",
-      "[TX 094] settle-staker-rewards sponsor1 cycle 2 err u1001",
-      "[TX 095] fastpool payout sponsor1 cycle 2 err u1016",
-      "[TX 098] settle-staker-rewards jackpot cycle 3 err u1001",
-      "[TX 099] fastpool payout jackpot cycle 3 err u1016",
-      "[TX 100] settle-staker-rewards crowdfund cycle 3 err u1001",
-      "[TX 101] fastpool payout crowdfund cycle 3 err u1016",
-      "[TX 102] settle-staker-rewards sponsor1 cycle 3 err u1001",
-      "[TX 103] fastpool payout sponsor1 cycle 3 err u1016"
+      "[TX 082] Sequential Claim 3 (unlock retry) err u1402",
+      "[TX 087] settle-staker-rewards sponsor1 cycle 1 err u1001",
+      "[TX 088] fastpool payout sponsor1 cycle 1 err u1016",
+      "[TX 091] settle-staker-rewards jackpot cycle 2 err u1001",
+      "[TX 092] fastpool payout jackpot cycle 2 err u1016",
+      "[TX 093] settle-staker-rewards crowdfund cycle 2 err u1001",
+      "[TX 094] fastpool payout crowdfund cycle 2 err u1016",
+      "[TX 095] settle-staker-rewards sponsor1 cycle 2 err u1001",
+      "[TX 096] fastpool payout sponsor1 cycle 2 err u1016",
+      "[TX 099] settle-staker-rewards jackpot cycle 3 err u1001",
+      "[TX 100] fastpool payout jackpot cycle 3 err u1016",
+      "[TX 101] settle-staker-rewards crowdfund cycle 3 err u1001",
+      "[TX 102] fastpool payout crowdfund cycle 3 err u1016",
+      "[TX 103] settle-staker-rewards sponsor1 cycle 3 err u1001",
+      "[TX 104] fastpool payout sponsor1 cycle 3 err u1016"
     ],
     "Overall": "FAILED",
     "burn": 8833,
@@ -7946,7 +7948,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7986,7 +7988,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8004,7 +8006,7 @@
         },
         "joiner1": {
           "stx": 100000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 100000000,
@@ -8020,7 +8022,7 @@
         },
         "sequential": {
           "stx": -300000000,
-          "sbtc": -5018
+          "sbtc": -230
         }
       }
     },
@@ -8032,7 +8034,7 @@
       "fn": "get-winner",
       "sender": "ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5",
       "params": "",
-      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"0\"}}}}",
+      "result": "{\"type\":\"none\"}",
       "status": "SUCCESS"
     },
     {
@@ -8076,7 +8078,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8116,7 +8118,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8154,7 +8156,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8194,7 +8196,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8249,7 +8251,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8289,7 +8291,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8327,7 +8329,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8367,7 +8369,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8417,7 +8419,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8457,7 +8459,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8495,7 +8497,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8535,7 +8537,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8590,7 +8592,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8630,7 +8632,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8668,7 +8670,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8708,7 +8710,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8758,7 +8760,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8798,7 +8800,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8836,7 +8838,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8876,7 +8878,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -8935,7 +8937,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -8975,7 +8977,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9013,7 +9015,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -9053,7 +9055,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9103,7 +9105,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -9143,7 +9145,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 4788
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9181,7 +9183,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -9221,7 +9223,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 5023
+          "sbtc": 9811
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9280,7 +9282,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -9320,7 +9322,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 5023
+          "sbtc": 9811
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9358,7 +9360,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -9398,7 +9400,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 5023
+          "sbtc": 9811
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9448,7 +9450,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -9488,7 +9490,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 5023
+          "sbtc": 9811
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9526,7 +9528,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -9566,7 +9568,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 5023
+          "sbtc": 9811
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9625,7 +9627,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 106
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -9665,7 +9667,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 5023
+          "sbtc": 9811
         },
         "crowdfund": {
           "stx": 500000000,
@@ -9679,7 +9681,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -9703,11 +9705,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -9753,15 +9755,19 @@
       "delta": {
         "potDeployer": {
           "stx": 0,
-          "sbtc": 351
+          "sbtc": 686
+        },
+        "joiner1": {
+          "stx": 0,
+          "sbtc": 8831
         },
         "joiner2": {
           "stx": 0,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "sequential": {
           "stx": 0,
-          "sbtc": -5023
+          "sbtc": -9811
         }
       }
     },
@@ -9773,7 +9779,7 @@
       "fn": "get-winner",
       "sender": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
       "params": "",
-      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"1\"}}}}",
+      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"0\"}}}}",
       "status": "SUCCESS"
     },
     {
@@ -9793,7 +9799,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -9817,11 +9823,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -9871,7 +9877,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -9895,11 +9901,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -9966,7 +9972,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -9990,11 +9996,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10044,7 +10050,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10068,11 +10074,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10134,7 +10140,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10158,11 +10164,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10212,7 +10218,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10236,11 +10242,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10307,7 +10313,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10331,11 +10337,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10385,7 +10391,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10409,11 +10415,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10475,7 +10481,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10499,11 +10505,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10553,7 +10559,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10577,11 +10583,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10652,7 +10658,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10676,11 +10682,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10730,7 +10736,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10754,11 +10760,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10820,7 +10826,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10844,11 +10850,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10898,7 +10904,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -10922,11 +10928,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -10997,7 +11003,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11021,11 +11027,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -11075,7 +11081,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11099,11 +11105,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -11165,7 +11171,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11189,11 +11195,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -11243,7 +11249,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11267,11 +11273,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -11333,8 +11339,8 @@
       "fn": "claim-pot-reward",
       "sender": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
       "params": "Participant 3 ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
-      "result": "ok",
-      "status": "SUCCESS",
+      "result": "err u1402",
+      "status": "FAILURE",
       "before": {
         "deployer": {
           "stx": 99990000000000,
@@ -11342,7 +11348,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11366,11 +11372,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -11420,7 +11426,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11444,15 +11450,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -11484,27 +11490,14 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
           "sbtc": 0
         }
       },
-      "delta": {
-        "potDeployer": {
-          "stx": 0,
-          "sbtc": 351
-        },
-        "joiner3": {
-          "stx": 0,
-          "sbtc": 4622
-        },
-        "sequential": {
-          "stx": 0,
-          "sbtc": -5023
-        }
-      }
+      "delta": {}
     },
     {
       "n": 79,
@@ -11514,7 +11507,7 @@
       "fn": "get-winner",
       "sender": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
       "params": "",
-      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"2\"}}}}",
+      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"0\"}}}}",
       "status": "SUCCESS"
     },
     {
@@ -11534,7 +11527,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11558,15 +11551,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -11598,7 +11591,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -11612,7 +11605,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11636,15 +11629,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -11676,7 +11669,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -11707,7 +11700,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11731,15 +11724,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -11771,7 +11764,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -11785,7 +11778,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11809,15 +11802,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -11849,7 +11842,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -11860,6 +11853,174 @@
     },
     {
       "n": 82,
+      "phase": "PHASE 5",
+      "title": "Sequential Claim 3 (unlock retry)",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-sequential",
+      "fn": "claim-pot-reward",
+      "sender": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+      "params": "Participant 3 after STX unlock",
+      "result": "err u1402",
+      "status": "FAILURE",
+      "before": {
+        "deployer": {
+          "stx": 99990000000000,
+          "sbtc": 0
+        },
+        "potDeployer": {
+          "stx": 99999999700000,
+          "sbtc": 1057
+        },
+        "lp": {
+          "stx": 99000000000000,
+          "sbtc": 0
+        },
+        "funding": {
+          "stx": 100000000000000,
+          "sbtc": 0
+        },
+        "fastpool": {
+          "stx": 1000000000000,
+          "sbtc": 50733859
+        },
+        "simPox5": {
+          "stx": 0,
+          "sbtc": 39000003
+        },
+        "genesisSponsor": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "joiner1": {
+          "stx": 99999800000000,
+          "sbtc": 8937
+        },
+        "joiner2": {
+          "stx": 99999800000000,
+          "sbtc": 196
+        },
+        "joiner3": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "joiner4": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "joiner5": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "initAdminLate": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "sponsor1": {
+          "stx": 0,
+          "sbtc": 250774
+        },
+        "sponsor2": {
+          "stx": 5000000000,
+          "sbtc": 0
+        },
+        "sponsor3": {
+          "stx": 5000000000,
+          "sbtc": 0
+        },
+        "jackpot": {
+          "stx": 500000000,
+          "sbtc": 0
+        },
+        "sequential": {
+          "stx": 0,
+          "sbtc": 5023
+        },
+        "crowdfund": {
+          "stx": 500000000,
+          "sbtc": 0
+        }
+      },
+      "after": {
+        "deployer": {
+          "stx": 99990000000000,
+          "sbtc": 0
+        },
+        "potDeployer": {
+          "stx": 99999999700000,
+          "sbtc": 1057
+        },
+        "lp": {
+          "stx": 99000000000000,
+          "sbtc": 0
+        },
+        "funding": {
+          "stx": 100000000000000,
+          "sbtc": 0
+        },
+        "fastpool": {
+          "stx": 1000000000000,
+          "sbtc": 50733859
+        },
+        "simPox5": {
+          "stx": 0,
+          "sbtc": 39000003
+        },
+        "genesisSponsor": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "joiner1": {
+          "stx": 99999800000000,
+          "sbtc": 8937
+        },
+        "joiner2": {
+          "stx": 99999800000000,
+          "sbtc": 196
+        },
+        "joiner3": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "joiner4": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "joiner5": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "initAdminLate": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "sponsor1": {
+          "stx": 0,
+          "sbtc": 250774
+        },
+        "sponsor2": {
+          "stx": 5000000000,
+          "sbtc": 0
+        },
+        "sponsor3": {
+          "stx": 5000000000,
+          "sbtc": 0
+        },
+        "jackpot": {
+          "stx": 500000000,
+          "sbtc": 0
+        },
+        "sequential": {
+          "stx": 0,
+          "sbtc": 5023
+        },
+        "crowdfund": {
+          "stx": 500000000,
+          "sbtc": 0
+        }
+      },
+      "delta": {}
+    },
+    {
+      "n": 83,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards jackpot cycle 1",
       "contract": "fastpool",
@@ -11875,7 +12036,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11899,15 +12060,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -11939,7 +12100,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -11953,7 +12114,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -11977,15 +12138,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12017,7 +12178,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12027,7 +12188,7 @@
       "delta": {}
     },
     {
-      "n": 83,
+      "n": 84,
       "phase": "PHASE 5",
       "title": "fastpool payout jackpot cycle 1",
       "contract": "fastpool",
@@ -12043,7 +12204,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12067,15 +12228,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12107,7 +12268,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12121,7 +12282,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12145,15 +12306,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12185,7 +12346,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12204,7 +12365,7 @@
       }
     },
     {
-      "n": 84,
+      "n": 85,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards crowdfund cycle 1",
       "contract": "fastpool",
@@ -12220,7 +12381,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12244,15 +12405,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12284,7 +12445,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12298,7 +12459,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12322,15 +12483,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12362,7 +12523,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12372,7 +12533,7 @@
       "delta": {}
     },
     {
-      "n": 85,
+      "n": 86,
       "phase": "PHASE 5",
       "title": "fastpool payout crowdfund cycle 1",
       "contract": "fastpool",
@@ -12388,7 +12549,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12412,15 +12573,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12452,7 +12613,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12466,7 +12627,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12490,15 +12651,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12530,7 +12691,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12549,7 +12710,7 @@
       }
     },
     {
-      "n": 86,
+      "n": 87,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards sponsor1 cycle 1",
       "contract": "fastpool",
@@ -12565,7 +12726,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12589,15 +12750,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12629,7 +12790,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12643,7 +12804,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12667,15 +12828,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12707,7 +12868,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12717,7 +12878,7 @@
       "delta": {}
     },
     {
-      "n": 87,
+      "n": 88,
       "phase": "PHASE 5",
       "title": "fastpool payout sponsor1 cycle 1",
       "contract": "fastpool",
@@ -12733,7 +12894,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12757,15 +12918,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12797,7 +12958,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12811,7 +12972,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12835,15 +12996,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12875,7 +13036,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12885,7 +13046,7 @@
       "delta": {}
     },
     {
-      "n": 88,
+      "n": 89,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards sponsor2 cycle 1",
       "contract": "fastpool",
@@ -12901,7 +13062,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -12925,15 +13086,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -12965,7 +13126,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -12979,7 +13140,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13003,15 +13164,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13043,7 +13204,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13053,7 +13214,7 @@
       "delta": {}
     },
     {
-      "n": 89,
+      "n": 90,
       "phase": "PHASE 5",
       "title": "fastpool payout sponsor2 cycle 1",
       "contract": "fastpool",
@@ -13069,7 +13230,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13093,15 +13254,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13133,7 +13294,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13147,7 +13308,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13171,15 +13332,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13211,7 +13372,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13230,7 +13391,7 @@
       }
     },
     {
-      "n": 90,
+      "n": 91,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards jackpot cycle 2",
       "contract": "fastpool",
@@ -13246,7 +13407,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13270,15 +13431,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13310,7 +13471,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13324,7 +13485,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13348,15 +13509,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13388,7 +13549,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13398,7 +13559,7 @@
       "delta": {}
     },
     {
-      "n": 91,
+      "n": 92,
       "phase": "PHASE 5",
       "title": "fastpool payout jackpot cycle 2",
       "contract": "fastpool",
@@ -13414,7 +13575,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13438,15 +13599,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13478,7 +13639,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13492,7 +13653,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13516,15 +13677,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13556,7 +13717,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13566,7 +13727,7 @@
       "delta": {}
     },
     {
-      "n": 92,
+      "n": 93,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards crowdfund cycle 2",
       "contract": "fastpool",
@@ -13582,7 +13743,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13606,15 +13767,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13646,7 +13807,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13660,7 +13821,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13684,15 +13845,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13724,7 +13885,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13734,7 +13895,7 @@
       "delta": {}
     },
     {
-      "n": 93,
+      "n": 94,
       "phase": "PHASE 5",
       "title": "fastpool payout crowdfund cycle 2",
       "contract": "fastpool",
@@ -13750,7 +13911,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13774,15 +13935,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13814,7 +13975,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13828,7 +13989,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13852,15 +14013,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13892,7 +14053,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13902,7 +14063,7 @@
       "delta": {}
     },
     {
-      "n": 94,
+      "n": 95,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards sponsor1 cycle 2",
       "contract": "fastpool",
@@ -13918,7 +14079,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -13942,15 +14103,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -13982,7 +14143,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -13996,7 +14157,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14020,15 +14181,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14060,7 +14221,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14070,7 +14231,7 @@
       "delta": {}
     },
     {
-      "n": 95,
+      "n": 96,
       "phase": "PHASE 5",
       "title": "fastpool payout sponsor1 cycle 2",
       "contract": "fastpool",
@@ -14086,7 +14247,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14110,15 +14271,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14150,7 +14311,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14164,7 +14325,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14188,15 +14349,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14228,7 +14389,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14238,7 +14399,7 @@
       "delta": {}
     },
     {
-      "n": 96,
+      "n": 97,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards sponsor2 cycle 2",
       "contract": "fastpool",
@@ -14254,7 +14415,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14278,15 +14439,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14318,7 +14479,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14332,7 +14493,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14356,15 +14517,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14396,7 +14557,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14406,7 +14567,7 @@
       "delta": {}
     },
     {
-      "n": 97,
+      "n": 98,
       "phase": "PHASE 5",
       "title": "fastpool payout sponsor2 cycle 2",
       "contract": "fastpool",
@@ -14422,7 +14583,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14446,15 +14607,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14486,7 +14647,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14500,7 +14661,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14524,15 +14685,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14564,7 +14725,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14583,7 +14744,7 @@
       }
     },
     {
-      "n": 98,
+      "n": 99,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards jackpot cycle 3",
       "contract": "fastpool",
@@ -14599,7 +14760,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14623,15 +14784,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14663,7 +14824,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14677,7 +14838,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14701,15 +14862,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14741,7 +14902,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14751,7 +14912,7 @@
       "delta": {}
     },
     {
-      "n": 99,
+      "n": 100,
       "phase": "PHASE 5",
       "title": "fastpool payout jackpot cycle 3",
       "contract": "fastpool",
@@ -14767,7 +14928,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14791,15 +14952,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14831,7 +14992,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14845,7 +15006,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14869,15 +15030,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14909,7 +15070,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -14919,7 +15080,7 @@
       "delta": {}
     },
     {
-      "n": 100,
+      "n": 101,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards crowdfund cycle 3",
       "contract": "fastpool",
@@ -14935,7 +15096,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -14959,15 +15120,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -14999,7 +15160,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15013,7 +15174,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15037,15 +15198,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15077,7 +15238,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15087,7 +15248,7 @@
       "delta": {}
     },
     {
-      "n": 101,
+      "n": 102,
       "phase": "PHASE 5",
       "title": "fastpool payout crowdfund cycle 3",
       "contract": "fastpool",
@@ -15103,7 +15264,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15127,15 +15288,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15167,7 +15328,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15181,7 +15342,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15205,15 +15366,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15245,7 +15406,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15255,7 +15416,7 @@
       "delta": {}
     },
     {
-      "n": 102,
+      "n": 103,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards sponsor1 cycle 3",
       "contract": "fastpool",
@@ -15271,7 +15432,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15295,15 +15456,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15335,7 +15496,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15349,7 +15510,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15373,15 +15534,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15413,7 +15574,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15423,7 +15584,7 @@
       "delta": {}
     },
     {
-      "n": 103,
+      "n": 104,
       "phase": "PHASE 5",
       "title": "fastpool payout sponsor1 cycle 3",
       "contract": "fastpool",
@@ -15439,7 +15600,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15463,15 +15624,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15503,7 +15664,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15517,7 +15678,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15541,15 +15702,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15581,7 +15742,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15591,7 +15752,7 @@
       "delta": {}
     },
     {
-      "n": 104,
+      "n": 105,
       "phase": "PHASE 5",
       "title": "settle-staker-rewards sponsor2 cycle 3",
       "contract": "fastpool",
@@ -15607,7 +15768,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15631,15 +15792,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15671,7 +15832,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15685,7 +15846,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15709,15 +15870,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15749,7 +15910,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15759,7 +15920,7 @@
       "delta": {}
     },
     {
-      "n": 105,
+      "n": 106,
       "phase": "PHASE 5",
       "title": "fastpool payout sponsor2 cycle 3",
       "contract": "fastpool",
@@ -15775,7 +15936,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15799,15 +15960,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15839,7 +16000,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15853,7 +16014,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15877,15 +16038,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -15917,7 +16078,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -15936,7 +16097,7 @@
       }
     },
     {
-      "n": 106,
+      "n": 107,
       "phase": "PHASE 5",
       "title": "Jackpot claim",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-jackpot",
@@ -15952,7 +16113,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 1057
         },
         "lp": {
           "stx": 99000000000000,
@@ -15976,15 +16137,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -16016,7 +16177,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -16030,7 +16191,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1879
+          "sbtc": 1863
         },
         "lp": {
           "stx": 99000000000000,
@@ -16054,15 +16215,15 @@
         },
         "joiner1": {
           "stx": 99999900000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999900000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999900000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999900000000,
@@ -16094,7 +16255,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -16145,7 +16306,7 @@
       }
     },
     {
-      "n": 107,
+      "n": 108,
       "phase": "PHASE 5",
       "title": "Verify jackpot winner",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-jackpot",
@@ -16156,7 +16317,7 @@
       "status": "SUCCESS"
     },
     {
-      "n": 108,
+      "n": 109,
       "phase": "PHASE 5",
       "title": "Crowdfund claim",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-crowdfund",
@@ -16172,7 +16333,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1879
+          "sbtc": 1863
         },
         "lp": {
           "stx": 99000000000000,
@@ -16196,15 +16357,15 @@
         },
         "joiner1": {
           "stx": 99999900000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 99999900000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 99999900000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999900000000,
@@ -16236,7 +16397,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 500000000,
@@ -16250,7 +16411,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 2631
+          "sbtc": 2615
         },
         "lp": {
           "stx": 99000000000000,
@@ -16274,15 +16435,15 @@
         },
         "joiner1": {
           "stx": 100000000000000,
-          "sbtc": 4894
+          "sbtc": 8937
         },
         "joiner2": {
           "stx": 100000000000000,
-          "sbtc": 4622
+          "sbtc": 196
         },
         "joiner3": {
           "stx": 100000000000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 100000000000000,
@@ -16314,7 +16475,7 @@
         },
         "sequential": {
           "stx": 0,
-          "sbtc": 0
+          "sbtc": 5023
         },
         "crowdfund": {
           "stx": 0,
@@ -16357,7 +16518,7 @@
       }
     },
     {
-      "n": 109,
+      "n": 110,
       "phase": "PHASE 5",
       "title": "Verify crowdfund recipient",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-crowdfund",
@@ -16368,7 +16529,7 @@
       "status": "SUCCESS"
     },
     {
-      "n": 110,
+      "n": 111,
       "phase": "PHASE 6",
       "title": "Sponsor 1 configuration",
       "contract": "ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-1",
@@ -16379,7 +16540,7 @@
       "status": "SUCCESS"
     },
     {
-      "n": 111,
+      "n": 112,
       "phase": "PHASE 6",
       "title": "Sponsor 2 configuration",
       "contract": "ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-2",
@@ -16390,7 +16551,7 @@
       "status": "SUCCESS"
     },
     {
-      "n": 112,
+      "n": 113,
       "phase": "PHASE 6",
       "title": "Sponsor 3 configuration",
       "contract": "ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-3",
@@ -16401,14 +16562,14 @@
       "status": "SUCCESS"
     },
     {
-      "n": 113,
+      "n": 114,
       "phase": "PHASE 6",
       "title": "Sponsor sBTC after claims",
       "contract": "sbtc-token",
       "fn": "get-balance",
       "sender": "ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM",
-      "params": "{\"beforeJackpot\":{\"s1\":250774,\"s2\":251074,\"s3\":0,\"pot\":8363},\"beforeCf\":{\"pot\":8363,\"funding\":0,\"s1\":250474},\"after\":{\"s1\":250474,\"s2\":250774,\"s3\":0,\"jackpot\":0,\"sequential\":0,\"crowdfund\":0,\"funding\":7528}}",
-      "result": "{\"s1\":250474,\"s2\":250774,\"s3\":0,\"jackpot\":0,\"sequential\":0,\"crowdfund\":0,\"funding\":7528}",
+      "params": "{\"beforeJackpot\":{\"s1\":250774,\"s2\":251074,\"s3\":0,\"pot\":8363},\"beforeCf\":{\"pot\":8363,\"funding\":0,\"s1\":250474},\"after\":{\"s1\":250474,\"s2\":250774,\"s3\":0,\"jackpot\":0,\"sequential\":5023,\"crowdfund\":0,\"funding\":7528}}",
+      "result": "{\"s1\":250474,\"s2\":250774,\"s3\":0,\"jackpot\":0,\"sequential\":5023,\"crowdfund\":0,\"funding\":7528}",
       "status": "SUCCESS"
     }
   ]

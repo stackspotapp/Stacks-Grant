@@ -192,7 +192,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s1",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4660
     },
@@ -202,7 +202,7 @@
       "caller": "ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s1",
       "fn": "claim-observed",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4660
     },
@@ -212,7 +212,7 @@
       "caller": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s1",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "err u1303",
       "burn": 4633,
       "stacks": 4661
     },
@@ -222,7 +222,7 @@
       "caller": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s1",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "err u1303",
       "burn": 4633,
       "stacks": 4662
     },
@@ -232,7 +232,7 @@
       "caller": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s1",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "err u1303",
       "burn": 4633,
       "stacks": 4662
     },
@@ -992,7 +992,7 @@
       "caller": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s6",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4661
     },
@@ -1662,18 +1662,18 @@
       "caller": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-extra-e",
       "fn": "claim-pot-reward",
-      "result": "err u1016",
+      "result": "ok",
       "burn": 4633,
       "stacks": 4660
     }
   ],
   "findings": [
-    "S1 claim err u1016",
+    "S1 claim err u1303",
     "S3 immediate=err u1408 unauth=err u1408 mid=err u1408",
     "S5 early-cancel err u1408",
     "S6 claim-with-platform-sponsor-list runtime: Call contract function error: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s6::claim-pot-reward('ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s6, (list 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspot-sponsor)) -> Error calling contract function 'claim-pot-reward': Runtime error while interpreting ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s6: Runtime(UnwrapFailure, Some([FunctionIdentifier { identifier: \"ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s6:claim-pot-reward\" }, FunctionIdentifier { identifier: \"_native_:special_fold\" }, FunctionIdentifier { identifier: \"ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.cf-s6:claim-one-platform-sponsor\" }, FunctionIdentifier { identifier: \"_native_:special_let\" }, FunctionIdentifier { identifier: \"_native_:special_as_contract\" }, FunctionIdentifier { identifier: \"_native_:special_contract-call\" }, FunctionIdentifier { identifier: \"ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspot-sponsor:claim-sponsor-reward\" }, FunctionIdentifier { identifier: \"_native_:special_let\" }, FunctionIdentifier { identifier: \"ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspot-sponsor:get-reward-cycles\" }, FunctionIdentifier { identifier: \"_native_:special_let\" }, FunctionIdentifier { identifier: \"_native_:special_map\" }, FunctionIdentifier { identifier: \"ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspot-sponsor:get-reward-cycle-by-index\" }, FunctionIdentifier { identifier: \"_native_:native_unwrap\" }]))",
-    "S6 claim-with-ps=none claim-empty=err u1016",
-    "E claim=err u1016 sponsor-delta=0 expected=1000000000"
+    "S6 claim-with-ps=none claim-empty=ok",
+    "E claim=ok sponsor-delta=1000000000 expected=1000000000"
   ],
   "snaps": [
     {
@@ -1961,7 +1961,7 @@
       "label": "S1-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -1973,19 +1973,19 @@
           "sbtc": "0"
         },
         "p1": {
-          "stx": "99999900000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99999800000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "p3": {
-          "stx": "99999700000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99999000000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "lp": {
@@ -2743,7 +2743,7 @@
       "label": "S6-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -2755,19 +2755,19 @@
           "sbtc": "0"
         },
         "p1": {
-          "stx": "99999900000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99999800000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "p3": {
-          "stx": "99999700000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99999000000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "lp": {
@@ -3366,7 +3366,7 @@
       "label": "E-post-claim",
       "rows": {
         "pot": {
-          "stx": "1600000000",
+          "stx": "0",
           "sbtc": "0"
         },
         "platform": {
@@ -3378,19 +3378,19 @@
           "sbtc": "0"
         },
         "p1": {
-          "stx": "99999900000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "p2": {
-          "stx": "99999800000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "p3": {
-          "stx": "99999700000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "sponsor": {
-          "stx": "99999000000000",
+          "stx": "100000000000000",
           "sbtc": "0"
         },
         "lp": {

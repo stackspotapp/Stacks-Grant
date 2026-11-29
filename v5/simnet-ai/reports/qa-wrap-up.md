@@ -1,6 +1,6 @@
 # StacksPot v5 — QA audit wrap-up
 
-Generated: 2026-11-04T10:42:36.000Z
+Generated: 2026-11-29T17:43:22.678Z
 
 ## Summary
 

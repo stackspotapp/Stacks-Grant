@@ -504,20 +504,17 @@ Result: ok
 Status: SUCCESS
 Balances:
   deployer: STX 99985000000000 -> 99990000000000 (+5000000000)  sBTC 0 -> 0 (0)
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 0 -> 371 (+371)
-  fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 0 -> 16911345 (+16911345)
-  simPox5: STX 0 -> 0 (0)  sBTC 40000000 -> 23000001 (-16999999)
-  joiner1: STX 99999700000000 -> 99999800000000 (+100000000)  sBTC 0 -> 4894 (+4894)
+  joiner1: STX 99999700000000 -> 99999800000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner2: STX 99999700000000 -> 99999800000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner3: STX 99999700000000 -> 99999800000000 (+100000000)  sBTC 0 -> 0 (0)
-  sponsor1: STX 5000000000 -> 0 (-5000000000)  sBTC 0 -> 83336 (+83336)
+  sponsor1: STX 5000000000 -> 0 (-5000000000)  sBTC 0 -> 0 (0)
   sequential: STX 300000000 -> 0 (-300000000)  sBTC 0 -> 0 (0)
 
 [TX 052] Sequential next-payment after claim 1
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-sequential
 Function: get-winner
 Sender: ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5
-Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5"},"winner-id":{"type":"uint","value":"0"}}}}
+Result: {"type":"none"}
 Status: SUCCESS
 
 [TX 053] Mine to end of PoX cycle 2 (step 1, +1050 blocks)
@@ -528,7 +525,7 @@ Params: burn=5250 pox=2 minted-to-sim-pox-5=yes
 Result: ok
 Status: SUCCESS
 Balances:
-  simPox5: STX 0 -> 0 (0)  sBTC 23000001 -> 33000001 (+10000000)
+  simPox5: STX 0 -> 0 (0)  sBTC 40000000 -> 50000000 (+10000000)
 
 [TX 054] Mine to end of PoX cycle 2 calculate-rewards @ burn 5250
 Contract: sim-pox-5
@@ -547,7 +544,7 @@ Params: burn=6300 pox=3 minted-to-sim-pox-5=yes
 Result: ok
 Status: SUCCESS
 Balances:
-  simPox5: STX 0 -> 0 (0)  sBTC 33000001 -> 43000001 (+10000000)
+  simPox5: STX 0 -> 0 (0)  sBTC 50000000 -> 60000000 (+10000000)
 
 [TX 056] Mine to end of PoX cycle 2 calculate-rewards @ burn 6300
 Contract: sim-pox-5
@@ -566,17 +563,18 @@ Params: Participant 2 ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC
 Result: ok
 Status: SUCCESS
 Balances:
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 371 -> 722 (+351)
-  fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 16911345 -> 33822602 (+16911257)
-  simPox5: STX 0 -> 0 (0)  sBTC 43000001 -> 26000002 (-16999999)
-  joiner2: STX 99999800000000 -> 99999800000000 (0)  sBTC 0 -> 4622 (+4622)
-  sponsor1: STX 0 -> 0 (0)  sBTC 83336 -> 167055 (+83719)
+  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 0 -> 351 (+351)
+  fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 0 -> 16911257 (+16911257)
+  simPox5: STX 0 -> 0 (0)  sBTC 60000000 -> 43000001 (-16999999)
+  joiner1: STX 99999800000000 -> 99999800000000 (0)  sBTC 0 -> 4522 (+4522)
+  joiner2: STX 99999800000000 -> 99999800000000 (0)  sBTC 0 -> 100 (+100)
+  sponsor1: STX 0 -> 0 (0)  sBTC 0 -> 83719 (+83719)
 
 [TX 058] Sequential next-payment after claim 2
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-sequential
 Function: get-winner
 Sender: ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC
-Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC"},"winner-id":{"type":"uint","value":"1"}}}}
+Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5"},"winner-id":{"type":"uint","value":"0"}}}}
 Status: SUCCESS
 
 [TX 059] Mine to end of PoX cycle 3 (step 1, +1050 blocks)
@@ -587,7 +585,7 @@ Params: burn=7350 pox=3 minted-to-sim-pox-5=yes
 Result: ok
 Status: SUCCESS
 Balances:
-  simPox5: STX 0 -> 0 (0)  sBTC 26000002 -> 36000002 (+10000000)
+  simPox5: STX 0 -> 0 (0)  sBTC 43000001 -> 53000001 (+10000000)
 
 [TX 060] Mine to end of PoX cycle 3 calculate-rewards @ burn 7350
 Contract: sim-pox-5
@@ -606,7 +604,7 @@ Params: burn=8400 pox=4 minted-to-sim-pox-5=yes
 Result: ok
 Status: SUCCESS
 Balances:
-  simPox5: STX 0 -> 0 (0)  sBTC 36000002 -> 46000002 (+10000000)
+  simPox5: STX 0 -> 0 (0)  sBTC 53000001 -> 63000001 (+10000000)
 
 [TX 062] Mine to end of PoX cycle 3 calculate-rewards @ burn 8400
 Contract: sim-pox-5
@@ -622,20 +620,15 @@ Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-sequential
 Function: claim-pot-reward
 Sender: ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND
 Params: Participant 3 ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND
-Result: ok
-Status: SUCCESS
-Balances:
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 722 -> 1073 (+351)
-  fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 33822602 -> 50733859 (+16911257)
-  simPox5: STX 0 -> 0 (0)  sBTC 46000002 -> 29000003 (-16999999)
-  joiner3: STX 99999800000000 -> 99999800000000 (0)  sBTC 0 -> 4622 (+4622)
-  sponsor1: STX 0 -> 0 (0)  sBTC 167055 -> 250774 (+83719)
+Result: err u1402
+Status: FAILURE
+Balances: unchanged
 
 [TX 064] Sequential next-payment after claim 3
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-sequential
 Function: get-winner
 Sender: ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND
-Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND"},"winner-id":{"type":"uint","value":"2"}}}}
+Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5"},"winner-id":{"type":"uint","value":"0"}}}}
 Status: SUCCESS
 
 [TX 065] Mine to sequential STX unlock / reward-release (step 1, +433 blocks)
@@ -646,7 +639,7 @@ Params: burn=8833 pox=4 minted-to-sim-pox-5=yes
 Result: ok
 Status: SUCCESS
 Balances:
-  simPox5: STX 0 -> 0 (0)  sBTC 29000003 -> 39000003 (+10000000)
+  simPox5: STX 0 -> 0 (0)  sBTC 63000001 -> 73000001 (+10000000)
 
 [TX 066] Mine to sequential STX unlock / reward-release calculate-rewards @ burn 8833
 Contract: sim-pox-5
@@ -657,7 +650,16 @@ Result: err u30
 Status: FAILURE
 Balances: unchanged
 
-[TX 067] Jackpot claim
+[TX 067] Sequential Claim 3 (unlock retry)
+Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-sequential
+Function: claim-pot-reward
+Sender: ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND
+Params: Participant 3 after STX unlock
+Result: err u1402
+Status: FAILURE
+Balances: unchanged
+
+[TX 068] Jackpot claim
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-jackpot
 Function: claim-pot-reward
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -666,25 +668,25 @@ Result: ok
 Status: SUCCESS
 Balances:
   deployer: STX 99990000000000 -> 99995000000000 (+5000000000)  sBTC 0 -> 0 (0)
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 1073 -> 1879 (+806)
-  fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 50733859 -> 50474422 (-259437)
-  joiner1: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 4894 -> 12962 (+8068)
-  joiner2: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 4622 -> 4622 (0)
-  joiner3: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 4622 -> 4622 (0)
+  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 351 -> 405 (+54)
+  fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 16911257 -> 16827538 (-83719)
+  joiner1: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 4522 -> 4522 (0)
+  joiner2: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 100 -> 640 (+540)
+  joiner3: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner4: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner5: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 0 -> 0 (0)
-  sponsor1: STX 0 -> 0 (0)  sBTC 250774 -> 250474 (-300)
-  sponsor2: STX 5000000000 -> 0 (-5000000000)  sBTC 0 -> 250774 (+250774)
+  sponsor1: STX 0 -> 0 (0)  sBTC 83719 -> 83419 (-300)
+  sponsor2: STX 5000000000 -> 0 (-5000000000)  sBTC 0 -> 83419 (+83419)
   jackpot: STX 500000000 -> 0 (-500000000)  sBTC 0 -> 0 (0)
 
-[TX 068] Verify jackpot winner
+[TX 069] Verify jackpot winner
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-jackpot
 Function: get-winner
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
-Result: {"type":"ok","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5"},"winner-id":{"type":"uint","value":"0"}}}}
+Result: {"type":"ok","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC"},"winner-id":{"type":"uint","value":"1"}}}}
 Status: SUCCESS
 
-[TX 069] Crowdfund claim
+[TX 070] Crowdfund claim
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-crowdfund
 Function: claim-pot-reward
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -692,17 +694,14 @@ Params: funding-address=ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP sponsors=none
 Result: ok
 Status: SUCCESS
 Balances:
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 1879 -> 2631 (+752)
-  funding: STX 100000000000000 -> 100000000000000 (0)  sBTC 0 -> 7528 (+7528)
-  fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 50474422 -> 50466059 (-8363)
-  joiner1: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 12962 -> 12962 (0)
-  joiner2: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 4622 -> 4622 (0)
-  joiner3: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 4622 -> 4622 (0)
+  joiner1: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 4522 -> 4522 (0)
+  joiner2: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 640 -> 640 (0)
+  joiner3: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner4: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner5: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 0 -> 0 (0)
   crowdfund: STX 500000000 -> 0 (-500000000)  sBTC 0 -> 0 (0)
 
-[TX 070] Verify crowdfund recipient
+[TX 071] Verify crowdfund recipient
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-crowdfund
 Function: get-winner
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -711,23 +710,23 @@ Status: SUCCESS
 
 [PHASE 6]
 
-[TX 071] Sponsor 1 configuration
+[TX 072] Sponsor 1 configuration
 Contract: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-1
 Function: get-rule-sets
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
 Params: rule-3 must remain uninitialized
-Result: sbtc=250474 rules={"type":"ok","value":{"type":"list","value":[{"type":"some","value":{"type":"tuple","value":{"label":{"type":"ascii","value":"rule-1"},"required":{"type":"uint","value":"100000000"},"score":{"type":"uint","value":"300"},"state":{"type":"true"}}}},{"type":"some","value":{"type":"t
+Result: sbtc=83419 rules={"type":"ok","value":{"type":"list","value":[{"type":"some","value":{"type":"tuple","value":{"label":{"type":"ascii","value":"rule-1"},"required":{"type":"uint","value":"100000000"},"score":{"type":"uint","value":"300"},"state":{"type":"true"}}}},{"type":"some","value":{"type":"t
 Status: SUCCESS
 
-[TX 072] Sponsor 2 configuration
+[TX 073] Sponsor 2 configuration
 Contract: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-2
 Function: get-rule-sets
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
 Params: rule-3 must remain uninitialized
-Result: sbtc=250774 rules={"type":"ok","value":{"type":"list","value":[{"type":"some","value":{"type":"tuple","value":{"label":{"type":"ascii","value":"rule-1"},"required":{"type":"uint","value":"100000000"},"score":{"type":"uint","value":"300"},"state":{"type":"true"}}}},{"type":"some","value":{"type":"t
+Result: sbtc=83419 rules={"type":"ok","value":{"type":"list","value":[{"type":"some","value":{"type":"tuple","value":{"label":{"type":"ascii","value":"rule-1"},"required":{"type":"uint","value":"100000000"},"score":{"type":"uint","value":"300"},"state":{"type":"true"}}}},{"type":"some","value":{"type":"t
 Status: SUCCESS
 
-[TX 073] Sponsor 3 configuration
+[TX 074] Sponsor 3 configuration
 Contract: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-3
 Function: get-rule-sets
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -735,12 +734,12 @@ Params: rule-3 must remain uninitialized
 Result: sbtc=0 rules={"type":"ok","value":{"type":"list","value":[{"type":"some","value":{"type":"tuple","value":{"label":{"type":"ascii","value":"rule-1"},"required":{"type":"uint","value":"100000000"},"score":{"type":"uint","value":"300"},"state":{"type":"true"}}}},{"type":"some","value":{"type":"t
 Status: SUCCESS
 
-[TX 074] Sponsor sBTC after claims
+[TX 075] Sponsor sBTC after claims
 Contract: sbtc-token
 Function: get-balance
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
-Params: {"beforeJackpot":{"s1":250774,"s2":0,"s3":0,"pot":0},"beforeCf":{"pot":0,"funding":0,"s1":250474},"after":{"s1":250474,"s2":250774,"s3":0,"jackpot":0,"sequential":0,"crowdfund":0,"funding":7528}}
-Result: {"s1":250474,"s2":250774,"s3":0,"jackpot":0,"sequential":0,"crowdfund":0,"funding":7528}
+Params: {"beforeJackpot":{"s1":83719,"s2":0,"s3":0,"pot":0},"beforeCf":{"pot":0,"funding":0,"s1":83419},"after":{"s1":83419,"s2":83419,"s3":0,"jackpot":0,"sequential":0,"crowdfund":0,"funding":0}}
+Result: {"s1":83419,"s2":83419,"s3":0,"jackpot":0,"sequential":0,"crowdfund":0,"funding":0}
 Status: SUCCESS
 
 ================================================
@@ -748,7 +747,7 @@ FINAL TEST SUMMARY
 ================================================
 Sponsor Contracts: 3/3
 Jackpot: SUCCESS
-Sequential: SUCCESS
+Sequential: PARTIAL 2/3
 Crowdfund: SUCCESS
 Overall Result: FAILED
 ================================================

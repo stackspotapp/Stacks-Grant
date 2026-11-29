@@ -2,16 +2,16 @@
   "summary": {
     "SponsorContracts": "3/3",
     "Jackpot": "SUCCESS",
-    "Sequential": "SUCCESS",
+    "Sequential": "PARTIAL 2/3",
     "Crowdfund": "SUCCESS",
     "SponsorRewards": {
-      "s1": 250474,
-      "s2": 250774,
+      "s1": 83419,
+      "s2": 83419,
       "s3": 0,
       "jackpot": 0,
       "sequential": 0,
       "crowdfund": 0,
-      "funding": 7528
+      "funding": 0
     },
     "balances": {
       "deployer": {
@@ -20,7 +20,7 @@
       },
       "potDeployer": {
         "stx": 99999999700000,
-        "sbtc": 2631
+        "sbtc": 405
       },
       "lp_wallet7": {
         "stx": 99000000000000,
@@ -28,15 +28,15 @@
       },
       "funding_wallet8": {
         "stx": 100000000000000,
-        "sbtc": 7528
+        "sbtc": 0
       },
       "fastpool": {
         "stx": 1000000000000,
-        "sbtc": 50466059
+        "sbtc": 16827538
       },
       "simPox5": {
         "stx": 0,
-        "sbtc": 39000003
+        "sbtc": 73000001
       },
       "genesisSponsor": {
         "stx": 0,
@@ -44,11 +44,11 @@
       },
       "sponsor1": {
         "stx": 0,
-        "sbtc": 250474
+        "sbtc": 83419
       },
       "sponsor2": {
         "stx": 0,
-        "sbtc": 250774
+        "sbtc": 83419
       },
       "sponsor3": {
         "stx": 5000000000,
@@ -68,15 +68,15 @@
       },
       "joiner1": {
         "stx": 100000000000000,
-        "sbtc": 12962
+        "sbtc": 4522
       },
       "joiner2": {
         "stx": 100000000000000,
-        "sbtc": 4622
+        "sbtc": 640
       },
       "joiner3": {
         "stx": 100000000000000,
-        "sbtc": 4622
+        "sbtc": 0
       },
       "joiner4": {
         "stx": 100000000000000,
@@ -88,7 +88,9 @@
       }
     },
     "FailedTransactions": [
-      "[TX 066] Mine to sequential STX unlock / reward-release calculate-rewards @ burn 8833 err u30"
+      "[TX 063] Sequential Claim 3 err u1402",
+      "[TX 066] Mine to sequential STX unlock / reward-release calculate-rewards @ burn 8833 err u30",
+      "[TX 067] Sequential Claim 3 (unlock retry) err u1402"
     ],
     "Overall": "FAILED",
     "burn": 8833,
@@ -7041,7 +7043,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7053,11 +7055,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 23000001
+          "sbtc": 40000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7065,7 +7067,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7089,7 +7091,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7117,21 +7119,9 @@
           "stx": 5000000000,
           "sbtc": 0
         },
-        "potDeployer": {
-          "stx": 0,
-          "sbtc": 371
-        },
-        "fastpool": {
-          "stx": 0,
-          "sbtc": 16911345
-        },
-        "simPox5": {
-          "stx": 0,
-          "sbtc": -16999999
-        },
         "joiner1": {
           "stx": 100000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 100000000,
@@ -7143,7 +7133,7 @@
         },
         "sponsor1": {
           "stx": -5000000000,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sequential": {
           "stx": -300000000,
@@ -7159,7 +7149,7 @@
       "fn": "get-winner",
       "sender": "ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5",
       "params": "",
-      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"0\"}}}}",
+      "result": "{\"type\":\"none\"}",
       "status": "SUCCESS"
     },
     {
@@ -7179,7 +7169,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7191,11 +7181,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 23000001
+          "sbtc": 40000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7203,7 +7193,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7227,7 +7217,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7257,7 +7247,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7269,11 +7259,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 33000001
+          "sbtc": 50000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7281,7 +7271,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7305,7 +7295,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7352,7 +7342,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7364,11 +7354,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 33000001
+          "sbtc": 50000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7376,7 +7366,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7400,7 +7390,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7430,7 +7420,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7442,11 +7432,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 33000001
+          "sbtc": 50000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7454,7 +7444,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7478,7 +7468,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7520,7 +7510,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7532,11 +7522,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 33000001
+          "sbtc": 50000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7544,7 +7534,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7568,7 +7558,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7598,7 +7588,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7610,11 +7600,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 43000001
+          "sbtc": 60000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7622,7 +7612,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7646,7 +7636,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7693,7 +7683,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7705,11 +7695,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 43000001
+          "sbtc": 60000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7717,7 +7707,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7741,7 +7731,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7771,7 +7761,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7783,11 +7773,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 43000001
+          "sbtc": 60000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7795,7 +7785,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7819,7 +7809,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7861,7 +7851,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 371
+          "sbtc": 0
         },
         "lp": {
           "stx": 99000000000000,
@@ -7873,11 +7863,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 16911345
+          "sbtc": 0
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 43000001
+          "sbtc": 60000000
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7885,7 +7875,7 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 99999800000000,
@@ -7909,7 +7899,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 83336
+          "sbtc": 0
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -7939,7 +7929,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -7951,11 +7941,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 26000002
+          "sbtc": 43000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -7963,11 +7953,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -7987,7 +7977,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8023,9 +8013,13 @@
           "stx": 0,
           "sbtc": -16999999
         },
+        "joiner1": {
+          "stx": 0,
+          "sbtc": 4522
+        },
         "joiner2": {
           "stx": 0,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "sponsor1": {
           "stx": 0,
@@ -8041,7 +8035,7 @@
       "fn": "get-winner",
       "sender": "ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC",
       "params": "",
-      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"1\"}}}}",
+      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"0\"}}}}",
       "status": "SUCCESS"
     },
     {
@@ -8061,7 +8055,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8073,11 +8067,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 26000002
+          "sbtc": 43000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8085,11 +8079,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8109,7 +8103,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8139,7 +8133,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8151,11 +8145,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 36000002
+          "sbtc": 53000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8163,11 +8157,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8187,7 +8181,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8234,7 +8228,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8246,11 +8240,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 36000002
+          "sbtc": 53000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8258,11 +8252,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8282,7 +8276,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8312,7 +8306,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8324,11 +8318,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 36000002
+          "sbtc": 53000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8336,11 +8330,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8360,7 +8354,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8402,7 +8396,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8414,11 +8408,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 36000002
+          "sbtc": 53000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8426,11 +8420,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8450,7 +8444,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8480,7 +8474,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8492,11 +8486,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 46000002
+          "sbtc": 63000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8504,11 +8498,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8528,7 +8522,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8575,7 +8569,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8587,11 +8581,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 46000002
+          "sbtc": 63000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8599,11 +8593,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8623,7 +8617,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8653,7 +8647,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8665,11 +8659,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 46000002
+          "sbtc": 63000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8677,11 +8671,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8701,7 +8695,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8734,8 +8728,8 @@
       "fn": "claim-pot-reward",
       "sender": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
       "params": "Participant 3 ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
-      "result": "ok",
-      "status": "SUCCESS",
+      "result": "err u1402",
+      "status": "FAILURE",
       "before": {
         "deployer": {
           "stx": 99990000000000,
@@ -8743,7 +8737,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 722
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8755,11 +8749,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 33822602
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 46000002
+          "sbtc": 63000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8767,11 +8761,11 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
@@ -8791,7 +8785,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 167055
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8821,7 +8815,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8833,11 +8827,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50733859
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 29000003
+          "sbtc": 63000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8845,15 +8839,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -8869,7 +8863,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -8892,28 +8886,7 @@
           "sbtc": 0
         }
       },
-      "delta": {
-        "potDeployer": {
-          "stx": 0,
-          "sbtc": 351
-        },
-        "fastpool": {
-          "stx": 0,
-          "sbtc": 16911257
-        },
-        "simPox5": {
-          "stx": 0,
-          "sbtc": -16999999
-        },
-        "joiner3": {
-          "stx": 0,
-          "sbtc": 4622
-        },
-        "sponsor1": {
-          "stx": 0,
-          "sbtc": 83719
-        }
-      }
+      "delta": {}
     },
     {
       "n": 64,
@@ -8923,7 +8896,7 @@
       "fn": "get-winner",
       "sender": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
       "params": "",
-      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"2\"}}}}",
+      "result": "{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"0\"}}}}",
       "status": "SUCCESS"
     },
     {
@@ -8943,7 +8916,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -8955,11 +8928,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50733859
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 29000003
+          "sbtc": 63000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -8967,15 +8940,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -8991,7 +8964,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -9021,7 +8994,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -9033,11 +9006,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50733859
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 39000003
+          "sbtc": 73000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -9045,15 +9018,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -9069,7 +9042,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -9116,7 +9089,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -9128,11 +9101,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50733859
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 39000003
+          "sbtc": 73000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -9140,15 +9113,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -9164,7 +9137,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -9194,7 +9167,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -9206,11 +9179,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50733859
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 39000003
+          "sbtc": 73000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -9218,15 +9191,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -9242,7 +9215,7 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -9270,13 +9243,13 @@
     {
       "n": 67,
       "phase": "PHASE 5",
-      "title": "Jackpot claim",
-      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-jackpot",
+      "title": "Sequential Claim 3 (unlock retry)",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-sequential",
       "fn": "claim-pot-reward",
-      "sender": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
-      "params": "closer=potDeployer sponsors=1,2",
-      "result": "ok",
-      "status": "SUCCESS",
+      "sender": "ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND",
+      "params": "Participant 3 after STX unlock",
+      "result": "err u1402",
+      "status": "FAILURE",
       "before": {
         "deployer": {
           "stx": 99990000000000,
@@ -9284,7 +9257,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1073
+          "sbtc": 351
         },
         "lp": {
           "stx": 99000000000000,
@@ -9296,11 +9269,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50733859
+          "sbtc": 16911257
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 39000003
+          "sbtc": 73000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -9308,15 +9281,15 @@
         },
         "joiner1": {
           "stx": 99999800000000,
-          "sbtc": 4894
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 100
         },
         "joiner3": {
           "stx": 99999800000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999800000000,
@@ -9332,7 +9305,175 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83719
+        },
+        "sponsor2": {
+          "stx": 5000000000,
+          "sbtc": 0
+        },
+        "sponsor3": {
+          "stx": 5000000000,
+          "sbtc": 0
+        },
+        "jackpot": {
+          "stx": 500000000,
+          "sbtc": 0
+        },
+        "sequential": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "crowdfund": {
+          "stx": 500000000,
+          "sbtc": 0
+        }
+      },
+      "after": {
+        "deployer": {
+          "stx": 99990000000000,
+          "sbtc": 0
+        },
+        "potDeployer": {
+          "stx": 99999999700000,
+          "sbtc": 351
+        },
+        "lp": {
+          "stx": 99000000000000,
+          "sbtc": 0
+        },
+        "funding": {
+          "stx": 100000000000000,
+          "sbtc": 0
+        },
+        "fastpool": {
+          "stx": 1000000000000,
+          "sbtc": 16911257
+        },
+        "simPox5": {
+          "stx": 0,
+          "sbtc": 73000001
+        },
+        "genesisSponsor": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "joiner1": {
+          "stx": 99999800000000,
+          "sbtc": 4522
+        },
+        "joiner2": {
+          "stx": 99999800000000,
+          "sbtc": 100
+        },
+        "joiner3": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "joiner4": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "joiner5": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "initAdminLate": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "sponsor1": {
+          "stx": 0,
+          "sbtc": 83719
+        },
+        "sponsor2": {
+          "stx": 5000000000,
+          "sbtc": 0
+        },
+        "sponsor3": {
+          "stx": 5000000000,
+          "sbtc": 0
+        },
+        "jackpot": {
+          "stx": 500000000,
+          "sbtc": 0
+        },
+        "sequential": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "crowdfund": {
+          "stx": 500000000,
+          "sbtc": 0
+        }
+      },
+      "delta": {}
+    },
+    {
+      "n": 68,
+      "phase": "PHASE 5",
+      "title": "Jackpot claim",
+      "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-jackpot",
+      "fn": "claim-pot-reward",
+      "sender": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
+      "params": "closer=potDeployer sponsors=1,2",
+      "result": "ok",
+      "status": "SUCCESS",
+      "before": {
+        "deployer": {
+          "stx": 99990000000000,
+          "sbtc": 0
+        },
+        "potDeployer": {
+          "stx": 99999999700000,
+          "sbtc": 351
+        },
+        "lp": {
+          "stx": 99000000000000,
+          "sbtc": 0
+        },
+        "funding": {
+          "stx": 100000000000000,
+          "sbtc": 0
+        },
+        "fastpool": {
+          "stx": 1000000000000,
+          "sbtc": 16911257
+        },
+        "simPox5": {
+          "stx": 0,
+          "sbtc": 73000001
+        },
+        "genesisSponsor": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "joiner1": {
+          "stx": 99999800000000,
+          "sbtc": 4522
+        },
+        "joiner2": {
+          "stx": 99999800000000,
+          "sbtc": 100
+        },
+        "joiner3": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "joiner4": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "joiner5": {
+          "stx": 99999800000000,
+          "sbtc": 0
+        },
+        "initAdminLate": {
+          "stx": 0,
+          "sbtc": 0
+        },
+        "sponsor1": {
+          "stx": 0,
+          "sbtc": 83719
         },
         "sponsor2": {
           "stx": 5000000000,
@@ -9362,7 +9503,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1879
+          "sbtc": 405
         },
         "lp": {
           "stx": 99000000000000,
@@ -9374,11 +9515,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50474422
+          "sbtc": 16827538
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 39000003
+          "sbtc": 73000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -9386,15 +9527,15 @@
         },
         "joiner1": {
           "stx": 99999900000000,
-          "sbtc": 12962
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999900000000,
-          "sbtc": 4622
+          "sbtc": 640
         },
         "joiner3": {
           "stx": 99999900000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999900000000,
@@ -9410,11 +9551,11 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250474
+          "sbtc": 83419
         },
         "sponsor2": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83419
         },
         "sponsor3": {
           "stx": 5000000000,
@@ -9440,19 +9581,19 @@
         },
         "potDeployer": {
           "stx": 0,
-          "sbtc": 806
+          "sbtc": 54
         },
         "fastpool": {
           "stx": 0,
-          "sbtc": -259437
+          "sbtc": -83719
         },
         "joiner1": {
           "stx": 100000000,
-          "sbtc": 8068
+          "sbtc": 0
         },
         "joiner2": {
           "stx": 100000000,
-          "sbtc": 0
+          "sbtc": 540
         },
         "joiner3": {
           "stx": 100000000,
@@ -9472,7 +9613,7 @@
         },
         "sponsor2": {
           "stx": -5000000000,
-          "sbtc": 250774
+          "sbtc": 83419
         },
         "jackpot": {
           "stx": -500000000,
@@ -9481,18 +9622,18 @@
       }
     },
     {
-      "n": 68,
+      "n": 69,
       "phase": "PHASE 5",
       "title": "Verify jackpot winner",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-jackpot",
       "fn": "get-winner",
       "sender": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
       "params": "",
-      "result": "{\"type\":\"ok\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"0\"}}}}",
+      "result": "{\"type\":\"ok\",\"value\":{\"type\":\"tuple\",\"value\":{\"winner-address\":{\"type\":\"address\",\"value\":\"ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC\"},\"winner-id\":{\"type\":\"uint\",\"value\":\"1\"}}}}",
       "status": "SUCCESS"
     },
     {
-      "n": 69,
+      "n": 70,
       "phase": "PHASE 5",
       "title": "Crowdfund claim",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-crowdfund",
@@ -9508,7 +9649,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 1879
+          "sbtc": 405
         },
         "lp": {
           "stx": 99000000000000,
@@ -9520,11 +9661,11 @@
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50474422
+          "sbtc": 16827538
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 39000003
+          "sbtc": 73000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -9532,15 +9673,15 @@
         },
         "joiner1": {
           "stx": 99999900000000,
-          "sbtc": 12962
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 99999900000000,
-          "sbtc": 4622
+          "sbtc": 640
         },
         "joiner3": {
           "stx": 99999900000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 99999900000000,
@@ -9556,11 +9697,11 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250474
+          "sbtc": 83419
         },
         "sponsor2": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83419
         },
         "sponsor3": {
           "stx": 5000000000,
@@ -9586,7 +9727,7 @@
         },
         "potDeployer": {
           "stx": 99999999700000,
-          "sbtc": 2631
+          "sbtc": 405
         },
         "lp": {
           "stx": 99000000000000,
@@ -9594,15 +9735,15 @@
         },
         "funding": {
           "stx": 100000000000000,
-          "sbtc": 7528
+          "sbtc": 0
         },
         "fastpool": {
           "stx": 1000000000000,
-          "sbtc": 50466059
+          "sbtc": 16827538
         },
         "simPox5": {
           "stx": 0,
-          "sbtc": 39000003
+          "sbtc": 73000001
         },
         "genesisSponsor": {
           "stx": 0,
@@ -9610,15 +9751,15 @@
         },
         "joiner1": {
           "stx": 100000000000000,
-          "sbtc": 12962
+          "sbtc": 4522
         },
         "joiner2": {
           "stx": 100000000000000,
-          "sbtc": 4622
+          "sbtc": 640
         },
         "joiner3": {
           "stx": 100000000000000,
-          "sbtc": 4622
+          "sbtc": 0
         },
         "joiner4": {
           "stx": 100000000000000,
@@ -9634,11 +9775,11 @@
         },
         "sponsor1": {
           "stx": 0,
-          "sbtc": 250474
+          "sbtc": 83419
         },
         "sponsor2": {
           "stx": 0,
-          "sbtc": 250774
+          "sbtc": 83419
         },
         "sponsor3": {
           "stx": 5000000000,
@@ -9658,18 +9799,6 @@
         }
       },
       "delta": {
-        "potDeployer": {
-          "stx": 0,
-          "sbtc": 752
-        },
-        "funding": {
-          "stx": 0,
-          "sbtc": 7528
-        },
-        "fastpool": {
-          "stx": 0,
-          "sbtc": -8363
-        },
         "joiner1": {
           "stx": 100000000,
           "sbtc": 0
@@ -9697,7 +9826,7 @@
       }
     },
     {
-      "n": 70,
+      "n": 71,
       "phase": "PHASE 5",
       "title": "Verify crowdfund recipient",
       "contract": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-crowdfund",
@@ -9708,29 +9837,29 @@
       "status": "SUCCESS"
     },
     {
-      "n": 71,
+      "n": 72,
       "phase": "PHASE 6",
       "title": "Sponsor 1 configuration",
       "contract": "ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-1",
       "fn": "get-rule-sets",
       "sender": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
       "params": "rule-3 must remain uninitialized",
-      "result": "sbtc=250474 rules={\"type\":\"ok\",\"value\":{\"type\":\"list\",\"value\":[{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"label\":{\"type\":\"ascii\",\"value\":\"rule-1\"},\"required\":{\"type\":\"uint\",\"value\":\"100000000\"},\"score\":{\"type\":\"uint\",\"value\":\"300\"},\"state\":{\"type\":\"true\"}}}},{\"type\":\"some\",\"value\":{\"type\":\"t",
+      "result": "sbtc=83419 rules={\"type\":\"ok\",\"value\":{\"type\":\"list\",\"value\":[{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"label\":{\"type\":\"ascii\",\"value\":\"rule-1\"},\"required\":{\"type\":\"uint\",\"value\":\"100000000\"},\"score\":{\"type\":\"uint\",\"value\":\"300\"},\"state\":{\"type\":\"true\"}}}},{\"type\":\"some\",\"value\":{\"type\":\"t",
       "status": "SUCCESS"
     },
     {
-      "n": 72,
+      "n": 73,
       "phase": "PHASE 6",
       "title": "Sponsor 2 configuration",
       "contract": "ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-2",
       "fn": "get-rule-sets",
       "sender": "ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG",
       "params": "rule-3 must remain uninitialized",
-      "result": "sbtc=250774 rules={\"type\":\"ok\",\"value\":{\"type\":\"list\",\"value\":[{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"label\":{\"type\":\"ascii\",\"value\":\"rule-1\"},\"required\":{\"type\":\"uint\",\"value\":\"100000000\"},\"score\":{\"type\":\"uint\",\"value\":\"300\"},\"state\":{\"type\":\"true\"}}}},{\"type\":\"some\",\"value\":{\"type\":\"t",
+      "result": "sbtc=83419 rules={\"type\":\"ok\",\"value\":{\"type\":\"list\",\"value\":[{\"type\":\"some\",\"value\":{\"type\":\"tuple\",\"value\":{\"label\":{\"type\":\"ascii\",\"value\":\"rule-1\"},\"required\":{\"type\":\"uint\",\"value\":\"100000000\"},\"score\":{\"type\":\"uint\",\"value\":\"300\"},\"state\":{\"type\":\"true\"}}}},{\"type\":\"some\",\"value\":{\"type\":\"t",
       "status": "SUCCESS"
     },
     {
-      "n": 73,
+      "n": 74,
       "phase": "PHASE 6",
       "title": "Sponsor 3 configuration",
       "contract": "ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-3",
@@ -9741,14 +9870,14 @@
       "status": "SUCCESS"
     },
     {
-      "n": 74,
+      "n": 75,
       "phase": "PHASE 6",
       "title": "Sponsor sBTC after claims",
       "contract": "sbtc-token",
       "fn": "get-balance",
       "sender": "ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM",
-      "params": "{\"beforeJackpot\":{\"s1\":250774,\"s2\":0,\"s3\":0,\"pot\":0},\"beforeCf\":{\"pot\":0,\"funding\":0,\"s1\":250474},\"after\":{\"s1\":250474,\"s2\":250774,\"s3\":0,\"jackpot\":0,\"sequential\":0,\"crowdfund\":0,\"funding\":7528}}",
-      "result": "{\"s1\":250474,\"s2\":250774,\"s3\":0,\"jackpot\":0,\"sequential\":0,\"crowdfund\":0,\"funding\":7528}",
+      "params": "{\"beforeJackpot\":{\"s1\":83719,\"s2\":0,\"s3\":0,\"pot\":0},\"beforeCf\":{\"pot\":0,\"funding\":0,\"s1\":83419},\"after\":{\"s1\":83419,\"s2\":83419,\"s3\":0,\"jackpot\":0,\"sequential\":0,\"crowdfund\":0,\"funding\":0}}",
+      "result": "{\"s1\":83419,\"s2\":83419,\"s3\":0,\"jackpot\":0,\"sequential\":0,\"crowdfund\":0,\"funding\":0}",
       "status": "SUCCESS"
     }
   ]

@@ -7,21 +7,21 @@ STX is microSTX. sBTC is sats. `changed` rows are the only accounts that moved o
 | account | stx | sbtc |
 | --- | --- | --- |
 | deployer | 99995000000000 | 0 |
-| potDeployer | 99999999700000 | 2631 |
+| potDeployer | 99999999700000 | 405 |
 | lp_wallet7 | 99000000000000 | 0 |
-| funding_wallet8 | 100000000000000 | 7528 |
-| fastpool | 1000000000000 | 50466059 |
-| simPox5 | 0 | 39000003 |
+| funding_wallet8 | 100000000000000 | 0 |
+| fastpool | 1000000000000 | 16827538 |
+| simPox5 | 0 | 73000001 |
 | genesisSponsor | 0 | 0 |
-| sponsor1 | 0 | 250474 |
-| sponsor2 | 0 | 250774 |
+| sponsor1 | 0 | 83419 |
+| sponsor2 | 0 | 83419 |
 | sponsor3 | 5000000000 | 0 |
 | jackpot | 0 | 0 |
 | sequential | 0 | 0 |
 | crowdfund | 0 | 0 |
-| joiner1 | 100000000000000 | 12962 |
-| joiner2 | 100000000000000 | 4622 |
-| joiner3 | 100000000000000 | 4622 |
+| joiner1 | 100000000000000 | 4522 |
+| joiner2 | 100000000000000 | 640 |
+| joiner3 | 100000000000000 | 0 |
 | joiner4 | 100000000000000 | 0 |
 | joiner5 | 100000000000000 | 0 |
 
@@ -72,46 +72,36 @@ STX is microSTX. sBTC is sats. `changed` rows are the only accounts that moved o
 | 47 | Mine to end of PoX cycle 1 (step 3, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 20000000 | 30000000 | 10000000 |
 | 49 | Mine to end of PoX cycle 1 (step 4, +1047 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 30000000 | 40000000 | 10000000 |
 | 51 | Sequential Claim 1 | SUCCESS | deployer | 99985000000000 | 99990000000000 | 5000000000 | 0 | 0 | 0 |
-| 51 | Sequential Claim 1 | SUCCESS | potDeployer | 99999999700000 | 99999999700000 | 0 | 0 | 371 | 371 |
-| 51 | Sequential Claim 1 | SUCCESS | fastpool | 1000000000000 | 1000000000000 | 0 | 0 | 16911345 | 16911345 |
-| 51 | Sequential Claim 1 | SUCCESS | simPox5 | 0 | 0 | 0 | 40000000 | 23000001 | -16999999 |
-| 51 | Sequential Claim 1 | SUCCESS | joiner1 | 99999700000000 | 99999800000000 | 100000000 | 0 | 4894 | 4894 |
+| 51 | Sequential Claim 1 | SUCCESS | joiner1 | 99999700000000 | 99999800000000 | 100000000 | 0 | 0 | 0 |
 | 51 | Sequential Claim 1 | SUCCESS | joiner2 | 99999700000000 | 99999800000000 | 100000000 | 0 | 0 | 0 |
 | 51 | Sequential Claim 1 | SUCCESS | joiner3 | 99999700000000 | 99999800000000 | 100000000 | 0 | 0 | 0 |
-| 51 | Sequential Claim 1 | SUCCESS | sponsor1 | 5000000000 | 0 | -5000000000 | 0 | 83336 | 83336 |
+| 51 | Sequential Claim 1 | SUCCESS | sponsor1 | 5000000000 | 0 | -5000000000 | 0 | 0 | 0 |
 | 51 | Sequential Claim 1 | SUCCESS | sequential | 300000000 | 0 | -300000000 | 0 | 0 | 0 |
-| 53 | Mine to end of PoX cycle 2 (step 1, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 23000001 | 33000001 | 10000000 |
-| 55 | Mine to end of PoX cycle 2 (step 2, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 33000001 | 43000001 | 10000000 |
-| 57 | Sequential Claim 2 | SUCCESS | potDeployer | 99999999700000 | 99999999700000 | 0 | 371 | 722 | 351 |
-| 57 | Sequential Claim 2 | SUCCESS | fastpool | 1000000000000 | 1000000000000 | 0 | 16911345 | 33822602 | 16911257 |
-| 57 | Sequential Claim 2 | SUCCESS | simPox5 | 0 | 0 | 0 | 43000001 | 26000002 | -16999999 |
-| 57 | Sequential Claim 2 | SUCCESS | joiner2 | 99999800000000 | 99999800000000 | 0 | 0 | 4622 | 4622 |
-| 57 | Sequential Claim 2 | SUCCESS | sponsor1 | 0 | 0 | 0 | 83336 | 167055 | 83719 |
-| 59 | Mine to end of PoX cycle 3 (step 1, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 26000002 | 36000002 | 10000000 |
-| 61 | Mine to end of PoX cycle 3 (step 2, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 36000002 | 46000002 | 10000000 |
-| 63 | Sequential Claim 3 | SUCCESS | potDeployer | 99999999700000 | 99999999700000 | 0 | 722 | 1073 | 351 |
-| 63 | Sequential Claim 3 | SUCCESS | fastpool | 1000000000000 | 1000000000000 | 0 | 33822602 | 50733859 | 16911257 |
-| 63 | Sequential Claim 3 | SUCCESS | simPox5 | 0 | 0 | 0 | 46000002 | 29000003 | -16999999 |
-| 63 | Sequential Claim 3 | SUCCESS | joiner3 | 99999800000000 | 99999800000000 | 0 | 0 | 4622 | 4622 |
-| 63 | Sequential Claim 3 | SUCCESS | sponsor1 | 0 | 0 | 0 | 167055 | 250774 | 83719 |
-| 65 | Mine to sequential STX unlock / reward-release (step 1, +433 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 29000003 | 39000003 | 10000000 |
-| 67 | Jackpot claim | SUCCESS | deployer | 99990000000000 | 99995000000000 | 5000000000 | 0 | 0 | 0 |
-| 67 | Jackpot claim | SUCCESS | potDeployer | 99999999700000 | 99999999700000 | 0 | 1073 | 1879 | 806 |
-| 67 | Jackpot claim | SUCCESS | fastpool | 1000000000000 | 1000000000000 | 0 | 50733859 | 50474422 | -259437 |
-| 67 | Jackpot claim | SUCCESS | joiner1 | 99999800000000 | 99999900000000 | 100000000 | 4894 | 12962 | 8068 |
-| 67 | Jackpot claim | SUCCESS | joiner2 | 99999800000000 | 99999900000000 | 100000000 | 4622 | 4622 | 0 |
-| 67 | Jackpot claim | SUCCESS | joiner3 | 99999800000000 | 99999900000000 | 100000000 | 4622 | 4622 | 0 |
-| 67 | Jackpot claim | SUCCESS | joiner4 | 99999800000000 | 99999900000000 | 100000000 | 0 | 0 | 0 |
-| 67 | Jackpot claim | SUCCESS | joiner5 | 99999800000000 | 99999900000000 | 100000000 | 0 | 0 | 0 |
-| 67 | Jackpot claim | SUCCESS | sponsor1 | 0 | 0 | 0 | 250774 | 250474 | -300 |
-| 67 | Jackpot claim | SUCCESS | sponsor2 | 5000000000 | 0 | -5000000000 | 0 | 250774 | 250774 |
-| 67 | Jackpot claim | SUCCESS | jackpot | 500000000 | 0 | -500000000 | 0 | 0 | 0 |
-| 69 | Crowdfund claim | SUCCESS | potDeployer | 99999999700000 | 99999999700000 | 0 | 1879 | 2631 | 752 |
-| 69 | Crowdfund claim | SUCCESS | funding | 100000000000000 | 100000000000000 | 0 | 0 | 7528 | 7528 |
-| 69 | Crowdfund claim | SUCCESS | fastpool | 1000000000000 | 1000000000000 | 0 | 50474422 | 50466059 | -8363 |
-| 69 | Crowdfund claim | SUCCESS | joiner1 | 99999900000000 | 100000000000000 | 100000000 | 12962 | 12962 | 0 |
-| 69 | Crowdfund claim | SUCCESS | joiner2 | 99999900000000 | 100000000000000 | 100000000 | 4622 | 4622 | 0 |
-| 69 | Crowdfund claim | SUCCESS | joiner3 | 99999900000000 | 100000000000000 | 100000000 | 4622 | 4622 | 0 |
-| 69 | Crowdfund claim | SUCCESS | joiner4 | 99999900000000 | 100000000000000 | 100000000 | 0 | 0 | 0 |
-| 69 | Crowdfund claim | SUCCESS | joiner5 | 99999900000000 | 100000000000000 | 100000000 | 0 | 0 | 0 |
-| 69 | Crowdfund claim | SUCCESS | crowdfund | 500000000 | 0 | -500000000 | 0 | 0 | 0 |
+| 53 | Mine to end of PoX cycle 2 (step 1, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 40000000 | 50000000 | 10000000 |
+| 55 | Mine to end of PoX cycle 2 (step 2, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 50000000 | 60000000 | 10000000 |
+| 57 | Sequential Claim 2 | SUCCESS | potDeployer | 99999999700000 | 99999999700000 | 0 | 0 | 351 | 351 |
+| 57 | Sequential Claim 2 | SUCCESS | fastpool | 1000000000000 | 1000000000000 | 0 | 0 | 16911257 | 16911257 |
+| 57 | Sequential Claim 2 | SUCCESS | simPox5 | 0 | 0 | 0 | 60000000 | 43000001 | -16999999 |
+| 57 | Sequential Claim 2 | SUCCESS | joiner1 | 99999800000000 | 99999800000000 | 0 | 0 | 4522 | 4522 |
+| 57 | Sequential Claim 2 | SUCCESS | joiner2 | 99999800000000 | 99999800000000 | 0 | 0 | 100 | 100 |
+| 57 | Sequential Claim 2 | SUCCESS | sponsor1 | 0 | 0 | 0 | 0 | 83719 | 83719 |
+| 59 | Mine to end of PoX cycle 3 (step 1, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 43000001 | 53000001 | 10000000 |
+| 61 | Mine to end of PoX cycle 3 (step 2, +1050 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 53000001 | 63000001 | 10000000 |
+| 65 | Mine to sequential STX unlock / reward-release (step 1, +433 blocks) | SUCCESS | simPox5 | 0 | 0 | 0 | 63000001 | 73000001 | 10000000 |
+| 68 | Jackpot claim | SUCCESS | deployer | 99990000000000 | 99995000000000 | 5000000000 | 0 | 0 | 0 |
+| 68 | Jackpot claim | SUCCESS | potDeployer | 99999999700000 | 99999999700000 | 0 | 351 | 405 | 54 |
+| 68 | Jackpot claim | SUCCESS | fastpool | 1000000000000 | 1000000000000 | 0 | 16911257 | 16827538 | -83719 |
+| 68 | Jackpot claim | SUCCESS | joiner1 | 99999800000000 | 99999900000000 | 100000000 | 4522 | 4522 | 0 |
+| 68 | Jackpot claim | SUCCESS | joiner2 | 99999800000000 | 99999900000000 | 100000000 | 100 | 640 | 540 |
+| 68 | Jackpot claim | SUCCESS | joiner3 | 99999800000000 | 99999900000000 | 100000000 | 0 | 0 | 0 |
+| 68 | Jackpot claim | SUCCESS | joiner4 | 99999800000000 | 99999900000000 | 100000000 | 0 | 0 | 0 |
+| 68 | Jackpot claim | SUCCESS | joiner5 | 99999800000000 | 99999900000000 | 100000000 | 0 | 0 | 0 |
+| 68 | Jackpot claim | SUCCESS | sponsor1 | 0 | 0 | 0 | 83719 | 83419 | -300 |
+| 68 | Jackpot claim | SUCCESS | sponsor2 | 5000000000 | 0 | -5000000000 | 0 | 83419 | 83419 |
+| 68 | Jackpot claim | SUCCESS | jackpot | 500000000 | 0 | -500000000 | 0 | 0 | 0 |
+| 70 | Crowdfund claim | SUCCESS | joiner1 | 99999900000000 | 100000000000000 | 100000000 | 4522 | 4522 | 0 |
+| 70 | Crowdfund claim | SUCCESS | joiner2 | 99999900000000 | 100000000000000 | 100000000 | 640 | 640 | 0 |
+| 70 | Crowdfund claim | SUCCESS | joiner3 | 99999900000000 | 100000000000000 | 100000000 | 0 | 0 | 0 |
+| 70 | Crowdfund claim | SUCCESS | joiner4 | 99999900000000 | 100000000000000 | 100000000 | 0 | 0 | 0 |
+| 70 | Crowdfund claim | SUCCESS | joiner5 | 99999900000000 | 100000000000000 | 100000000 | 0 | 0 | 0 |
+| 70 | Crowdfund claim | SUCCESS | crowdfund | 500000000 | 0 | -500000000 | 0 | 0 | 0 |

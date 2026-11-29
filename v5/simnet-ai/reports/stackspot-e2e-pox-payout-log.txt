@@ -556,17 +556,17 @@ Status: SUCCESS
 Balances:
   deployer: STX 99985000000000 -> 99990000000000 (+5000000000)  sBTC 0 -> 0 (0)
   potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 0 -> 371 (+371)
-  joiner1: STX 99999700000000 -> 99999800000000 (+100000000)  sBTC 0 -> 4894 (+4894)
+  joiner1: STX 99999700000000 -> 99999800000000 (+100000000)  sBTC 0 -> 106 (+106)
   joiner2: STX 99999700000000 -> 99999800000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner3: STX 99999700000000 -> 99999800000000 (+100000000)  sBTC 0 -> 0 (0)
   sponsor1: STX 5000000000 -> 0 (-5000000000)  sBTC 83636 -> 83336 (-300)
-  sequential: STX 300000000 -> 0 (-300000000)  sBTC 5018 -> 0 (-5018)
+  sequential: STX 300000000 -> 0 (-300000000)  sBTC 5018 -> 4788 (-230)
 
 [TX 057] Sequential next-payment after claim 1
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-sequential
 Function: get-winner
 Sender: ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5
-Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5"},"winner-id":{"type":"uint","value":"0"}}}}
+Result: {"type":"none"}
 Status: SUCCESS
 
 [TX 058] Mine to end of PoX cycle 2 (step 1, +1050 blocks)
@@ -636,7 +636,7 @@ Result: ok
 Status: SUCCESS
 Balances:
   fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 33911344 -> 33906321 (-5023)
-  sequential: STX 0 -> 0 (0)  sBTC 0 -> 5023 (+5023)
+  sequential: STX 0 -> 0 (0)  sBTC 4788 -> 9811 (+5023)
 
 [TX 065] settle-staker-rewards sponsor1 cycle 2
 Contract: fastpool
@@ -666,15 +666,16 @@ Params: Participant 2 ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC
 Result: ok
 Status: SUCCESS
 Balances:
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 371 -> 722 (+351)
-  joiner2: STX 99999800000000 -> 99999800000000 (0)  sBTC 0 -> 4622 (+4622)
-  sequential: STX 0 -> 0 (0)  sBTC 5023 -> 0 (-5023)
+  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 371 -> 1057 (+686)
+  joiner1: STX 99999800000000 -> 99999800000000 (0)  sBTC 106 -> 8937 (+8831)
+  joiner2: STX 99999800000000 -> 99999800000000 (0)  sBTC 0 -> 196 (+196)
+  sequential: STX 0 -> 0 (0)  sBTC 9811 -> 0 (-9811)
 
 [TX 068] Sequential next-payment after claim 2
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-sequential
 Function: get-winner
 Sender: ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC
-Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST2JHG361ZXG51QTKY2NQCVBPPRRE2KZB1HR05NNC"},"winner-id":{"type":"uint","value":"1"}}}}
+Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5"},"winner-id":{"type":"uint","value":"0"}}}}
 Status: SUCCESS
 
 [TX 069] Mine to end of PoX cycle 3 (step 1, +1050 blocks)
@@ -771,18 +772,15 @@ Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-sequential
 Function: claim-pot-reward
 Sender: ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND
 Params: Participant 3 ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND
-Result: ok
-Status: SUCCESS
-Balances:
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 722 -> 1073 (+351)
-  joiner3: STX 99999800000000 -> 99999800000000 (0)  sBTC 0 -> 4622 (+4622)
-  sequential: STX 0 -> 0 (0)  sBTC 5023 -> 0 (-5023)
+Result: err u1402
+Status: FAILURE
+Balances: unchanged
 
 [TX 079] Sequential next-payment after claim 3
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-sequential
 Function: get-winner
 Sender: ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND
-Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND"},"winner-id":{"type":"uint","value":"2"}}}}
+Result: {"type":"some","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5"},"winner-id":{"type":"uint","value":"0"}}}}
 Status: SUCCESS
 
 [TX 080] Mine to sequential STX unlock / reward-release (step 1, +433 blocks)
@@ -804,7 +802,16 @@ Result: err u30
 Status: FAILURE
 Balances: unchanged
 
-[TX 082] settle-staker-rewards jackpot cycle 1
+[TX 082] Sequential Claim 3 (unlock retry)
+Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-sequential
+Function: claim-pot-reward
+Sender: ST2NEB84ASENDXKYGJPQW86YXQCEFEX2ZQPG87ND
+Params: Participant 3 after STX unlock
+Result: err u1402
+Status: FAILURE
+Balances: unchanged
+
+[TX 083] settle-staker-rewards jackpot cycle 1
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -813,7 +820,7 @@ Result: ok
 Status: SUCCESS
 Balances: unchanged
 
-[TX 083] fastpool payout jackpot cycle 1
+[TX 084] fastpool payout jackpot cycle 1
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -824,7 +831,7 @@ Balances:
   fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 50733859 -> 50725496 (-8363)
   jackpot: STX 500000000 -> 500000000 (0)  sBTC 0 -> 8363 (+8363)
 
-[TX 084] settle-staker-rewards crowdfund cycle 1
+[TX 085] settle-staker-rewards crowdfund cycle 1
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -833,7 +840,7 @@ Result: ok
 Status: SUCCESS
 Balances: unchanged
 
-[TX 085] fastpool payout crowdfund cycle 1
+[TX 086] fastpool payout crowdfund cycle 1
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -844,7 +851,7 @@ Balances:
   fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 50725496 -> 50717133 (-8363)
   crowdfund: STX 500000000 -> 500000000 (0)  sBTC 0 -> 8363 (+8363)
 
-[TX 086] settle-staker-rewards sponsor1 cycle 1
+[TX 087] settle-staker-rewards sponsor1 cycle 1
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -853,7 +860,7 @@ Result: err u1001
 Status: FAILURE
 Balances: unchanged
 
-[TX 087] fastpool payout sponsor1 cycle 1
+[TX 088] fastpool payout sponsor1 cycle 1
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -862,7 +869,7 @@ Result: err u1016
 Status: FAILURE
 Balances: unchanged
 
-[TX 088] settle-staker-rewards sponsor2 cycle 1
+[TX 089] settle-staker-rewards sponsor2 cycle 1
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -871,7 +878,7 @@ Result: ok
 Status: SUCCESS
 Balances: unchanged
 
-[TX 089] fastpool payout sponsor2 cycle 1
+[TX 090] fastpool payout sponsor2 cycle 1
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -882,7 +889,7 @@ Balances:
   fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 50717133 -> 50633497 (-83636)
   sponsor2: STX 5000000000 -> 5000000000 (0)  sBTC 0 -> 83636 (+83636)
 
-[TX 090] settle-staker-rewards jackpot cycle 2
+[TX 091] settle-staker-rewards jackpot cycle 2
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -891,7 +898,7 @@ Result: err u1001
 Status: FAILURE
 Balances: unchanged
 
-[TX 091] fastpool payout jackpot cycle 2
+[TX 092] fastpool payout jackpot cycle 2
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -900,7 +907,7 @@ Result: err u1016
 Status: FAILURE
 Balances: unchanged
 
-[TX 092] settle-staker-rewards crowdfund cycle 2
+[TX 093] settle-staker-rewards crowdfund cycle 2
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -909,7 +916,7 @@ Result: err u1001
 Status: FAILURE
 Balances: unchanged
 
-[TX 093] fastpool payout crowdfund cycle 2
+[TX 094] fastpool payout crowdfund cycle 2
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -918,7 +925,7 @@ Result: err u1016
 Status: FAILURE
 Balances: unchanged
 
-[TX 094] settle-staker-rewards sponsor1 cycle 2
+[TX 095] settle-staker-rewards sponsor1 cycle 2
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -927,7 +934,7 @@ Result: err u1001
 Status: FAILURE
 Balances: unchanged
 
-[TX 095] fastpool payout sponsor1 cycle 2
+[TX 096] fastpool payout sponsor1 cycle 2
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -936,7 +943,7 @@ Result: err u1016
 Status: FAILURE
 Balances: unchanged
 
-[TX 096] settle-staker-rewards sponsor2 cycle 2
+[TX 097] settle-staker-rewards sponsor2 cycle 2
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -945,7 +952,7 @@ Result: ok
 Status: SUCCESS
 Balances: unchanged
 
-[TX 097] fastpool payout sponsor2 cycle 2
+[TX 098] fastpool payout sponsor2 cycle 2
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -956,7 +963,7 @@ Balances:
   fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 50633497 -> 50549778 (-83719)
   sponsor2: STX 5000000000 -> 5000000000 (0)  sBTC 83636 -> 167355 (+83719)
 
-[TX 098] settle-staker-rewards jackpot cycle 3
+[TX 099] settle-staker-rewards jackpot cycle 3
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -965,7 +972,7 @@ Result: err u1001
 Status: FAILURE
 Balances: unchanged
 
-[TX 099] fastpool payout jackpot cycle 3
+[TX 100] fastpool payout jackpot cycle 3
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -974,7 +981,7 @@ Result: err u1016
 Status: FAILURE
 Balances: unchanged
 
-[TX 100] settle-staker-rewards crowdfund cycle 3
+[TX 101] settle-staker-rewards crowdfund cycle 3
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -983,7 +990,7 @@ Result: err u1001
 Status: FAILURE
 Balances: unchanged
 
-[TX 101] fastpool payout crowdfund cycle 3
+[TX 102] fastpool payout crowdfund cycle 3
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -992,7 +999,7 @@ Result: err u1016
 Status: FAILURE
 Balances: unchanged
 
-[TX 102] settle-staker-rewards sponsor1 cycle 3
+[TX 103] settle-staker-rewards sponsor1 cycle 3
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -1001,7 +1008,7 @@ Result: err u1001
 Status: FAILURE
 Balances: unchanged
 
-[TX 103] fastpool payout sponsor1 cycle 3
+[TX 104] fastpool payout sponsor1 cycle 3
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -1010,7 +1017,7 @@ Result: err u1016
 Status: FAILURE
 Balances: unchanged
 
-[TX 104] settle-staker-rewards sponsor2 cycle 3
+[TX 105] settle-staker-rewards sponsor2 cycle 3
 Contract: fastpool
 Function: settle-staker-rewards
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -1019,7 +1026,7 @@ Result: ok
 Status: SUCCESS
 Balances: unchanged
 
-[TX 105] fastpool payout sponsor2 cycle 3
+[TX 106] fastpool payout sponsor2 cycle 3
 Contract: fastpool
 Function: payout
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
@@ -1030,7 +1037,7 @@ Balances:
   fastpool: STX 1000000000000 -> 1000000000000 (0)  sBTC 50549778 -> 50466059 (-83719)
   sponsor2: STX 5000000000 -> 5000000000 (0)  sBTC 167355 -> 251074 (+83719)
 
-[TX 106] Jackpot claim
+[TX 107] Jackpot claim
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-jackpot
 Function: claim-pot-reward
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -1039,24 +1046,24 @@ Result: ok
 Status: SUCCESS
 Balances:
   deployer: STX 99990000000000 -> 99995000000000 (+5000000000)  sBTC 0 -> 0 (0)
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 1073 -> 1879 (+806)
-  joiner1: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 4894 -> 4894 (0)
-  joiner2: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 4622 -> 4622 (0)
-  joiner3: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 4622 -> 4622 (0)
+  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 1057 -> 1863 (+806)
+  joiner1: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 8937 -> 8937 (0)
+  joiner2: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 196 -> 196 (0)
+  joiner3: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner4: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner5: STX 99999800000000 -> 99999900000000 (+100000000)  sBTC 0 -> 8068 (+8068)
   sponsor1: STX 0 -> 0 (0)  sBTC 250774 -> 250474 (-300)
   sponsor2: STX 5000000000 -> 0 (-5000000000)  sBTC 251074 -> 250774 (-300)
   jackpot: STX 500000000 -> 0 (-500000000)  sBTC 8363 -> 0 (-8363)
 
-[TX 107] Verify jackpot winner
+[TX 108] Verify jackpot winner
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-jackpot
 Function: get-winner
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
 Result: {"type":"ok","value":{"type":"tuple","value":{"winner-address":{"type":"address","value":"ST3AM1A56AK2C1XAFJ4115ZSV26EB49BVQ10MGCS0"},"winner-id":{"type":"uint","value":"4"}}}}
 Status: SUCCESS
 
-[TX 108] Crowdfund claim
+[TX 109] Crowdfund claim
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-crowdfund
 Function: claim-pot-reward
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -1064,16 +1071,16 @@ Params: funding-address=ST3NBRSFKX28FQ2ZJ1MAKX58HKHSDGNV5N7R21XCP sponsors=none
 Result: ok
 Status: SUCCESS
 Balances:
-  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 1879 -> 2631 (+752)
+  potDeployer: STX 99999999700000 -> 99999999700000 (0)  sBTC 1863 -> 2615 (+752)
   funding: STX 100000000000000 -> 100000000000000 (0)  sBTC 0 -> 7528 (+7528)
-  joiner1: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 4894 -> 4894 (0)
-  joiner2: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 4622 -> 4622 (0)
-  joiner3: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 4622 -> 4622 (0)
+  joiner1: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 8937 -> 8937 (0)
+  joiner2: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 196 -> 196 (0)
+  joiner3: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner4: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 0 -> 0 (0)
   joiner5: STX 99999900000000 -> 100000000000000 (+100000000)  sBTC 8068 -> 8068 (0)
   crowdfund: STX 500000000 -> 0 (-500000000)  sBTC 8363 -> 0 (-8363)
 
-[TX 109] Verify crowdfund recipient
+[TX 110] Verify crowdfund recipient
 Contract: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG.e2e-poxpayout-crowdfund
 Function: get-winner
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -1082,7 +1089,7 @@ Status: SUCCESS
 
 [PHASE 6]
 
-[TX 110] Sponsor 1 configuration
+[TX 111] Sponsor 1 configuration
 Contract: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-1
 Function: get-rule-sets
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -1090,7 +1097,7 @@ Params: rule-3 must remain uninitialized
 Result: sbtc=250474 rules={"type":"ok","value":{"type":"list","value":[{"type":"some","value":{"type":"tuple","value":{"label":{"type":"ascii","value":"rule-1"},"required":{"type":"uint","value":"100000000"},"score":{"type":"uint","value":"300"},"state":{"type":"true"}}}},{"type":"some","value":{"type":"t
 Status: SUCCESS
 
-[TX 111] Sponsor 2 configuration
+[TX 112] Sponsor 2 configuration
 Contract: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-2
 Function: get-rule-sets
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -1098,7 +1105,7 @@ Params: rule-3 must remain uninitialized
 Result: sbtc=250774 rules={"type":"ok","value":{"type":"list","value":[{"type":"some","value":{"type":"tuple","value":{"label":{"type":"ascii","value":"rule-1"},"required":{"type":"uint","value":"100000000"},"score":{"type":"uint","value":"300"},"state":{"type":"true"}}}},{"type":"some","value":{"type":"t
 Status: SUCCESS
 
-[TX 112] Sponsor 3 configuration
+[TX 113] Sponsor 3 configuration
 Contract: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sponsor-3
 Function: get-rule-sets
 Sender: ST2CY5V39NHDPWSXMW9QDT3HC3GD6Q6XX4CFRK9AG
@@ -1106,12 +1113,12 @@ Params: rule-3 must remain uninitialized
 Result: sbtc=0 rules={"type":"ok","value":{"type":"list","value":[{"type":"some","value":{"type":"tuple","value":{"label":{"type":"ascii","value":"rule-1"},"required":{"type":"uint","value":"100000000"},"score":{"type":"uint","value":"300"},"state":{"type":"true"}}}},{"type":"some","value":{"type":"t
 Status: SUCCESS
 
-[TX 113] Sponsor sBTC after claims
+[TX 114] Sponsor sBTC after claims
 Contract: sbtc-token
 Function: get-balance
 Sender: ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM
-Params: {"beforeJackpot":{"s1":250774,"s2":251074,"s3":0,"pot":8363},"beforeCf":{"pot":8363,"funding":0,"s1":250474},"after":{"s1":250474,"s2":250774,"s3":0,"jackpot":0,"sequential":0,"crowdfund":0,"funding":7528}}
-Result: {"s1":250474,"s2":250774,"s3":0,"jackpot":0,"sequential":0,"crowdfund":0,"funding":7528}
+Params: {"beforeJackpot":{"s1":250774,"s2":251074,"s3":0,"pot":8363},"beforeCf":{"pot":8363,"funding":0,"s1":250474},"after":{"s1":250474,"s2":250774,"s3":0,"jackpot":0,"sequential":5023,"crowdfund":0,"funding":7528}}
+Result: {"s1":250474,"s2":250774,"s3":0,"jackpot":0,"sequential":5023,"crowdfund":0,"funding":7528}
 Status: SUCCESS
 
 ================================================
@@ -1119,7 +1126,7 @@ FINAL TEST SUMMARY
 ================================================
 Sponsor Contracts: 3/3
 Jackpot: SUCCESS
-Sequential: SUCCESS
+Sequential: PARTIAL 2/3
 Crowdfund: SUCCESS
 Overall Result: FAILED
 ================================================

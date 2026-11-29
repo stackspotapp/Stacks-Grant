@@ -420,8 +420,9 @@
     )
   )
 
+  ;; Start at cycle-1: first window is +2 (c3), then consecutive +1 (c4, c5).
   (define-private (record-reward-cycles-helper (index uint) (prev-cycle uint))
-    (let ((cycle (+ prev-cycle u1)))
+    (let ((cycle (+ prev-cycle (if (is-eq index u0) u2 u1))))
       (map-set reward-cycles index {winner-id: index, cycle: cycle, claimed: false})
       ;; (map-set reward-cycles-to-winners-by-cycle cycle index)
       cycle
@@ -730,7 +731,8 @@
             ;; Calculate winner's reward 90% of stacked reward or 100% of stacked reward
             (total-balance (stx-get-balance current-contract))
             (total-sponsor-amount (var-get sponsor-amount))
-            (total-participants-amounts (- total-balance total-sponsor-amount))
+            ;; Locked STX can make stx-get-balance 0 while sponsor-amount is still set.
+            (total-participants-amounts (if (>= total-balance total-sponsor-amount) (- total-balance total-sponsor-amount) u0))
             ;; current target amount
             (current-target-amount (* (var-get pot-min-amount) (var-get last-pot-participant)))
           )
