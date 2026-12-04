@@ -420,9 +420,9 @@
     )
   )
 
-  ;; Start at cycle-1: first window is +2 (c3), then consecutive +1 (c4, c5).
+  ;; Record consecutive reward cycles: current+1 .. current+n
   (define-private (record-reward-cycles-helper (index uint) (prev-cycle uint))
-    (let ((cycle (+ prev-cycle (if (is-eq index u0) u2 u1))))
+    (let ((cycle (+ prev-cycle u1)))
       (map-set reward-cycles index {winner-id: index, cycle: cycle, claimed: false})
       ;; (map-set reward-cycles-to-winners-by-cycle cycle index)
       cycle
