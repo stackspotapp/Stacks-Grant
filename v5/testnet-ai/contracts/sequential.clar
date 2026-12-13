@@ -137,7 +137,7 @@
     )
 
     (define-read-only (unpaid-due-count)
-      (unwrap-panic (fold calc-unpaid-due (participant-ids) (ok u0)))
+      (unwrap! (fold calc-unpaid-due (participant-ids) (ok u0)) u0)
     )
 
     ;; Claim when an ended cycle is unpaid, or when STX has unlocked after all winners were paid.
