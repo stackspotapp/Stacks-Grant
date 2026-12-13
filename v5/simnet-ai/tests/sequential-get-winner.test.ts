@@ -88,7 +88,7 @@ describe("sequential get-winner at each claim window", () => {
   }
 
   beforeEach(() => {
-    simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 6 }, deployer);
+    simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, deployer);
     activateStakingStack(deployer, [lp]);
     simnet.transferSTX(FASTPOOL_LIQ, `${deployer}.fastpool`, lp);
     fundAndStakeFastpoolThreshold(deployer, lp);
@@ -101,7 +101,7 @@ describe("sequential get-winner at each claim window", () => {
   });
 
   it("three joiners, get-winner at each of three claim windows", () => {
-    const deployed = simnet.deployContract(potName, src, { clarityVersion: 6 }, deployer);
+    const deployed = simnet.deployContract(potName, src, { clarityVersion: 7 }, deployer);
     expect(resultLabel(deployed.result)).toBe("ok");
 
     const inited = simnet.callPublicFn(

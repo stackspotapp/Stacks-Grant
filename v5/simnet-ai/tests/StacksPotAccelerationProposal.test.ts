@@ -377,7 +377,7 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
         const deployPot = (tier: (typeof TIERS)[number], index: number): PotRef => {
           const name = `c${String(cycle).padStart(2, "0")}${tier.id.toLowerCase()}${String(index).padStart(2, "0")}`;
           const source = tier.type === "jackpot" ? jackpotQualified : sequentialQualified;
-          const deployed = simnet.deployContract(name, source, { clarityVersion: 6 }, deployer);
+          const deployed = simnet.deployContract(name, source, { clarityVersion: 7 }, deployer);
           expect(isNotErr(deployed.result), failMsg(`deploy ${name}`, deployed.result)).toBe(true);
           deployTxs += 1;
           const potRef: PotRef = {

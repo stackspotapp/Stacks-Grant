@@ -178,7 +178,7 @@ describe("platform sponsor two copies + three pots", () => {
 
   function deployJackpot(name: string) {
     try {
-      const deployed = simnet.deployContract(name, jackpotSrc, { clarityVersion: 6 }, potDeployer);
+      const deployed = simnet.deployContract(name, jackpotSrc, { clarityVersion: 7 }, potDeployer);
       record(name, "deploy", potDeployer, `${potDeployer}.${name}`, "deployContract", deployed.result);
       return deployed;
     } catch (error) {
@@ -244,7 +244,7 @@ describe("platform sponsor two copies + three pots", () => {
   }
 
   beforeEach(() => {
-    simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 6 }, deployer);
+    simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, deployer);
     try {
       activateStakingStack(deployer, []);
     } catch (error) {
@@ -291,7 +291,7 @@ describe("platform sponsor two copies + three pots", () => {
 
   it("two sponsors via sponsor-platform, three pots join/start/claim", () => {
     for (const name of ["sponsor-1", "sponsor-2"] as const) {
-      const deployed = simnet.deployContract(name, sponsorSrc, { clarityVersion: 6 }, deployer);
+      const deployed = simnet.deployContract(name, sponsorSrc, { clarityVersion: 7 }, deployer);
       record("sponsors", `deploy-${name}`, deployer, `${deployer}.${name}`, "deployContract", deployed.result);
       expect(resultLabel(deployed.result)).toBe("ok");
       const allow = call(

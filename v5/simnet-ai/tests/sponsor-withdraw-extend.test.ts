@@ -234,7 +234,7 @@ describe("platform sponsor withdraw + extend", () => {
   }
 
   beforeEach(() => {
-    const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 6 }, platform);
+    const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, platform);
     record("boot", "deployer-init-admin-late", platform, `${platform}.init-admin-late`, "deployContract", initAdmin.result);
     activateStakingStack(platform, [p1, lp]);
     const liq = simnet.transferSTX(FASTPOOL_LIQ, `${platform}.fastpool`, lp);

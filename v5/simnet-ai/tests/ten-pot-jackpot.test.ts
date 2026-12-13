@@ -175,7 +175,7 @@ describe("ten-pot jackpot mix (5x1-cycle, 4x5-cycle, 1x10-cycle)", () => {
 
   function deployPot(scenario: string, name: string) {
     try {
-      const deployed = simnet.deployContract(name, src, { clarityVersion: 6 }, potDeployer);
+      const deployed = simnet.deployContract(name, src, { clarityVersion: 7 }, potDeployer);
       record(scenario, "deploy", potDeployer, potId(name), "deployContract", deployed.result);
       return deployed;
     } catch (error) {
@@ -344,7 +344,7 @@ describe("ten-pot jackpot mix (5x1-cycle, 4x5-cycle, 1x10-cycle)", () => {
 
   beforeEach(() => {
     bootBalances = snapshot("pre-boot", ids);
-    const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 6 }, platform);
+    const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, platform);
     record("boot", "deployer-init-admin-late", platform, `${platform}.init-admin-late`, "deployContract", initAdmin.result);
     const genesisAllowed = simnet.callReadOnlyFn(
       "stackspots",

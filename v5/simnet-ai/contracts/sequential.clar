@@ -731,8 +731,7 @@
             ;; Calculate winner's reward 90% of stacked reward or 100% of stacked reward
             (total-balance (stx-get-balance current-contract))
             (total-sponsor-amount (var-get sponsor-amount))
-            ;; Locked STX can make stx-get-balance 0 while sponsor-amount is still set.
-            (total-participants-amounts (if (>= total-balance total-sponsor-amount) (- total-balance total-sponsor-amount) u0))
+            (total-participants-amounts (if (> total-balance total-sponsor-amount) (- total-balance total-sponsor-amount) u0))
             ;; current target amount
             (current-target-amount (* (var-get pot-min-amount) (var-get last-pot-participant)))
           )

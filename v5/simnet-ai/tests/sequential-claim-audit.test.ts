@@ -197,7 +197,7 @@ describe("sequential pot five-address claim audit", () => {
   function joinAndStart(exec: number) {
     snapshot(`E${exec}-pre-join`, ids());
     try {
-      const deployed = simnet.deployContract(potName, src, { clarityVersion: 6 }, deployer);
+      const deployed = simnet.deployContract(potName, src, { clarityVersion: 7 }, deployer);
       record(`E${exec}`, "deploy", deployer, pot, "deployContract", deployed.result);
       const allowed = simnet.callReadOnlyFn(
         "stackspots",
@@ -307,7 +307,7 @@ describe("sequential pot five-address claim audit", () => {
     );
     snapshot("pre-boot", ids());
     try {
-      const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 6 }, deployer);
+      const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, deployer);
       record("boot", "init-admin-late", deployer, `${deployer}.init-admin-late`, "deployContract", initAdmin.result);
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);

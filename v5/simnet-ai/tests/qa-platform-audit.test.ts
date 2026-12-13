@@ -414,7 +414,7 @@ function deployFn(
   notes = ""
 ) {
   try {
-    const res = simnet.deployContract(name, source, { clarityVersion: 6 }, caller);
+    const res = simnet.deployContract(name, source, { clarityVersion: 7 }, caller);
     if (isNotErr(res.result) && !isErr(res.result)) {
       watch(name, `${caller}.${name}`);
     }

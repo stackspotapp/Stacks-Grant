@@ -80,7 +80,7 @@ describe("sponsor-platform stackspots log", () => {
       .replaceAll(".sbtc-token", `'${deployer}.sbtc-token`)
       .replace(/\n\(contract-call\? [^\n]+ log-pre-init PRE_INIT_LOG\)\s*$/, "\n");
 
-    const deployed = simnet.deployContract("jp-ticket", source, { clarityVersion: 6 }, wallet1);
+    const deployed = simnet.deployContract("jp-ticket", source, { clarityVersion: 7 }, wallet1);
     expect(deployed.result).not.toBeErr();
 
     const allow = simnet.callPublicFn(

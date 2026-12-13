@@ -393,7 +393,7 @@ describe("StacksPot simnet end-to-end integration", () => {
 
     {
       const ran = withBalances(() =>
-        simnet.deployContract("init-admin-late", INIT_ADMIN_SRC, { clarityVersion: 6 }, deployer)
+        simnet.deployContract("init-admin-late", INIT_ADMIN_SRC, { clarityVersion: 7 }, deployer)
       );
       watch("initAdminLate", `${deployer}.init-admin-late`);
       logTx({
@@ -497,7 +497,7 @@ describe("StacksPot simnet end-to-end integration", () => {
     const sponsors = [1, 2, 3].map((i) => {
       const name = `sponsor-${i}`;
       const id = `${deployer}.${name}`;
-      const ran = withBalances(() => simnet.deployContract(name, SPONSOR_SRC, { clarityVersion: 6 }, deployer));
+      const ran = withBalances(() => simnet.deployContract(name, SPONSOR_SRC, { clarityVersion: 7 }, deployer));
       watch(`sponsor${i}`, id);
       const after = snap();
       logTx({
@@ -555,7 +555,7 @@ describe("StacksPot simnet end-to-end integration", () => {
 
     const deployPot = (kind: string, src: string, name: string) => {
       const id = `${potDeployer}.${name}`;
-      const ran = withBalances(() => simnet.deployContract(name, src, { clarityVersion: 6 }, potDeployer));
+      const ran = withBalances(() => simnet.deployContract(name, src, { clarityVersion: 7 }, potDeployer));
       watch(kind.toLowerCase(), id);
       const after = snap();
       logTx({

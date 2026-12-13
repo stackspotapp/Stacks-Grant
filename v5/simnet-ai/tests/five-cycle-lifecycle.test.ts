@@ -163,7 +163,7 @@ describe("five-cycle crowdfund lifecycle audit", () => {
 
   function deployPot(scenario: string, name: string) {
     try {
-      const deployed = simnet.deployContract(name, src, { clarityVersion: 6 }, potDeployer);
+      const deployed = simnet.deployContract(name, src, { clarityVersion: 7 }, potDeployer);
       record(scenario, "deploy", potDeployer, potId(name), "deployContract", deployed.result);
       const genesisHash = simnet.callReadOnlyFn(
         "stackspots",
@@ -237,7 +237,7 @@ describe("five-cycle crowdfund lifecycle audit", () => {
       `IDENTITY platform(deployer)=${platform} clarinet_wallet_1=${clarinetW1} pot_deployer(wallet_2)=${potDeployer} clarity=${(simnet as { getDefaultClarityVersionForCurrentEpoch?: () => string }).getDefaultClarityVersionForCurrentEpoch?.() ?? "unknown"}`
     );
     bootBalances = snapshot("pre-boot", ids);
-    const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 6 }, platform);
+    const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, platform);
     record("boot", "deployer-init-admin-late", platform, `${platform}.init-admin-late`, "deployContract", initAdmin.result);
     const genesisAllowed = simnet.callReadOnlyFn(
       "stackspots",

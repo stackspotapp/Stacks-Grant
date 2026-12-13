@@ -292,7 +292,7 @@ describe("sequential pot five-cycle three-participant audit", () => {
 
   function deploySeq(scenario: string, name: string, owner: string) {
     try {
-      const deployed = simnet.deployContract(name, sequentialSrc, { clarityVersion: 6 }, owner);
+      const deployed = simnet.deployContract(name, sequentialSrc, { clarityVersion: 7 }, owner);
       record(scenario, "deploy", owner, potId(owner, name), "deployContract", deployed.result);
       const copyHash = simnet.callReadOnlyFn(
         "stackspots",
@@ -535,7 +535,7 @@ describe("sequential pot five-cycle three-participant audit", () => {
   }
 
   function deployPlatformSponsorCopy(name: "sponsor-1" | "sponsor-2") {
-    const deployed = simnet.deployContract(name, sponsorSrc, { clarityVersion: 6 }, platform);
+    const deployed = simnet.deployContract(name, sponsorSrc, { clarityVersion: 7 }, platform);
     record("sponsors", `deploy-${name}`, platform, `${platform}.${name}`, "deployContract", deployed.result);
     const allow = call(
       "sponsors",
@@ -565,7 +565,7 @@ describe("sequential pot five-cycle three-participant audit", () => {
   beforeEach(() => {
     snapshot("pre-boot", ids());
     try {
-      const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 6 }, platform);
+      const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, platform);
       record("boot", "init-admin-late", platform, `${platform}.init-admin-late`, "deployContract", initAdmin.result);
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
