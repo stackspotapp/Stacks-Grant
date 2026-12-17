@@ -8,91 +8,80 @@ cache_dir = "./.cache"
 [[project.requirements]]
 contract_id = "SP2PABAF9FTAJYNFZH93XENAJ8FVY99RRM50D2JG9.nft-trait"
 
-# Check-checker settings:
-# trusted_sender: if true, inputs are trusted after tx_sender has been checked.
-# trusted_caller: if true, inputs are trusted after contract-caller has been checked.
-# callee_filter: if true, untrusted data may be passed into a private function without a
-# warning, if it gets checked inside. This check will also propagate up to the
-# caller.
-# More informations: https://www.hiro.so/blog/new-safety-checks-in-clarinet
-
-[repl.analysis]
-passes = ["check_checker"]
-check_checker = { trusted_sender = false, trusted_caller = false, callee_filter = false }
 
 [contracts]
 
 [contracts.sbtc-registry]
 path = "contracts/sbtc-registry.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.sbtc-token]
 path = "contracts/sbtc-token.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.sbtc-withdrawal]
 path = "contracts/sbtc-withdrawal.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.sim-pox-5]
 path = "contracts/sim-pox-5.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.fastpool]
 path = "contracts/fastpool.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.stackspot-pots-trait]
 path = "contracts/stackspot-pots-trait.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.stackspot-sponsor-trait]
 path = "contracts/stackspot-sponsor-trait.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.stackspot-vrf]
 path = "contracts/stackspot-vrf.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.stackspots]
 path = "contracts/stackspots.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.crowd-fund]
 path = "contracts/crowd-fund.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.stackspot-sponsor]
 path = "contracts/stackspot-sponsor.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.init-admin]
 path = "contracts/init-admin.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.stackspot-pre-init-logs]
 path = "contracts/stackspot-pre-init-logs.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.jackpot]
 path = "contracts/jackpot.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"
 
 [contracts.sequential]
 path = "contracts/sequential.clar"
 clarity_version = 7
-epoch = "latest"
+epoch = "4.1"

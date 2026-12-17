@@ -1,6 +1,6 @@
 ;; title: stackspots-trait
 ;; version: 1.0.0
-;; clarity-version: 6
+;; clarity-version: 7
 ;; summary: Trait for stackspots pot contracts
 ;; description: Shared read API implemented by jackpot, sequential, and crowd-fund pots.
 

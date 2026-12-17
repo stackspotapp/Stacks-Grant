@@ -7,17 +7,24 @@
   "scripts": {
     "test": "vitest run",
     "test:report": "vitest run -- --coverage --costs",
-    "test:watch": "chokidar \"tests/**/*.ts\" \"contracts/**/*.clar\" -c \"npm run test:report\""
+    "test:watch": "chokidar \"tests/**/*.ts\" \"contracts/**/*.clar\" -c \"npm run test:report\"",
+    "fuzz": "node fuzz/stateful-campaign.mjs",
+    "fuzz:rv": "rv . stackspot-sponsor invariant --seed=42 --runs=500",
+    "fuzz:findings": "rv . stackspot-vrf test --seed=42 --runs=100; rv . crowd-fund invariant --seed=7 --runs=500; node fuzz/stateful-campaign.mjs --strict"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@stacks/clarinet-sdk": "^3.9.0",
+    "@stacks/clarinet-sdk": "4.3.0",
     "@stacks/transactions": "^7.2.0",
     "@types/node": "^24.4.0",
     "chokidar-cli": "^3.0.0",
     "exceljs": "^4.4.0",
     "vitest": "^4.1.8",
-    "vitest-environment-clarinet": "^3.0.0"
+    "vitest-environment-clarinet": "4.0.0"
+  },
+  "devDependencies": {
+    "@stacks/rendezvous": "1.2.0",
+    "fast-check": "4.10.3"
   }
 }

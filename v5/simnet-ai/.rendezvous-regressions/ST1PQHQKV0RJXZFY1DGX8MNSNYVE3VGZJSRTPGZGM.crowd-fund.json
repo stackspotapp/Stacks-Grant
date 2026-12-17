@@ -1,0 +1,11 @@
+{
+  "invariant": [
+    {
+      "seed": 7,
+      "numRuns": 102,
+      "counterexamplePath": "101:0:0:0:1:1:0",
+      "timestamp": 1797500189258
+    }
+  ],
+  "test": []
+}
