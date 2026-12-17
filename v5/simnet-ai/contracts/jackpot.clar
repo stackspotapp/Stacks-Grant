@@ -877,3 +877,22 @@
   (print PRE_INIT_LOG)
   
   (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspot-pre-init-logs log-pre-init PRE_INIT_LOG)
+
+;; Rendezvous invariants (simnet only; Clarinet strips them from deployments).
+;; They state the intended behavior from v5/security-review.md and fail on the current code.
+  ;; #[env(simnet)]
+  (define-map context (string-ascii 100) {called: uint})
+  ;; #[env(simnet)]
+  (define-private (update-context (function-name (string-ascii 100)) (called uint))
+    (ok (map-set context function-name {called: called})))
+
+  ;; V5-03: once the treasury is staked, cancel must not end the pot; the yield is only
+  ;; reachable through claim-pot-reward, which a cancelled pot rejects.
+  ;; #[env(simnet)]
+  (define-read-only (invariant-started-pot-never-cancelled)
+    (not (and (var-get pot-cancelled) (is-some (var-get lock-burn-height)))))
+
+  ;; V5-05: a pot nobody has joined cannot be cancelled (anyone could otherwise kill it).
+  ;; #[env(simnet)]
+  (define-read-only (invariant-unjoined-pot-never-cancelled)
+    (not (and (var-get pot-cancelled) (is-none (var-get first-user-joined)))))

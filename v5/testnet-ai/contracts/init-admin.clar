@@ -17,7 +17,10 @@
     (try! (contract-call? .stackspots set-pot-contract-hash .jackpot true))
     (try! (contract-call? .stackspots set-pot-contract-hash .crowd-fund true))
     (try! (contract-call? .stackspots set-pot-contract-hash .sequential true))
-    ;; Publish dependency so simnet allowlists `.stackspot-sponsor` after it exists.
+    ;; Call the sponsor template so Clarinet orders this contract after it; the sponsor
+    ;; principal alone is not a dependency, and init-admin then ran before the sponsor
+    ;; existed in the simnet plan and allowlisted nothing.
+    (unwrap! (contract-call? .stackspot-sponsor get-total-rule-score) ERR_UNAUTHORIZED)
     (try! (contract-call? .stackspots update-platform-sponsor-contract .stackspot-sponsor true))
     (var-set initialized true)
     (ok true)
