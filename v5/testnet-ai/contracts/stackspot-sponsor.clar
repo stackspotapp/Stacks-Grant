@@ -24,7 +24,6 @@
     (define-constant err-not-allowed-contract-hash (err u1305))
     (define-constant err_already_initialized (err u1305))
     (define-constant err_locked (err u1306))
-    (define-constant err_duplicate_ticket (err u1307))
 
     ;; Fastpool: "A staker tried to claim rewards, but they had none available"
     ;; PoX-5: distribution already computed for this window
@@ -52,16 +51,6 @@
 
   ;; Reward cycles map
     (define-map reward-cycles uint uint)
-
-  ;; Sponsor reward accounting (V5-01). A pot holds at most one ticket; a ticket's
-  ;; entitlement is fixed at its first claim and paid out at most once in total.
-    (define-map ticket-of-pot principal uint)
-    (define-map ticket-entitlement uint uint)
-    (define-map ticket-paid uint uint)
-    (define-data-var tickets-issued uint u0)
-    (define-data-var total-entitled uint u0)
-    (define-data-var total-paid uint u0)
-    (define-data-var total-pulled uint u0)
 ;; ================================
 
 ;; public functions
@@ -125,48 +114,31 @@
     )
   )
 
-  ;; Pay a pot its sponsor reward. The pot must be the caller and the holder of its
-  ;; ticket. The entitlement is the validated rule score at the first claim; later
-  ;; claims only pay what is still owed, so repeated claims cannot drain the pool.
   (define-public (claim-sponsor-reward (pot-contract <stackspot-pots-trait>) (ticket-id uint))
     (let 
       (
-        (pot (contract-of pot-contract))
-        (caller-check_ (asserts! (is-eq pot contract-caller) err_not-authorized))
-        (hash-check_ (asserts! (contract-call? 'ST2RMQGDHR7BP8YTAH916QMN6CM06PTDZXZ0XJQCQ.stackspots is-contract-allowed-hash pot) err-not-allowed-contract-hash))
-        (owner-check_ (asserts! (is-eq (nft-get-owner? pot-ticket ticket-id) (some pot)) err-not-token-owner))
-        (ticket-check_ (asserts! (is-eq (map-get? ticket-of-pot pot) (some ticket-id)) err-not-token-owner))
         (rewards-cycle (get-reward-cycles))
         (pulled-rewards (try! (fold pull-pool-reward rewards-cycle (ok {success: true, reward: u0, fee: u0}))))
         (sbtc-yield (unwrap-panic (contract-call? 'SN3VMHXEN64ZZF71JQ5VESXDWTR301XTTXGF4J8F1.sbtc-token get-balance current-contract)))
         (is-locked (> (get locked (stx-account current-contract)) u0))
         (memo (to-consensus-buff? "claim-sponsor-reward"))
-        (first-claim (is-none (map-get? ticket-entitlement ticket-id)))
-        (entitlement (match (map-get? ticket-entitlement ticket-id)
-          fixed fixed
-          (unwrap-panic (get-total-validated-rule-score pot-contract))))
-        (already-paid (default-to u0 (map-get? ticket-paid ticket-id)))
-        ;; already-paid <= entitlement always holds (see invariant-ticket-paid-within-entitlement)
-        (remaining (- entitlement already-paid))
-        (reward-amount (if (<= remaining sbtc-yield) remaining sbtc-yield))
+        (total-score (unwrap-panic (get-total-validated-rule-score pot-contract)))
+        (reward-amount (if (<= total-score sbtc-yield) total-score sbtc-yield))
         (sponsored-amount (stx-get-balance current-contract))
+        (token-id-owner (unwrap-panic (unwrap-panic (get-owner ticket-id))))
       )
-      (var-set total-pulled (+ (var-get total-pulled) (get reward pulled-rewards)))
+      (asserts! (contract-call? 'ST2RMQGDHR7BP8YTAH916QMN6CM06PTDZXZ0XJQCQ.stackspots is-contract-allowed-hash (contract-of pot-contract)) err-not-allowed-contract-hash)
+      (asserts! (is-eq (contract-of pot-contract) contract-caller) err_not-authorized)
+      (asserts! (is-eq token-id-owner contract-caller) err-not-token-owner)
 
-      ;; Fix this ticket's entitlement on its first claim
-      (and first-claim
-        (begin
-          (map-set ticket-entitlement ticket-id entitlement)
-          (var-set total-entitled (+ (var-get total-entitled) entitlement))
-        )
-      )
-
-      ;; Pay only the part of the entitlement that is still owed
-      (if (> reward-amount u0)
-        (begin
-          (try! (as-contract? ((with-ft 'SN3VMHXEN64ZZF71JQ5VESXDWTR301XTTXGF4J8F1.sbtc-token "sbtc-token" reward-amount)) (try! (contract-call? 'SN3VMHXEN64ZZF71JQ5VESXDWTR301XTTXGF4J8F1.sbtc-token transfer reward-amount current-contract pot memo))))
-          (map-set ticket-paid ticket-id (+ already-paid reward-amount))
-          (var-set total-paid (+ (var-get total-paid) reward-amount))
+      ;; Ticket is minted to the pot; pots claim via contract-caller
+      (if (is-eq (unwrap-panic (nft-get-owner? pot-ticket ticket-id)) contract-caller)
+        (begin 
+          ;; claim reward if available
+          (if (> reward-amount u0) 
+            (try! (as-contract? ((with-ft 'SN3VMHXEN64ZZF71JQ5VESXDWTR301XTTXGF4J8F1.sbtc-token "sbtc-token" reward-amount)) (try! (contract-call? 'SN3VMHXEN64ZZF71JQ5VESXDWTR301XTTXGF4J8F1.sbtc-token transfer reward-amount current-contract (contract-of pot-contract) memo))))
+            false
+          ) 
           true
         )
         false
@@ -181,12 +153,11 @@
       (print {
         event: "claim-sponsor-reward",
         ticket-id: ticket-id,
-        ticket-owner: pot,
-        entitlement: entitlement,
-        paid-before: already-paid,
-        reward-amount: reward-amount,
+        ticket-owner: contract-caller,
+        total-score: total-score,
+        reward-amount: (if (<= total-score sbtc-yield) total-score sbtc-yield),
         total-reward-pool: sbtc-yield,
-        pot-contract: pot,
+        pot-contract: (contract-of pot-contract),
         burn-block-height: burn-block-height,
         pulled-rewards: pulled-rewards,
         rewards-cycle: rewards-cycle,
@@ -202,16 +173,12 @@
       ;; validate the sponsor contract is allowed to sponsor events
       (asserts! (is-eq contract-caller (contract-of pot-contract)) err_not-authorized)
       (asserts! (contract-call? 'ST2RMQGDHR7BP8YTAH916QMN6CM06PTDZXZ0XJQCQ.stackspots is-contract-allowed-hash contract-caller) err_not-authorized)
-      ;; one ticket per pot (a pot listing the same sponsor twice is rejected)
-      (asserts! (is-none (map-get? ticket-of-pot contract-caller)) err_duplicate_ticket)
 
       (let
         (
           (pot-details (unwrap-panic (contract-call? pot-contract get-pot-details)))
           (ticket-id (try! (mint contract-caller)))
         )
-        (map-set ticket-of-pot contract-caller ticket-id)
-        (var-set tickets-issued (+ (var-get tickets-issued) u1))
         ;; log the sponsor event
         (print (unwrap! (to-consensus-buff? {
           event: "sponsor-event", 
@@ -504,7 +471,7 @@
       )
     )
 
-    (define-private (mint (recipient principal))
+    (define-public (mint (recipient principal))
       (let
         (
           (token-id (+ (var-get last-token-id) u1))

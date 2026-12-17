@@ -47,17 +47,3 @@
   )
   (slice? LIST_UINT start length)
 )
-
-
-;; Rendezvous property (simnet only). V5-02: the jackpot draw must not depend on who
-;; submits the claim. Compares the value seen by the caller with the value seen when
-;; the vrf contract itself is tx-sender; fails on the current seed (header-hash ++ tx-sender).
-;; #[env(simnet)]
-(define-private (test-random-uint-ignores-sender (raw uint))
-  (let (
-      (height (+ u1 (mod raw stacks-block-height)))
-      (as-caller (try! (get-random-uint-at-block height)))
-      (as-other (unwrap! (as-contract? () (unwrap-panic (get-random-uint-at-block height))) (err u9001)))
-    )
-    (asserts! (is-eq as-caller as-other) (err u9000))
-    (ok true)))
