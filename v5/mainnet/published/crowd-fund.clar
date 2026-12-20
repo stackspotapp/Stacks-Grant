@@ -1,6 +1,6 @@
 ;; title: crowd-fund
 ;; version: 1.0.0
-;; summary: Stackspots Crowd-fund pot (testnet / PoX-5)
+;; summary: Stackspots Crowd-fund pot (mainnet / PoX-5)
 ;; description: Fixed funding recipient. Staking + payouts happen on this contract.
 
 ;; --- TRAITS

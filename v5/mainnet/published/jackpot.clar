@@ -1,6 +1,6 @@
 ;; title: jackpot
 ;; version: 1.0.0
-;; summary: Stackspots Jackpot pot (testnet / PoX-5)
+;; summary: Stackspots Jackpot pot (mainnet / PoX-5)
 ;; description: Random winner selection. Staking + payouts happen on this contract.
 
 ;; --- TRAITS

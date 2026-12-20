@@ -1,6 +1,6 @@
 ;; title: sequential
 ;; version: 1.0.0
-;; summary: Stackspots Sequential pot (testnet / PoX-5)
+;; summary: Stackspots Sequential pot (mainnet / PoX-5)
 ;; description: Crowd-fund pot flow. Winners are joiners, one recorded reward
 ;; cycle each; missed cycles catch up on the next claim.
 
