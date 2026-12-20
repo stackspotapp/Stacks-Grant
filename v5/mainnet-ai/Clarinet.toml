@@ -1,0 +1,72 @@
+[project]
+name = "mainnet-ai"
+description = "Stackspots mainnet (PoX-5): stackspots logs + admin; pots stake and pay out via FastPool"
+authors = []
+telemetry = false
+cache_dir = "./.cache"
+
+[[project.requirements]]
+contract_id = "SP000000000000000000002Q6VF78.pox-5"
+
+[[project.requirements]]
+contract_id = "SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token"
+
+[[project.requirements]]
+contract_id = "SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager"
+
+[contracts]
+
+[contracts.nft-trait]
+path = "contracts/nft-trait.clar"
+clarity_version = 1
+epoch = "2.05"
+
+[contracts.stackspot-pots-trait]
+path = "contracts/stackspot-pots-trait.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.stackspot-sponsor-trait]
+path = "contracts/stackspot-sponsor-trait.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.stackspot-vrf]
+path = "contracts/stackspot-vrf.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.stackspots]
+path = "contracts/stackspots.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.stackspot-pre-init-logs]
+path = "contracts/stackspot-pre-init-logs.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.crowd-fund]
+path = "contracts/crowd-fund.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.jackpot]
+path = "contracts/jackpot.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.sequential]
+path = "contracts/sequential.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.stackspot-sponsor]
+path = "contracts/stackspot-sponsor.clar"
+clarity_version = 7
+epoch = "4.1"
+
+[contracts.init-admin]
+path = "contracts/init-admin.clar"
+clarity_version = 7
+epoch = "4.1"

@@ -1,0 +1,9 @@
+[network]
+name = "mainnet"
+stacks_node_rpc_address = "https://api.hiro.so"
+deployment_fee_rate = 10
+
+[accounts.deployer]
+# stx_address: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+# Do not commit a live mnemonic. Encrypt with: clarinet deployments encrypt
+mnemonic = "<YOUR PRIVATE MAINNET MNEMONIC HERE>"

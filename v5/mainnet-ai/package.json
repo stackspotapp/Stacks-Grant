@@ -1,0 +1,18 @@
+{
+  "name": "mainnet-ai",
+  "version": "1.0.0",
+  "description": "Stackspots v5 mainnet contracts (Clarity 7 / epoch 4.1).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest run"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@stacks/clarinet-sdk": "4.3.0",
+    "@stacks/transactions": "^7.2.0",
+    "@types/node": "^24.4.0",
+    "vitest": "^4.1.8",
+    "vitest-environment-clarinet": "4.0.0"
+  }
+}

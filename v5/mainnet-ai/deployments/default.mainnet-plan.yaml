@@ -1,0 +1,95 @@
+id: 0
+name: Mainnet deployment
+network: mainnet
+stacks-node: https://api.hiro.so
+plan:
+  batches:
+  - id: 0
+    transactions:
+    - transaction-type: contract-publish
+      contract-name: nft-trait
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 170000
+      path: contracts/nft-trait.clar
+      anchor-block-only: true
+      clarity-version: 1
+    epoch: "2.05"
+  - id: 1
+    transactions:
+    - transaction-type: contract-publish
+      contract-name: stackspot-pots-trait
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 172054
+      path: contracts/stackspot-pots-trait.clar
+      anchor-block-only: true
+      clarity-version: 7
+    - transaction-type: contract-publish
+      contract-name: stackspot-sponsor-trait
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 171893
+      path: contracts/stackspot-sponsor-trait.clar
+      anchor-block-only: true
+      clarity-version: 7
+    - transaction-type: contract-publish
+      contract-name: stackspot-vrf
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 172161
+      path: contracts/stackspot-vrf.clar
+      anchor-block-only: true
+      clarity-version: 7
+    - transaction-type: contract-publish
+      contract-name: stackspots
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 175379
+      path: contracts/stackspots.clar
+      anchor-block-only: true
+      clarity-version: 7
+    - transaction-type: contract-publish
+      contract-name: stackspot-pre-init-logs
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 171800
+      path: contracts/stackspot-pre-init-logs.clar
+      anchor-block-only: true
+      clarity-version: 7
+    epoch: "4.1"
+  - id: 2
+    transactions:
+    - transaction-type: contract-publish
+      contract-name: crowd-fund
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 180957
+      path: contracts/crowd-fund.clar
+      anchor-block-only: true
+      clarity-version: 7
+    - transaction-type: contract-publish
+      contract-name: jackpot
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 175379
+      path: contracts/jackpot.clar
+      anchor-block-only: true
+      clarity-version: 7
+    - transaction-type: contract-publish
+      contract-name: sequential
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 180000
+      path: contracts/sequential.clar
+      anchor-block-only: true
+      clarity-version: 7
+    - transaction-type: contract-publish
+      contract-name: stackspot-sponsor
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 175326
+      path: contracts/stackspot-sponsor.clar
+      anchor-block-only: true
+      clarity-version: 7
+    epoch: "4.1"
+  - id: 3
+    transactions:
+    - transaction-type: contract-publish
+      contract-name: init-admin
+      expected-sender: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
+      cost: 172001
+      path: contracts/init-admin.clar
+      anchor-block-only: true
+      clarity-version: 7
+    epoch: "4.1"
