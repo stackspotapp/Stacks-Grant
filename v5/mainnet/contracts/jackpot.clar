@@ -4,9 +4,9 @@
 ;; description: Random winner selection. Staking + payouts happen on this contract.
 
 ;; --- TRAITS
-  (impl-trait 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-pots-trait.stackspot-pots-trait)
-  (use-trait stackspot-pots-trait 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-pots-trait.stackspot-pots-trait)
-  (use-trait stackspot-sponsor-trait 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-sponsor-trait.stackspot-sponsor-trait)
+  (impl-trait .stackspot-pots-trait.stackspot-pots-trait)
+  (use-trait stackspot-pots-trait .stackspot-pots-trait.stackspot-pots-trait)
+  (use-trait stackspot-sponsor-trait .stackspot-sponsor-trait.stackspot-sponsor-trait)
 ;; --------------------------------------------------------------------------------------------
 
 ;; CONATANTS
@@ -47,7 +47,7 @@
 
   (define-constant pot-type "jackpot")
   ;; Platform, pot-treasury and admin addresses
-    (define-constant platform_address (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots get-platform-treasury))
+    (define-constant platform_address (contract-call? .stackspots get-platform-treasury))
     (define-constant pot_treasury_address current-contract)
     (define-constant pot_admin tx-sender)
   ;; ---
@@ -196,13 +196,13 @@
   )
 
   (define-read-only (get-pot-id)
-    (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots get-token-id current-contract)
+    (contract-call? .stackspots get-token-id current-contract)
   )
 
   (define-read-only (get-pot-participants-list)
     (let (
         (participants-count (var-get last-pot-participant))
-        (n (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 participants-count))
+        (n (contract-call? .stackspot-vrf generate-list u0 participants-count))
         (participants (match n
           value (map get-by-id-helper-private value)
           (list)
@@ -220,7 +220,7 @@
   (define-read-only (get-sponsors-list)
     (let 
       (
-        (n (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 (var-get last-sponsors-count)))
+        (n (contract-call? .stackspot-vrf generate-list u0 (var-get last-sponsors-count)))
         (participants 
           (match n
             value (map get-by-id-helper-sponsor value)
@@ -237,7 +237,7 @@
   )
 
   (define-read-only (get-reward-cycles) 
-    (let ((range (unwrap-panic (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 (var-get pot-cycle)))))
+    (let ((range (unwrap-panic (contract-call? .stackspot-vrf generate-list u0 (var-get pot-cycle)))))
       (map get-reward-cycle-by-index range)
     )
   )
@@ -349,7 +349,7 @@
     (let 
         (
             ;; Get random digit from VRF
-            (vrf-random-digit (unwrap! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf get-random-uint-at-block stacks-block-height) err_not_found))
+            (vrf-random-digit (unwrap! (contract-call? .stackspot-vrf get-random-uint-at-block stacks-block-height) err_not_found))
             (winner-id (mod vrf-random-digit (var-get last-pot-participant)))
             (winner-values (unwrap! (map-get? pot-participants-by-id winner-id) err_not_found))
             (winner-address (get participant winner-values))
@@ -375,7 +375,7 @@
   (define-private (record-reward-cycles)
     (let (
         (current-cycle (contract-call? 'SP000000000000000000002Q6VF78.pox-5 current-pox-reward-cycle))
-        (record-range (unwrap-panic (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 (var-get pot-cycle))))
+        (record-range (unwrap-panic (contract-call? .stackspot-vrf generate-list u0 (var-get pot-cycle))))
       )
       (fold record-reward-cycles-helper record-range current-cycle)
       (get-reward-cycles)
@@ -454,7 +454,7 @@
 
           (print payload)
 
-          (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots register-pot payload contract)
+          (contract-call? .stackspots register-pot payload contract)
         )
       )
     )
@@ -508,7 +508,7 @@
             }) err_not_found))
           )
           (print payload)
-          (try! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots log-join-pot payload))
+          (try! (contract-call? .stackspots log-join-pot payload))
         )
 
         ;; Execution Complete
@@ -556,7 +556,7 @@
             }) err_not_found))
           )
           (print payload)
-          (try! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots log-join-pot-as-sponsor payload))
+          (try! (contract-call? .stackspots log-join-pot-as-sponsor payload))
         )
 
         ;; Execution Complete
@@ -618,7 +618,7 @@
             )
           )
           (print (merge {pot-participants: (unwrap! (get-pot-participants-list) err_not_found)} payload))
-          (try! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots log-start-pot (unwrap! (to-consensus-buff? payload ) err_not_found)))
+          (try! (contract-call? .stackspots log-start-pot (unwrap! (to-consensus-buff? payload ) err_not_found)))
         )
 
         ;; Execution complete
@@ -770,7 +770,7 @@
                 } payload)
               )
 
-              (try! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots log-claim-pot-reward (unwrap-panic (to-consensus-buff? payload))))
+              (try! (contract-call? .stackspots log-claim-pot-reward (unwrap-panic (to-consensus-buff? payload))))
             )     
           ;;  ---
 
@@ -841,7 +841,7 @@
             })))
           )
           (print payload)
-          (try! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots log-cancel-pot payload))
+          (try! (contract-call? .stackspots log-cancel-pot payload))
         )
 
         ;; Execution complete
@@ -875,4 +875,4 @@
 
   (print PRE_INIT_LOG)
   
-  (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-pre-init-logs log-pre-init PRE_INIT_LOG)
+  (contract-call? .stackspot-pre-init-logs log-pre-init PRE_INIT_LOG)

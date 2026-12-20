@@ -4,7 +4,7 @@
 ;; description: This contract is used to sponsor the Stackspots platform.
 
 ;; traits
-  (impl-trait 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.nft-trait.nft-trait)
+  (impl-trait 'SP2PABAF9FTAJYNFZH93XENAJ8FVY99RRM50D2JG9.nft-trait.nft-trait)
   (impl-trait 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-sponsor-trait.stackspot-sponsor-trait)
   (use-trait stackspot-pots-trait 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-pots-trait.stackspot-pots-trait)
 ;; ================================

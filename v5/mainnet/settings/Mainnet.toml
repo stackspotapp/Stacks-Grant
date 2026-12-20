@@ -5,5 +5,7 @@ deployment_fee_rate = 10
 
 [accounts.deployer]
 # stx_address: SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42
-# Do not commit a live mnemonic. Encrypt with: clarinet deployments encrypt
-mnemonic = "<YOUR PRIVATE MAINNET MNEMONIC HERE>"
+# derivation must be m/44'/5757'/0'/0/1
+# Do not commit a live mnemonic (repo gitignores settings/*).
+mnemonic = "visit room people script candy marriage feel broken garlic little oil ginger critic story equal loyal hour aspect strike feed expect help noise pyramid"
+derivation = "m/44'/5757'/0'/0/1"

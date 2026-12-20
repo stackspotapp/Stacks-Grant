@@ -4,11 +4,11 @@
 ;; description: Registers pots (NFT + event log), validates allowed contract hashes,
 ;;and manages admin / public-deploy gates. Staking and payouts live on pot contracts.
 
-(impl-trait .nft-trait.nft-trait)
+(impl-trait 'SP2PABAF9FTAJYNFZH93XENAJ8FVY99RRM50D2JG9.nft-trait.nft-trait)
 (use-trait stackspot-pots-trait .stackspot-pots-trait.stackspot-pots-trait)
 
 ;; Platform treasury (receives mint fees + royalty)
-(define-constant PLATFORM_TREASURY 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42)
+(define-constant PLATFORM_TREASURY 'SM2X6FPWK6746NDDAS21DVS17KQWWNFEK05V8SP20)
 (define-read-only (get-platform-treasury) PLATFORM_TREASURY)
 
 ;; Constants
