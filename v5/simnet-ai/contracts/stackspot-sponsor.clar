@@ -69,8 +69,7 @@
     (let
       (
         (is-staking (> (get locked (stx-account current-contract)) u0))
-        (prepare-window (get prepare-start (unwrap! (get-pool-config (default-to burn-block-height (var-get lock-burn-height))) err_not_found)))
-        (reward-cycle (record-reward-cycles))
+        (prepare-window (get prepare-start (unwrap! (get-pool-config (default-to burn-block-height (var-get lock-burn-height))) err_not_found)))        
       ) 
         (asserts! (< burn-block-height prepare-window) err_try_again_after_prepare_start)
         (asserts! (>= amount (get-minimum-sponsor-amount)) err_insufficient_sponsor_balance)
@@ -102,6 +101,7 @@
         ;; Action log (stackspots)
         (let 
           (
+            (reward-cycle (record-reward-cycles))
             (payload (unwrap! (to-consensus-buff? {
               event: "sponsor-platform",
               amount: amount,

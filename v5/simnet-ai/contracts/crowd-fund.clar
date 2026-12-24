@@ -778,13 +778,12 @@
           (total-participants-delegations (- total-delgations (var-get sponsor-amount)))
           (is-locked (> (get locked (stx-account current-contract)) u0))
         )
-        (asserts! (not (var-get pot-cancelled)) err_pot_cancelled)
-        (asserts! 
-          (or 
-            (and (> burn-block-height (+ (default-to u0 (var-get lock-burn-height)) (* more_than_one_cycle (var-get pot-cycle)))) is-locked) 
-            (and (> burn-block-height (+ (default-to u0 (var-get first-user-joined)) more_than_one_cycle)) (not is-locked))
-          ) 
-        err_too_early)
+        (asserts! (is-none (var-get lock-burn-height)) err_too_early)
+        (asserts! (not is-locked) err_too_early)
+        (match (var-get first-user-joined)
+          joined (asserts! (> burn-block-height (+ joined more_than_one_cycle)) err_too_early)
+          (asserts! (is-eq tx-sender pot_admin) err_unauthorized)
+        )
         (asserts! (is-eq (contract-of pot-contract) current-contract) err_unauthorized)
 
         ;; Unstake treasury from PoX-5 if intended staked cycle has passed
