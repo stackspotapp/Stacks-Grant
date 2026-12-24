@@ -6,6 +6,8 @@ Do **not** commit `settings/Mainnet.toml` (repo gitignore: `settings/*`).
 
 Deployer: `SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42` (path `m/44'/5757'/0'/0/1`)
 
+Platform treasury (mint fee + sBTC royalty; `stackspots.get-platform-treasury`): `SM2X6FPWK6746NDDAS21DVS17KQWWNFEK05V8SP20`. This is **not** the deployer.
+
 | Contract | FQN |
 |---|---|
 | stackspot-pots-trait | `…stackspot-pots-trait` |
@@ -19,7 +21,7 @@ Deployer: `SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42` (path `m/44'/5757'/0'/0/1`
 | stackspot-sponsor | `…stackspot-sponsor` |
 | init-admin | `…init-admin` (constructor allowlists the three pots + sponsor) |
 
-External (already on chain, not published): SIP-009 `SP2PABAF9FTAJYNFZH93XENAJ8FVY99RRM50D2JG9.nft-trait`, `SP000000000000000000002Q6VF78.pox-5`, `SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager`, `SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token`.
+External (already on chain, not published): SIP-009 `SP2PABAF9FTAJYNFZH93XENAJ8FVY99RRM50D2JG9.nft-trait.nft-trait`, `SP000000000000000000002Q6VF78.pox-5`, `SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager`, `SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token`.
 
 ## Checklist
 
@@ -39,6 +41,6 @@ On epoch 4.1, **new contracts must be Clarity 7**. Do not republish `nft-trait`;
 Clarinet 4.3 may emit one epoch-4.1 batch (traits → stackspots → pots → `init-admin`). Keep `init-admin` last so pot hashes are allowlisted. `.clar` files must be **LF**, not CRLF. Same-deployer calls in `contracts/` use relative principals (`.stackspots`); `published/` keeps mainnet FQNs.
 
 5. Confirm each FQN on Hiro. `init-admin` must succeed or pot hashes are not allowlisted.
-6. Point the app `network === 'mainnet'` platform address at `SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42` (frontend still has a different mainnet principal today).
+6. Point the app `network === 'mainnet'` **registry** at `SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots` and **fee/royalty treasury** at `SM2X6FPWK6746NDDAS21DVS17KQWWNFEK05V8SP20` (do not treat the deployer as treasury).
 
 Hiro: this deployer has **no prior txs** and **no `stackspots` contract** yet.
