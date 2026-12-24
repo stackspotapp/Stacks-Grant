@@ -5,8 +5,8 @@
 
 ;; traits
   (impl-trait 'SP2PABAF9FTAJYNFZH93XENAJ8FVY99RRM50D2JG9.nft-trait.nft-trait)
-  (impl-trait 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-sponsor-trait.stackspot-sponsor-trait)
-  (use-trait stackspot-pots-trait 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-pots-trait.stackspot-pots-trait)
+  (impl-trait 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-sponsor-trait.stackspot-sponsor-trait)
+  (use-trait stackspot-pots-trait 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-pots-trait.stackspot-pots-trait)
 ;; ================================
 
 ;; token definitions
@@ -77,7 +77,7 @@
 
         ;; validate the sponsor contract is allowed to sponsor
         (try! (stx-transfer-memo? amount tx-sender current-contract (unwrap! (to-consensus-buff? "sponsor amount transferred") err_not_found)))
-        (try! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots verify-sponsorer-contract current-contract))
+        (try! (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspots verify-sponsorer-contract current-contract))
         
         ;; stake or stake-update in pox-5
         (if is-staking
@@ -118,7 +118,7 @@
             }) err_not_found))
           )
           (print payload)
-          (try! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots log-sponsor-platform payload))          
+          (try! (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspots log-sponsor-platform payload))          
         )
 
         (ok true)
@@ -133,7 +133,7 @@
       (
         (pot (contract-of pot-contract))
         (caller-check_ (asserts! (is-eq pot contract-caller) err_not-authorized))
-        (hash-check_ (asserts! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots is-contract-allowed-hash pot) err-not-allowed-contract-hash))
+        (hash-check_ (asserts! (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspots is-contract-allowed-hash pot) err-not-allowed-contract-hash))
         (owner-check_ (asserts! (is-eq (nft-get-owner? pot-ticket ticket-id) (some pot)) err-not-token-owner))
         (ticket-check_ (asserts! (is-eq (map-get? ticket-of-pot pot) (some ticket-id)) err-not-token-owner))
         (rewards-cycle (get-reward-cycles))
@@ -201,7 +201,7 @@
       ;; validate the calling pot is the contract being sponsored
       ;; validate the sponsor contract is allowed to sponsor events
       (asserts! (is-eq contract-caller (contract-of pot-contract)) err_not-authorized)
-      (asserts! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots is-contract-allowed-hash contract-caller) err_not-authorized)
+      (asserts! (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspots is-contract-allowed-hash contract-caller) err_not-authorized)
       ;; one ticket per pot (a pot listing the same sponsor twice is rejected)
       (asserts! (is-none (map-get? ticket-of-pot contract-caller)) err_duplicate_ticket)
 
@@ -307,7 +307,7 @@
   (define-private (get-total-validated-rule-score (pot-contract <stackspot-pots-trait>)) 
     (let 
       (
-        (generated-list (default-to (list ) (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 rule-sets-count)))
+        (generated-list (default-to (list ) (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-vrf generate-list u0 rule-sets-count)))
         (rule-set-list (map get-rule-score generated-list))
       )
       (ok 
@@ -348,7 +348,7 @@
   (define-private (record-reward-cycles)
     (let (
         (current-cycle (contract-call? 'SP000000000000000000002Q6VF78.pox-5 current-pox-reward-cycle))
-        (record-range (unwrap-panic (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 (var-get num-cycles))))
+        (record-range (unwrap-panic (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-vrf generate-list u0 (var-get num-cycles))))
       )
       (fold record-reward-cycles-helper record-range current-cycle)
       (get-reward-cycles)
@@ -419,13 +419,13 @@
   )
 
   (define-read-only (get-minimum-sponsor-amount) 
-    (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots get-minimum-sponsor-amount)
+    (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspots get-minimum-sponsor-amount)
   )
 
   (define-read-only (get-rule-sets) 
     (let 
       (
-        (generated-list (default-to (list ) (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 rule-sets-count)))
+        (generated-list (default-to (list ) (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-vrf generate-list u0 rule-sets-count)))
         (rule-set-list (map get-rule generated-list))
       )
       (ok rule-set-list)
@@ -435,7 +435,7 @@
   (define-read-only (get-total-rule-score) 
     (let 
       (
-        (generated-list (default-to (list ) (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 rule-sets-count)))
+        (generated-list (default-to (list ) (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-vrf generate-list u0 rule-sets-count)))
         (rule-set-list (map get-rule-score generated-list))
       )
       (ok (fold add-score rule-set-list u0))
@@ -470,7 +470,7 @@
   )
 
   (define-read-only (get-reward-cycles) 
-    (let ((range (unwrap-panic (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspot-vrf generate-list u0 (var-get num-cycles)))))
+    (let ((range (unwrap-panic (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-vrf generate-list u0 (var-get num-cycles)))))
       (map get-reward-cycle-by-index range)
     )
   )
@@ -509,7 +509,7 @@
         (
           (token-id (+ (var-get last-token-id) u1))
         )
-        (asserts! (contract-call? 'SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42.stackspots is-contract-allowed-hash recipient) err_not-authorized)
+        (asserts! (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspots is-contract-allowed-hash recipient) err_not-authorized)
         (asserts! (is-eq tx-sender recipient) err-owner-only)
         
         (try! (nft-mint? pot-ticket token-id recipient))

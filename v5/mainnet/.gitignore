@@ -1,4 +1,4 @@
-**/settings/Mainnet.toml
-**/settings/Testnet.toml
+**/settings/
+**/build/
 .cache/
 node_modules/

@@ -10,7 +10,7 @@ const mnemonic = toml.match(/mnemonic\s*=\s*"([^"]+)"/)?.[1];
 const derivation = toml.match(/derivation\s*=\s*"([^"]+)"/)?.[1] ?? "m/44'/5757'/0'/0/0";
 if (!mnemonic || mnemonic.includes("<YOUR")) {
   console.error("Paste the deployer mnemonic into settings/Mainnet.toml, then re-run.");
-  console.error("Expected address SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42");
+  console.error("Expected address SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2");
   process.exit(1);
 }
 const seed = mnemonicToSeedSync(mnemonic);
@@ -21,7 +21,7 @@ if (!key.privateKey) {
 }
 const hex = Buffer.from(key.privateKey).toString("hex") + "01";
 const addr = getAddressFromPrivateKey(hex, "mainnet");
-const expected = "SP14DBTEASD6ZMWPC2AP2DFCPGJP99Q7G1420ER42";
+const expected = "SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2";
 console.log(`derivation ${derivation}`);
 console.log(`address    ${addr}`);
 console.log(addr === expected ? "MATCH expected deployer" : `MISMATCH expected ${expected}`);

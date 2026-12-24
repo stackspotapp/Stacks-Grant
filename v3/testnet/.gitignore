@@ -1,6 +1,6 @@
 
-**/settings/Mainnet.toml
-**/settings/Testnet.toml
+**/settings/
+**/build/
 .cache/**
 history.txt
 

@@ -137,7 +137,11 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
-settings/*
+# Clarinet network mnemonics (nested: v5/mainnet/settings, etc.)
+**/settings/
+
+# Build output at any depth
+**/build/
 
 # Backend lives in its own repo: https://github.com/stackspotapp/stackspot-backend.git
 v5/simnet-ai/stackspots-events/
