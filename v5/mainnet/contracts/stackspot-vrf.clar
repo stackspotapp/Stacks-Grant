@@ -5,20 +5,18 @@
 
 (define-constant ERR_NOT_FOUND (err u1001))
 
-;; Read the on-chain stacks block header-hash and turn the lower 16 bytes into a uint
+;; Read the on-chain stacks block header-hash and turn the lower 16 bytes into a uint. The caller has no
+;; influence on the result (V5-02), but whoever picks the height or the time of the call does: draw only
+;; with a height that was fixed before its hash was known.
 (define-read-only (get-random-uint-at-block (height uint))
   (let (
       (stacks-block-hash (unwrap! (get-stacks-block-info? header-hash (- height u1)) ERR_NOT_FOUND))
-      (senders-principal-hash (unwrap! (to-consensus-buff? tx-sender) ERR_NOT_FOUND))
-      (merged-buff (concat stacks-block-hash senders-principal-hash))
-      (merged-sha256 (sha256 merged-buff))
+      (merged-sha256 (sha256 stacks-block-hash))
       (higher-16-le-sha256 (higher-16-le merged-sha256))
       (uint-higher-16-le-sha256 (buff-to-uint-le higher-16-le-sha256))
     )
     (print {
       stacks-block-hash: stacks-block-hash,
-      senders-principal-hash: senders-principal-hash,
-      merged-buff: merged-buff,
       merged-sha256: merged-sha256,
       higher-16-le-sha256: higher-16-le-sha256,
     })

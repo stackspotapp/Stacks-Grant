@@ -37,6 +37,7 @@
     (define-constant err_not_initiated (err u1410))
     (define-constant err_pot_session_ended (err u1411))
     (define-constant err_try_again_after_prepare_start (err u1412))
+    (define-constant err_sponsors_missing (err u1414))
   ;; ---
 
     ;; Fastpool: "A staker tried to claim rewards, but they had none available"
@@ -78,10 +79,16 @@
   (define-data-var pot-max-participants uint u0)
   (define-data-var pot-session-ended bool false)
   (define-data-var pot-cancelled bool false)
+  ;; Participants and sponsors got their STX back. Set once, so later STX donations cannot trigger it again (V5-06)
+  (define-data-var principals-returned bool false)
+  ;; Treasury staked at start. Stays readable while the STX is locked and after it was returned (V5-14)
+  (define-data-var pot-start-value uint u0)
   
   (define-data-var sponsor-amount uint u0)
   (define-data-var last-sponsors-count uint u0)
   (define-data-var expected-total-platform-sponsor-yield uint u0)
+  ;; Platform sponsor contracts registered at init; every claim has to name them (V5-14)
+  (define-data-var platform-sponsors (list 3 principal) (list))
 
   (define-data-var initiated bool false) 
 
@@ -118,6 +125,23 @@
         )
         (asserts! (> burn-block-height reward-release) false)
       )
+    )
+
+    ;; STX can go back once the stake has ended and PoX-5 shows nothing locked. A balance check is not
+    ;; enough: anyone can send the pot 1 uSTX while the treasury is still locked (V5-06).
+    (define-read-only (can-return-principals)
+      (and
+        (var-get locked)
+        (not (var-get principals-returned))
+        (>= burn-block-height (get cycle-end (unwrap! (get-pool-config) false)))
+        (is-eq (get locked (stx-account current-contract)) u0)
+      )
+    )
+
+    ;; One cycle after the release a claim may leave sponsors out, so that a broken sponsor contract
+    ;; cannot hold back the remaining rewards
+    (define-read-only (can-omit-sponsors)
+      (> burn-block-height (+ (get reward-release (unwrap! (get-pool-config) false)) more_than_one_cycle))
     )
 
     ;; This function validates that the reward covers the pot deployment fees`
@@ -165,7 +189,7 @@
     (ok 
       {
         pot-participants-count: (var-get last-pot-participant),
-        pot-value: (if (> (stx-get-balance current-contract) u0) (get unlocked (stx-account current-contract)) (get locked (stx-account current-contract))),
+        pot-value: (if (var-get locked) (var-get pot-start-value) (stx-get-balance current-contract)),
         pot-sponsor-amount: (var-get sponsor-amount),
         pot-reward-amount: (unwrap-panic (contract-call? 'SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token get-balance current-contract)),
         pot-participant-values: (get-pot-participant-values tx-sender),
@@ -193,6 +217,11 @@
 
   (define-read-only (get-pot-admin)
     (ok pot_admin)
+  )
+
+  ;; Platform sponsors a claim has to name
+  (define-read-only (get-platform-sponsors)
+    (var-get platform-sponsors)
   )
 
   (define-read-only (get-pot-id)
@@ -253,6 +282,7 @@
         ) 
         ;; Record sponsor and registered ticket
         (map-set platform-sponsor-tickets (contract-of sponsor) {ticket: ticket, state: (> ticket u0)})
+        (var-set platform-sponsors (unwrap-panic (as-max-len? (append (var-get platform-sponsors) (contract-of sponsor)) u3)))
         (var-set expected-total-platform-sponsor-yield (+ (var-get expected-total-platform-sponsor-yield) estimated-sponsor-rewards))
         (ok {sponsor-contract: (contract-of sponsor), ticket-id: ticket})
       )
@@ -269,6 +299,20 @@
         (try! (as-contract? ((with-nft (contract-of sponsor) "pot-ticket" (list ticket))) (try! (contract-call? sponsor claim-sponsor-reward pot ticket))))
         pot-contract
       )
+    )
+  ;; ---
+
+  ;; Checks that a claim names every platform sponsor of this pot (V5-14)
+    (define-private (get-sponsor-principal (sponsor <stackspot-sponsor-trait>))
+      (contract-of sponsor)
+    )
+
+    (define-private (check-sponsor-named (sponsor principal) (acc {named: (list 5 principal), complete: bool}))
+      (merge acc {complete: (and (get complete acc) (is-some (index-of? (get named acc) sponsor)))})
+    )
+
+    (define-private (are-all-sponsors-named (sponsors (list 5 <stackspot-sponsor-trait>)))
+      (get complete (fold check-sponsor-named (var-get platform-sponsors) {named: (map get-sponsor-principal sponsors), complete: true}))
     )
   ;; ---
 
@@ -297,6 +341,26 @@
         (sponsors-addresses (unwrap-panic (get-sponsors-list)))
       )
       (try! (fold return-participant-principals sponsors-addresses (ok true)))
+      (ok true)
+    )
+  )
+
+  ;; Returns all STX to participants and sponsors. Callers check can-return-principals first.
+  (define-private (release-principals)
+    (let (
+        (total-sponsor-amount (var-get sponsor-amount))
+        (total-participants-amounts (- (stx-get-balance current-contract) total-sponsor-amount))
+      )
+      (var-set principals-returned true)
+      (var-set sponsor-amount u0)
+      (and
+        (> total-participants-amounts u0)
+        (try! (as-contract? ((with-stx total-participants-amounts)) (try! (dispatch-principals))))
+      )
+      (and
+        (> total-sponsor-amount u0)
+        (try! (as-contract? ((with-stx total-sponsor-amount)) (try! (dispatch-sponsor-principals))))
+      )
       (ok true)
     )
   )
@@ -345,18 +409,25 @@
   )
 
   ;; This Function will be different for all pot types
+  ;; The draw uses the hash of the Bitcoin block at reward-release. That height is fixed when the pot
+  ;; starts, nobody knows the hash while the pot can be joined, and it is the same for every caller
+  ;; and every retry (V5-02). Before that block there is no winner (err_winner_not_set).
   (define-private (decide-winner) 
-    (let 
+    (match (var-get winners-values)
+      winner (ok winner)
+      (let 
         (
-            ;; Get random digit from VRF
-            (vrf-random-digit (unwrap! (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-vrf get-random-uint-at-block stacks-block-height) err_not_found))
-            (winner-id (if (is-some (var-get winners-values)) (unwrap-panic (get winner-id (var-get winners-values))) (mod vrf-random-digit (var-get last-pot-participant))))
+            (started-check_ (asserts! (var-get locked) err_winner_not_set))
+            (participants-check_ (asserts! (> (var-get last-pot-participant) u0) err_invalid_argument_value))
+            (draw-height (get reward-release (unwrap! (get-pool-config) err_not_found)))
+            (draw-hash (unwrap! (get-burn-block-info? header-hash draw-height) err_winner_not_set))
+            (seed (sha256 (concat draw-hash (unwrap! (to-consensus-buff? current-contract) err_not_found))))
+            (random-uint (buff-to-uint-le (contract-call? 'SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2.stackspot-vrf higher-16-le seed)))
+            (winner-id (mod random-uint (var-get last-pot-participant)))
             (winner-values (unwrap! (map-get? pot-participants-by-id winner-id) err_not_found))
-            (winner-address (get participant winner-values))
         )
-        (asserts! (> (var-get last-pot-participant) u0) err_invalid_argument_value)  
-        
-        (ok {winner-id: winner-id, winner-address: winner-address})
+        (ok {winner-id: winner-id, winner-address: (get participant winner-values)})
+      )
     )
   )
 
@@ -384,8 +455,8 @@
 
   ;; Crystallize signer rewards, settle this staker share, then pay sBTC here.
   ;; pox-5.claim-rewards is signer-only. This contract must call fastpool-max500-signer-manager.claim-rewards.
-  ;; payout requires pending from settle-staker-rewards; payout alone is err u1016.
-  (define-private (pull-pool-reward (reward-cycle uint) (res (response {success: bool, reward: uint, fee: uint} uint)))
+  ;; payout requires pending from settle-staker-rewards; payout alone is err u1016 (see pull-pool-rewards).
+  (define-private (settle-pool-reward (reward-cycle uint) (res (response {success: bool, reward: uint, fee: uint} uint)))
     (let
       (
         (prior (try! res))
@@ -401,14 +472,21 @@
           (staker-earned (get earned pot-earned))
           (fee (get fees pot-earned))
         )
-        (if (and (> staker-earned u0) (is-ok (contract-call? 'SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager settle-staker-rewards current-contract reward-cycle none)))
-          (begin
-            (try! (contract-call? 'SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager payout current-contract))
-            (ok {success: true, reward: (+ (get reward prior) staker-earned), fee: (+ (get fee prior) fee)})
-          )
-          (ok {success: true, reward: (get reward prior), fee: (+ (get fee prior) fee)})
-        )
+        (and (> staker-earned u0) (is-ok (contract-call? 'SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager settle-staker-rewards current-contract reward-cycle none)))
+        (ok {success: true, reward: (get reward prior), fee: (+ (get fee prior) fee)})
       )
+    )
+  )
+
+  ;; Settle the given cycles, then collect everything Fastpool owes this pot. Anyone can settle a
+  ;; cycle for the pot without paying it out, so pending rewards are collected in any case (V5-13).
+  (define-private (pull-pool-rewards (cycles (list 100 uint)))
+    (let (
+        (settled (try! (fold settle-pool-reward cycles (ok {success: true, reward: u0, fee: u0}))))
+        (pending (contract-call? 'SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager get-pending-payout current-contract))
+      )
+      (and (> pending u0) (> (get amount (try! (contract-call? 'SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager payout current-contract))) u0))
+      (ok (merge settled {reward: pending}))
     )
   )
 ;; ---------------------------------------------------------------------------
@@ -591,6 +669,9 @@
         ;; Set pot starter principal
         (var-set pot-starter-principal (some tx-sender))
 
+        ;; Remember the staked value for sponsor rules
+        (var-set pot-start-value total-treasury-balance)
+
         ;; Lock pot
         (var-set locked true)
 
@@ -634,6 +715,8 @@
         (asserts! (can-claim-pot) err_pot_claim_not_reached) ;; Ensures sBTC rewards can be claimed
         (asserts! (is-eq current-contract (contract-of pot-contract)) err_unauthorized) ;; Ensures the current contract is the passed pot contract
 
+        (asserts! (or (are-all-sponsors-named sponsors) (can-omit-sponsors)) err_sponsors_missing) ;; Ensures no sponsor reward is skipped
+
         ;; Pull platform-sponsor sBTC onto this pot before STX/sBTC distributions
         (try! (fold claim-one-platform-sponsor sponsors (ok pot-contract)))
 
@@ -642,7 +725,7 @@
             ;; Get pot details
             (pot-details (unwrap-panic (get-pot-details)))
             (rewards-cycle (get-reward-cycles))
-            (pulled-rewards (try! (fold pull-pool-reward rewards-cycle (ok {success: true, reward: u0, fee: u0}))))
+            (pulled-rewards (try! (pull-pool-rewards rewards-cycle)))
             ;; @value: pot ID
             ;; @value: pot winner's ID
             ;; @value: pot winner's {participant: principal, amount: uint}
@@ -660,8 +743,6 @@
             (claimer-reward (if (> pot-yield u0) (* (/ pot-yield u100) u2) u0))
             ;; Calculate winner's reward 90% of stacked reward or 100% of stacked reward
             (total-balance (stx-get-balance current-contract))
-            (total-sponsor-amount (var-get sponsor-amount))
-            (total-participants-amounts (if (> total-balance total-sponsor-amount) (- total-balance total-sponsor-amount) u0))
             ;; current target amount
             (current-target-amount (* (var-get pot-min-amount) (var-get last-pot-participant)))
           )
@@ -670,53 +751,21 @@
           (var-set pot-claimer-principal (some tx-sender))
 
           ;; Set winners address
-          (var-set winners-values (some (unwrap-panic (decide-winner))))
+          (var-set winners-values (some (try! (decide-winner))))
 
-          (if (not (var-get pot-session-ended)) 
-            (begin
-              ;; Returns participants principals (STX unlocked after PoX-5 unlock height)
-              (if (> total-participants-amounts u0) 
-                (try! (as-contract? ((with-stx total-participants-amounts))
-                    (try! (dispatch-principals))
-                  )
-                )
-                false
+          ;; Returns participants and sponsors principals (STX unlocked after PoX-5 unlock height)
+          (and (can-return-principals) (try! (release-principals)))
+
+          ;; Disburse rewards
+          (if (> pot-yield u0) 
+            (try! (as-contract? ((with-ft 'SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token "sbtc-token" pot-yield))
+                (try! (dispatch-rewards))
               )
-
-              ;; Returns sponsors principals
-              (if (> total-sponsor-amount u0) 
-                (try! (as-contract? ((with-stx total-sponsor-amount))
-                    (try! (dispatch-sponsor-principals))
-                  )
-                )
-                false
-              )
-
-              ;; Disburse rewards
-              (if (> pot-yield u0) 
-                (try! (as-contract? ((with-ft 'SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token "sbtc-token" pot-yield))
-                    (try! (dispatch-rewards))
-                  )
-                )
-                false
-              )              
-
-              (var-set pot-session-ended true)
-              (var-set sponsor-amount u0)
-
-              true
             )
-            (begin
-              ;; Disburse rewards
-              (if (> pot-yield u0) 
-                (try! (as-contract? ((with-ft 'SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token "sbtc-token" pot-yield))
-                  (try! (dispatch-rewards))
-                )
-                )
-                false
-              )              
-            )
+            false
           )
+
+          (var-set pot-session-ended true)
 
           ;; Action Log (pot + stackspots). Full participant list stays on the pot print;
           ;; the stackspots buff omits it so it fits `(buff 2048)`.
@@ -777,6 +826,24 @@
           ;; Execution complete
           (ok true)
         )
+      )
+    )
+
+  ;; Returns all STX once PoX-5 has unlocked it. Anyone can call it. It needs no reward, no sponsor and
+  ;; no registry, so nothing that blocks claim-pot-reward can hold the principals back (V5-12).
+    (define-public (return-principals)
+      (begin
+        (asserts! (not (var-get principals-returned)) err_pot_session_ended) ;; Ensures STX is returned only once
+        (asserts! (can-return-principals) err_too_early) ;; Ensures the pot was started and its STX is unlocked
+        (try! (release-principals))
+        (print {
+          event: "return-principals",
+          sender: tx-sender,
+          pot-contract: current-contract,
+          pot-value: (var-get pot-start-value),
+          burn-block-height: burn-block-height,
+        })
+        (ok true)
       )
     )
 
