@@ -46,28 +46,28 @@ plan:
       contract-name: crowd-fund
       expected-sender: SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2
       cost: 180957
-      path: contracts/crowd-fund.clar
+      path: published/crowd-fund.clar
       anchor-block-only: true
       clarity-version: 7
     - transaction-type: contract-publish
       contract-name: jackpot
       expected-sender: SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2
       cost: 175379
-      path: contracts/jackpot.clar
+      path: published/jackpot.clar
       anchor-block-only: true
       clarity-version: 7
     - transaction-type: contract-publish
       contract-name: sequential
       expected-sender: SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2
       cost: 180000
-      path: contracts/sequential.clar
+      path: published/sequential.clar
       anchor-block-only: true
       clarity-version: 7
     - transaction-type: contract-publish
       contract-name: stackspot-sponsor
       expected-sender: SPS8AB9KESJ0CHR3QFMP1JK3VB40263C5456V3W2
       cost: 175326
-      path: contracts/stackspot-sponsor.clar
+      path: published/stackspot-sponsor.clar
       anchor-block-only: true
       clarity-version: 7
     - transaction-type: contract-publish

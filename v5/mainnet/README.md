@@ -11,6 +11,6 @@ Duplicate of `v5/testnet-ai` with mainnet principals. Logic is unchanged (includ
 | FastPool signer | `SPMPMA1V6P430M8C91QS1G9XJ95S59JS1TZFZ4Q4.fastpool-max500-signer-manager` |
 | sBTC | `SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token` |
 
-These are the only hardcoded mainnet principals in `contracts/`. Pots do not hardcode the treasury; they call `.stackspots get-platform-treasury`. `published/` is the four pots + sponsor with `SPS8….` FQNs for same-deployer calls (Clarinet `check` uses relative principals in `contracts/`). See **DEPLOY.md** for the publish checklist.
+These are the only hardcoded mainnet principals in `contracts/`. Pots do not hardcode the treasury; they call `.stackspots get-platform-treasury`. `published/` is the three pots + sponsor with `SPS8….` FQNs for same-deployer calls (Clarinet `check` uses relative principals in `contracts/`). Only the files in `published/` are deployed and approved by hash; `npm run verify-templates` checks them. See **DEPLOY.md** for the publish checklist.
 
 Put the deployer mnemonic only in `settings/Mainnet.toml` locally (`settings/*` is gitignored). Do not commit it.

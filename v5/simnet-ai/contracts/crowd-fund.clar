@@ -38,6 +38,7 @@
     (define-constant err_pot_session_ended (err u1411))
     (define-constant err_try_again_after_prepare_start (err u1412))
     (define-constant err_sponsors_missing (err u1414))
+    (define-constant err_sponsor_not_allowed (err u1415))
   ;; ---
 
     ;; Fastpool: "A staker tried to claim rewards, but they had none available"
@@ -312,6 +313,11 @@
       (contract-of sponsor)
     )
 
+    ;; Whoever opens the pot chooses its sponsors, so only code that the registry approved may act as one (V5-21)
+    (define-private (is-sponsor-allowed (sponsor principal))
+      (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspots validate-platform-sponsor-contract sponsor)
+    )
+
     (define-private (check-sponsor-named (sponsor principal) (acc {named: (list 5 principal), complete: bool}))
       (merge acc {complete: (and (get complete acc) (is-some (index-of? (get named acc) sponsor)))})
     )
@@ -487,6 +493,7 @@
         (asserts! (is-eq (contract-of contract) current-contract) err_unauthorized)
         (asserts! (<= max-participants u100) err_invalid_argument_value)
         (asserts! (<= cycle u96) err_invalid_argument_value)
+        (asserts! (is-eq (len (filter is-sponsor-allowed (map get-sponsor-principal sponsors))) (len sponsors)) err_sponsor_not_allowed) ;; Ensures every sponsor runs approved code (V5-21)
         (asserts! (not (is-eq address-to-fund current-contract)) err_invalid_argument_value) ;; sBTC cannot be sent from the pot to itself, so no claim could succeed (V5-12)
         
         (var-set pot-name name)
