@@ -1,5 +1,6 @@
 /**
- * Regression tests for the v5 pot findings V5-02, V5-04, V5-06, V5-08, V5-09, V5-12, V5-13, V5-14, V5-15.
+ * Regression tests for the v5 pot findings V5-02, V5-04, V5-06, V5-08, V5-09, V5-12 to V5-15 and V5-19 to V5-22.
+ * V5-18 (template hashes) is in template-hashes.test.ts.
  * Each test replays the attack or failure and asserts who ends up with the STX and sBTC.
  * Pots run with the STX lock model (tests/lock-model.ts), because simnet does not lock staked STX.
  */
@@ -16,7 +17,7 @@ const KINDS: Kind[] = ["jackpot", "crowd-fund", "sequential"];
 const STX = 1_000_000;
 const STAKE = 100 * STX;
 const CYCLE = 2_100;
-const ERR = { unauthorized: 1101, notAllowlisted: 1110, invalidArgument: 1203, insufficientReward: 1303, winnerNotSet: 1305, claimNotReached: 1402, tooEarly: 1408, sessionEnded: 1411, sponsorsMissing: 1414 };
+const ERR = { unauthorized: 1101, notAllowlisted: 1110, invalidArgument: 1203, insufficientReward: 1303, winnerNotSet: 1305, claimNotReached: 1402, tooEarly: 1408, sessionEnded: 1411, sponsorsMissing: 1414, sponsorNotAllowed: 1415 };
 
 const accounts = simnet.getAccounts();
 const wallet = (n: number) => accounts.get(`wallet_${n}`)!;
@@ -122,6 +123,8 @@ function fundSponsor(rules: { required: number; score: number }[]) {
   giveSbtc(sponsorId, 100_000);
 }
 const sponsorPaid = () => Number((simnet.getDataVar(sponsorId, "total-paid") as any).value);
+/** One-way: PoX-5 has no unpause */
+const pauseRewards = () => must(call("sim-pox-5", "pause-rewards", [], "SP72DMR3MJKS7RVBY33JVV7EEJSQ1PYDVKDP10FX"), "pause");
 
 beforeEach(() => {
   activateStakingStack(deployer, []);
@@ -264,7 +267,7 @@ describe("V5-13 Sequential winners get the full reward of their cycle", () => {
     const received = sbtcMeter([alice, bob]);
     toHeight((pot.cycles[0] + 1) * CYCLE + 1);
     computeRewards();
-    must(call("sim-pox-5", "pause-rewards", [], "SP72DMR3MJKS7RVBY33JVV7EEJSQ1PYDVKDP10FX"), "pause");
+    pauseRewards();
     pot.donateSbtc(100);
     expect(pot.claim(attacker)).toBeErr(Cl.uint(ERR.insufficientReward));
     expect(received()).toEqual([0, 0]);
@@ -283,7 +286,7 @@ describe("V5-13 Sequential winners get the full reward of their cycle", () => {
     must(call("fastpool", "claim-rewards", [Cl.list([]), Cl.uint(first)], anyone), "Fastpool collects the first cycle");
     toHeight((second + 1) * CYCLE + 1);
     computeRewards();
-    must(call("sim-pox-5", "pause-rewards", [], "SP72DMR3MJKS7RVBY33JVV7EEJSQ1PYDVKDP10FX"), "pause");
+    pauseRewards();
     expect(read(pot.id, "unpaid-due-count")).toBeUint(2);
     expect(pot.claim()).toBeOk(Cl.bool(true));
     const [a, b] = received();
@@ -444,6 +447,161 @@ describe("V5-08 each sponsor rule uses its own requirement", () => {
     toHeight(pot.heights.release + 1);
     expect(pot.claim(anyone, [sponsorCv])).toBeOk(Cl.bool(true));
     expect(sponsorPaid()).toBe(paid);
+  });
+});
+
+describe("V5-19 a winner's rewards are kept when PoX-5 pauses the cycle", () => {
+  /** The pot holds all rewards of the first cycle and half of the second; the rest is never paid */
+  const pausedInSecondCycle = () => {
+    const pot = new Pot("sequential").run([alice, bob]);
+    const [first, second] = pot.cycles;
+    const payout = () => {
+      const received = sbtcMeter([pot.id]);
+      must(call("fastpool", "payout", [Cl.principal(pot.id)], anyone), "payout");
+      return received()[0];
+    };
+    toHeight((first + 1) * CYCLE + 1);
+    computeRewards();
+    must(pot.settleOnly(first, anyone), "settle the first cycle");
+    const firstRewards = payout();
+    toHeight(second * CYCLE + CYCLE / 2 + 1);
+    computeRewards();
+    call("fastpool", "claim-rewards", [Cl.list([]), Cl.uint(first)], anyone);
+    must(pot.settleOnly(second, anyone), "settle half of the second cycle");
+    const secondRewards = payout();
+    toHeight((second + 1) * CYCLE + 1);
+    computeRewards();
+    pauseRewards();
+    expect(read(pot.id, "unpaid-due-count")).toBeUint(2);
+    return { pot, firstRewards, secondRewards };
+  };
+  const share = (rewards: number) => 0.9 * rewards; // after 10% fees
+
+  it("pays each winner from their own cycle", () => {
+    const { pot, firstRewards, secondRewards } = pausedInSecondCycle();
+    const received = sbtcMeter([alice, bob]);
+    expect(pot.claim()).toBeOk(Cl.bool(true));
+    let [a, b] = received();
+    expect(Math.abs(a - share(firstRewards))).toBeLessThan(6); // fees round down
+    expect(b).toBe(0);
+    expect(sbtcOf(pot.id)).toBeGreaterThanOrEqual(secondRewards);
+    expect(read(pot.id, "unpaid-due-count")).toBeUint(1);
+
+    expect(pot.claim()).toBeOk(Cl.bool(true));
+    [a, b] = received();
+    expect(secondRewards).toBeGreaterThan(500);
+    expect(Math.abs(a - share(firstRewards))).toBeLessThan(6);
+    expect(Math.abs(b - share(secondRewards))).toBeLessThan(6);
+    expect(sbtcOf(pot.id)).toBeLessThan(3);
+  });
+
+  it("the session still ends, and all STX goes back", () => {
+    const before = [alice, bob].map(stxOf);
+    const { pot } = pausedInSecondCycle();
+    pot.unlock();
+    expect(pot.claim()).toBeOk(Cl.bool(true));
+    expect([alice, bob].map(stxOf)).toEqual(before);
+    expect(pot.ended()).toBeBool(false);
+    expect(pot.claim()).toBeOk(Cl.bool(true));
+    expect(pot.ended()).toBeBool(true);
+  });
+});
+
+describe("V5-20 a Sequential pot is never larger than PoX-5 can lock", () => {
+  it("accepts 96 players and rejects 97", () => {
+    const lockable = (cycles: number) => read("sim-pox-5", "check-pox-lock-period", [Cl.uint(cycles)]);
+    expect([96, 97].map(lockable)).toEqual([Cl.bool(true), Cl.bool(false)]);
+    const pot = new Pot("sequential");
+    expect(pot.init({ size: 97 }).result).toBeErr(Cl.uint(ERR.invalidArgument));
+    expect(pot.init({ size: 96 }).result).toBeOk(Cl.bool(true));
+  });
+});
+
+describe("V5-21 pots accept approved sponsor code only", () => {
+  const unapproved = Cl.contractPrincipal(attacker, "unapproved");
+  const deployUnapproved = () => simnet.deployContract("unapproved", `
+    (use-trait pot '${deployer}.stackspot-pots-trait.stackspot-pots-trait)
+    (define-public (sponsor-platform (a uint) (b uint) (c (string-ascii 256)) (d (string-ascii 256))
+      (e (list 3 {label: (string-ascii 255), state: bool, required: uint, score: uint}))) (ok true))
+    (define-public (sponsor-event (p <pot>)) (ok u1))
+    (define-public (claim-sponsor-reward (p <pot>) (ticket uint)) (ok true))
+    (define-read-only (get-total-rule-score) (if true (ok u100000000000) (err u1)))`, { clarityVersion: 7 }, attacker);
+  const estimate = (pot: Pot) => (read(pot.id, "get-pot-details") as any).value.value["platform-estimated-yield"];
+
+  it.each(KINDS)("%s: rejects other code, alone or next to an approved sponsor", (kind) => {
+    deployUnapproved();
+    fundSponsor([{ required: 10, score: 300 }]);
+    const pot = new Pot(kind);
+    expect(pot.init({ sponsors: [unapproved] }).result).toBeErr(Cl.uint(ERR.sponsorNotAllowed));
+    expect(pot.init({ sponsors: [sponsorCv, unapproved] }).result).toBeErr(Cl.uint(ERR.sponsorNotAllowed));
+    expect(estimate(pot)).toBeUint(0);
+    expect(pot.init({ sponsors: [sponsorCv] }).result).toBeOk(Cl.bool(true));
+    expect(estimate(pot)).toBeUint(300);
+    expect(read(pot.id, "get-platform-sponsors")).toEqual(Cl.list([sponsorCv]));
+  });
+
+  it.each(KINDS)("%s: an approval that is removed later cannot hold STX or rewards back", (kind) => {
+    fundSponsor([{ required: 10, score: 300 }]);
+    const before = [alice, bob].map(stxOf);
+    const pot = new Pot(kind).run([alice, bob], { sponsors: [sponsorCv] });
+    const received = sbtcMeter([alice, bob, fund]);
+    must(call("stackspots", "update-platform-sponsor-contract", [sponsorCv, Cl.bool(false)], deployer), "remove approval");
+    pot.unlock();
+    computeRewards();
+    expect(pot.returnPrincipals()).toBeOk(Cl.bool(true));
+    expect([alice, bob].map(stxOf)).toEqual(before);
+    toHeight(pot.heights.release + CYCLE + 51);
+    expect(pot.claim()).toBeOk(Cl.bool(true));
+    expect(received().reduce((a, b) => a + b)).toBeGreaterThan(1_000);
+  });
+});
+
+describe("V5-22 sponsor rewards that arrive after the last claim are paid out", () => {
+  const SCORE = 200_000;
+
+  it.each(KINDS)("%s", (kind) => {
+    fundSponsor([{ required: 10, score: SCORE }]);
+    const pot = new Pot(kind).run([alice, bob], { sponsors: [sponsorCv] });
+    for (const cycle of pot.cycles) {
+      toHeight((cycle + 1) * CYCLE + 1);
+      computeRewards();
+    }
+    pot.unlock();
+    toHeight(pot.heights.release + 1);
+    expect(pot.claim(anyone, [sponsorCv])).toBeOk(Cl.bool(true));
+    expect(pot.ended()).toBeBool(true);
+    const paidBefore = sponsorPaid();
+    expect(paidBefore).toBeLessThan(SCORE);
+
+    const received = sbtcMeter([alice, bob, fund]);
+    expect(pot.claim(anyone, [sponsorCv])).not.toBeOk(Cl.bool(true)); // nothing new to pay
+    giveSbtc(sponsorId, SCORE);
+    expect(pot.claim(anyone, [sponsorCv])).toBeOk(Cl.bool(true));
+    expect(sponsorPaid()).toBe(SCORE);
+    const late = received();
+    expect(Math.abs(late.reduce((a, b) => a + b) - 0.9 * (SCORE - paidBefore))).toBeLessThan(10);
+    if (kind === "sequential") expect(late[0]).toBe(late[1]); // every player won once
+    expect(sbtcOf(pot.id)).toBeLessThan(3);
+  });
+
+  it("sequential: never takes fees from an amount too small to reach every winner", () => {
+    const players = [alice, bob, carol];
+    const pot = new Pot("sequential").run(players);
+    for (const cycle of pot.cycles) {
+      toHeight((cycle + 1) * CYCLE + 1);
+      computeRewards();
+    }
+    pot.unlock();
+    expect(pot.claim()).toBeOk(Cl.bool(true));
+    expect(pot.ended()).toBeBool(true);
+    const received = sbtcMeter(players);
+    const left = sbtcOf(pot.id);
+    expect(left).toBeLessThan(5);
+    pot.donateSbtc(5 - left);
+    expect(pot.claim(attacker)).toBeErr(Cl.uint(ERR.insufficientReward));
+    pot.donateSbtc(1);
+    expect(pot.claim()).toBeOk(Cl.bool(true));
+    expect(Math.min(...received())).toBeGreaterThan(0);
   });
 });
 
