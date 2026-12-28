@@ -1,13 +1,14 @@
 /**
  * Sequential-only audit on the current contracts/sequential.clar source.
- * Deploy / start at PoX cycle 1 → recorded reward cycles c3, c4, c5.
+ * Deploy / start at PoX cycle 1 → the stake, and the recorded reward cycles, are c2, c3, c4.
  * Claim window for cycle N: current-pox > N, then +3-day burn (REWARD_RELEASE_OFFSET=432)
- * before claim. Last window still lands in cycle 6.
- * Partial claims: (c3,c4,c5) / (c4,c5) / (c5). Also platform/pot-sponsor and edge cases.
+ * before claim. The last window lands in cycle 5, when the STX is unlocked too.
+ * Partial claims: (c2,c3,c4) / (c3,c4) / (c4). Also platform/pot-sponsor and edge cases.
+ * Every claim is checked: result, who was paid, the 90% winner share and the returned STX.
  * Writes reports/sequential-five-cycle-audit-*.
  */
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { Cl, ClarityType } from "@stacks/transactions";
+import { Cl, ClarityType, cvToString } from "@stacks/transactions";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
@@ -30,9 +31,12 @@ const PLATFORM_SPONSOR = 5_000 * STX;
 const PLATFORM_SPONSOR_CYCLES = 10;
 const JOINERS = 3;
 const DEPLOY_POX_CYCLE = 1;
-const REWARD_CYCLES = [3, 4, 5] as const;
-const CLOCK_THROUGH_CYCLE = 6;
+const REWARD_CYCLES = [2, 3, 4] as const;
+const LAST_REWARD_CYCLE = REWARD_CYCLES[REWARD_CYCLES.length - 1]!;
+const CLOCK_THROUGH_CYCLE = LAST_REWARD_CYCLE + 1;
 const MAX_PARTS = 3;
+/** Sats a platform sponsor owes a pot that meets both rules below; paid once, with the first claim. */
+const SPONSOR_SCORE = 500;
 
 const RULE_LIST = Cl.list([
   Cl.tuple({
@@ -81,6 +85,10 @@ function resultLabel(r: { type?: string | number; value?: { value?: unknown } } 
     return code === undefined ? "err" : `err u${code}`;
   }
   return JSON.stringify(r);
+}
+
+function expectResult(label: string, result: Parameters<typeof resultLabel>[0], expected = "ok"): void {
+  expect(resultLabel(result), label).toBe(expected);
 }
 
 function stx(addr: string): bigint {
@@ -169,6 +177,9 @@ function potDetailsBalance(result: unknown): {
   };
 }
 
+/** err_pot_claim_not_reached in sequential.clar */
+const ERR_CLAIM_NOT_REACHED = "err u1402";
+
 describe("sequential pot five-cycle three-participant audit", () => {
   const accounts = simnet.getAccounts();
   const platform = accounts.get("deployer")!;
@@ -180,6 +191,11 @@ describe("sequential pot five-cycle three-participant audit", () => {
   const potSponsorB = accounts.get("wallet_6")!;
   const lp = accounts.get("wallet_7")!;
   const extra = accounts.get("wallet_8")!;
+  /** Claims for others, so that a winner's sBTC is only the winner's share. */
+  const claimer = extra;
+  const treasury = cvToString(simnet.callReadOnlyFn("stackspots", "get-platform-treasury", [], platform).result);
+  /** STX of joiners and pot sponsors before they pay into a pot; set by ensureDeployAtCycle1. */
+  let fundersStx = new Map<string, bigint>();
   const joiners = [
     { name: "wallet_1", address: j1 },
     { name: "wallet_3", address: j2 },
@@ -291,34 +307,29 @@ describe("sequential pot five-cycle three-participant audit", () => {
   }
 
   function deploySeq(scenario: string, name: string, owner: string) {
-    try {
-      const deployed = simnet.deployContract(name, sequentialSrc, { clarityVersion: 7 }, owner);
-      record(scenario, "deploy", owner, potId(owner, name), "deployContract", deployed.result);
-      const copyHash = simnet.callReadOnlyFn(
-        "stackspots",
-        "is-contract-allowed-hash",
-        [selfOf(owner, name)],
-        platform
-      );
-      record(scenario, "copy-hash-allowed", platform, `${platform}.stackspots`, "is-contract-allowed-hash", copyHash.result);
-      return deployed;
-    } catch (error) {
-      const msg = error instanceof Error ? error.message : String(error);
-      findings.push(`${scenario} deploy runtime: ${msg}`);
-      record(scenario, "deploy", owner, potId(owner, name), "deployContract", undefined);
-      return { result: undefined };
-    }
+    const deployed = simnet.deployContract(name, sequentialSrc, { clarityVersion: 7 }, owner);
+    record(scenario, "deploy", owner, potId(owner, name), "deployContract", deployed.result);
+    const copyHash = simnet.callReadOnlyFn(
+      "stackspots",
+      "is-contract-allowed-hash",
+      [selfOf(owner, name)],
+      platform
+    );
+    record(scenario, "copy-hash-allowed", platform, `${platform}.stackspots`, "is-contract-allowed-hash", copyHash.result);
+    expect(copyHash.result, `${scenario} copy hash is approved`).toBeBool(true);
+    return deployed;
   }
 
   function initSeq(
     scenario: string,
     name: string,
     owner: string,
-    sponsors: ReturnType<typeof Cl.contractPrincipal>[]
+    sponsors: ReturnType<typeof Cl.contractPrincipal>[],
+    caller = owner
   ) {
     return call(
       scenario,
-      `init-${sponsors.length}-ps`,
+      caller === owner ? `init-${sponsors.length}-ps` : "init-unauth",
       potId(owner, name),
       "init-pot",
       [
@@ -328,27 +339,25 @@ describe("sequential pot five-cycle three-participant audit", () => {
         selfOf(owner, name),
         Cl.list(sponsors),
       ],
-      owner
+      caller
     );
   }
 
   function joinThree(scenario: string, id: string) {
     for (const joiner of joiners) {
       const joined = call(scenario, `join-${joiner.name}`, id, "join-pot", [Cl.uint(JOIN)], joiner.address);
-      if (resultLabel(joined.result) !== "ok") {
-        findings.push(`${scenario} ${joiner.name} join ${resultLabel(joined.result)}`);
-      }
+      expectResult(`${scenario} ${joiner.name} join`, joined.result);
     }
   }
 
   function addPotSponsors(scenario: string, id: string, count: 0 | 1 | 2) {
     if (count >= 1) {
       const a = call(scenario, "pot-sponsor-A", id, "join-pot-as-sponsor", [Cl.uint(POT_SPONSOR)], potSponsorA);
-      if (resultLabel(a.result) !== "ok") findings.push(`${scenario} pot-sponsor-A ${resultLabel(a.result)}`);
+      expectResult(`${scenario} pot-sponsor-A`, a.result);
     }
     if (count >= 2) {
       const b = call(scenario, "pot-sponsor-B", id, "join-pot-as-sponsor", [Cl.uint(POT_SPONSOR)], potSponsorB);
-      if (resultLabel(b.result) !== "ok") findings.push(`${scenario} pot-sponsor-B ${resultLabel(b.result)}`);
+      expectResult(`${scenario} pot-sponsor-B`, b.result);
     }
   }
 
@@ -405,13 +414,9 @@ describe("sequential pot five-cycle three-participant audit", () => {
     sponsors: ReturnType<typeof Cl.contractPrincipal>[]
   ) {
     const id = potId(owner, name);
-    const withList = call(scenario, step, id, "claim-pot-reward", [selfOf(owner, name), Cl.list(sponsors)], caller);
-    let used = withList;
-    if (resultLabel(withList.result) === "none" && sponsors.length > 0) {
-      used = call(scenario, `${step}-empty-retry`, id, "claim-pot-reward", [selfOf(owner, name), Cl.list([])], caller);
-    }
+    const claim = call(scenario, step, id, "claim-pot-reward", [selfOf(owner, name), Cl.list(sponsors)], caller);
     const details = readPotDetails(scenario, `${step}-get-pot-details`, id, owner);
-    return { ...used, details };
+    return { ...claim, details };
   }
 
   function readClaimState(scenario: string, id: string, caller: string) {
@@ -427,7 +432,78 @@ describe("sequential pot five-cycle three-participant audit", () => {
     };
   }
 
-  /** Land in cycle 1 join window so start records c3, c4, c5. */
+  /** sBTC of everyone who gets a part of a claim. */
+  function sbtcOfReceivers(owner: string): Map<string, bigint> {
+    return new Map([j1, j2, j3, owner, claimer, treasury].map((addr) => [addr, sbtc(addr)]));
+  }
+
+  /**
+   * Checks what one claim did: the winners of all cycles up to `rewardCycle` are marked as paid, only the
+   * ones who were still due got sBTC, in equal parts, and the yield was split 90% winners, 7% owner (5% as
+   * owner, 2% as starter), 2% claimer and 1% platform treasury.
+   */
+  function expectWinnersPaid(
+    label: string,
+    owner: string,
+    name: string,
+    rewardCycle: number,
+    dueBefore: number,
+    before: Map<string, bigint>
+  ) {
+    const paidUntil = REWARD_CYCLES.filter((cycle) => cycle <= rewardCycle).length;
+    const gain = (addr: string) => sbtc(addr) - before.get(addr)!;
+
+    REWARD_CYCLES.forEach((cycle, index) => {
+      expect(
+        simnet.getMapEntry(potId(owner, name), "reward-cycles", Cl.uint(index)),
+        `${label}: winner ${index}`
+      ).toBeSome(Cl.tuple({ "winner-id": Cl.uint(index), cycle: Cl.uint(cycle), claimed: Cl.bool(index < paidUntil) }));
+    });
+
+    const paidNow = joiners.slice(paidUntil - dueBefore, paidUntil).map((joiner) => gain(joiner.address));
+    expect(paidNow[0], `${label}: winners get sBTC`).toBeGreaterThan(0n);
+    expect(new Set(paidNow).size, `${label}: winners paid together get the same amount`).toBe(1);
+    joiners.forEach((joiner, index) => {
+      if (index < paidUntil - dueBefore || index >= paidUntil) {
+        expect(gain(joiner.address), `${label}: ${joiner.name} is not due`).toBe(0n);
+      }
+    });
+
+    const toWinners = paidNow.reduce((sum, amount) => sum + amount, 0n);
+    const paidOut = [...before.keys()].reduce((sum, addr) => sum + gain(addr), 0n);
+    const shares: [string, bigint, bigint][] = [
+      ["winners", toWinners, 90n],
+      ["owner", gain(owner), 7n],
+      ["claimer", gain(claimer), 2n],
+      ["treasury", gain(treasury), 1n],
+    ];
+    for (const [who, got, percent] of shares) {
+      // Every share is rounded to whole sats, so allow a few sats of difference
+      const difference = Number(got) - (Number(paidOut) * Number(percent)) / 100;
+      expect(Math.abs(difference), `${label}: ${who} got ${got} of ${paidOut} sats`).toBeLessThan(5);
+    }
+  }
+
+  /** The pot is finished: it ended, holds no STX and at most a rounding rest of sBTC. */
+  function expectPotSettled(label: string, id: string) {
+    expect(simnet.getDataVar(id, "pot-session-ended"), `${label}: session ended`).toBeBool(true);
+    expect(stx(id), `${label}: STX left in the pot`).toBe(0n);
+    expect(sbtc(id), `${label}: sats left in the pot`).toBeLessThan(BigInt(JOINERS));
+  }
+
+  /** Joiners and pot sponsors have all STX they had before the pot. */
+  function expectFundersRepaid(label: string) {
+    for (const [addr, amount] of fundersStx) {
+      expect(stx(addr), `${label}: STX returned to ${addr}`).toBe(amount);
+    }
+  }
+
+  /** The platform sponsor paid this pot (its first ticket) exactly what its rules promise. */
+  function expectSponsorPaid(label: string, sponsorId: string) {
+    expect(simnet.getMapEntry(sponsorId, "ticket-paid", Cl.uint(1)), `${label}: ${sponsorId}`).toBeSome(Cl.uint(SPONSOR_SCORE));
+  }
+
+  /** Land in cycle 1 join window so start records c2, c3, c4. */
   function ensureDeployAtCycle1(scenario: string) {
     mineUntilPoxAtLeast(scenario, DEPLOY_POX_CYCLE);
     ensureJoinWindow(platform, [lp], 40);
@@ -437,15 +513,14 @@ describe("sequential pot five-cycle three-participant audit", () => {
       type: ClarityType.ResponseOk,
       value: { value: pox },
     });
-    if (pox !== DEPLOY_POX_CYCLE) {
-      findings.push(`${scenario} expected deploy pox=${DEPLOY_POX_CYCLE} got=${pox}`);
-    }
+    expect(pox, `${scenario} deploy cycle`).toBe(DEPLOY_POX_CYCLE);
+    fundersStx = new Map([j1, j2, j3, potSponsorA, potSponsorB].map((addr) => [addr, stx(addr)]));
     return pox;
   }
 
   /**
    * Claim windows: reward cycle N is due when current-pox > N, then +3-day burn.
-   * c3 → pox 4 + 432, c4 → pox 5 + 432, c5 → pox 6 + 432.
+   * c2 → pox 3 + 432, c3 → pox 4 + 432, c4 → pox 5 + 432.
    */
   function runRewardWindowClaims(
     scenario: string,
@@ -461,26 +536,36 @@ describe("sequential pot five-cycle three-participant audit", () => {
     findings.push(
       `${scenario} recorded-cycles ${JSON.stringify(recorded)} poxAtStart=${poxAtStart} claimAt=${JSON.stringify(claimAt)}`
     );
-    if (poxAtStart === DEPLOY_POX_CYCLE && JSON.stringify(recordedNums) !== JSON.stringify([...REWARD_CYCLES])) {
-      findings.push(
-        `${scenario} expected recorded ${JSON.stringify([...REWARD_CYCLES])} got ${JSON.stringify(recordedNums)} (source=${resolve("contracts/sequential.clar")})`
-      );
-    }
+    expect(poxAtStart, `${scenario} start cycle`).toBe(DEPLOY_POX_CYCLE);
+    expect(recordedNums, `${scenario} recorded cycles`).toEqual([...REWARD_CYCLES]);
+    expect(claimAt, `${scenario} must claim in the last window`).toContain(LAST_REWARD_CYCLE);
 
+    const stakedStx = stx(id);
+    let unpaid = 0;
     const claims: Record<string, unknown>[] = [];
     for (const rewardCycle of REWARD_CYCLES) {
       const windowPox = rewardCycle + 1;
       const actual = mineClaimWindow(scenario, windowPox);
       snapshot(`${scenario}-pre-claim-c${rewardCycle}`, ids({ [name]: id }));
       const state = readClaimState(scenario, id, owner);
+      unpaid += 1;
+      expect(state.due, `${scenario} c${rewardCycle} winners due`).toBe(String(unpaid));
       const doClaim = claimAt.includes(rewardCycle);
       if (!doClaim) {
         findings.push(`${scenario} c${rewardCycle} SKIP claim window pox=${actual} due=${state.due}`);
         claims.push({ rewardCycle, windowPox, actual, skipped: true, due: state.due });
         continue;
       }
-      const claimer = joiners[(rewardCycle - REWARD_CYCLES[0]) % JOINERS]!.address;
+      const before = sbtcOfReceivers(owner);
       const claim = claimOnce(scenario, `claim-c${rewardCycle}`, owner, name, claimer, claimSponsors);
+      expectResult(`${scenario} claim c${rewardCycle}`, claim.result);
+      expectWinnersPaid(`${scenario} c${rewardCycle}`, owner, name, rewardCycle, unpaid, before);
+      unpaid = 0;
+      // The genesis pot is deployed before activateStakingStack sets the 2,100-block cycle. It keeps the old
+      // length of 1,050 blocks, so only pots deployed later show when the STX really comes back.
+      if (rewardCycle !== LAST_REWARD_CYCLE && id !== genesisSeq) {
+        expect(stx(id), `${scenario} c${rewardCycle}: STX stays in the pot until the stake ends`).toBe(stakedStx);
+      }
       const post = snapshot(`${scenario}-post-claim-c${rewardCycle}`, ids({ [name]: id }));
       const details = claim.details;
       const line =
@@ -511,9 +596,8 @@ describe("sequential pot five-cycle three-participant audit", () => {
         },
       });
     }
-    if (currentPoxCycle(platform) < CLOCK_THROUGH_CYCLE) {
-      mineUntilPoxAtLeast(scenario, CLOCK_THROUGH_CYCLE);
-    }
+    expectPotSettled(scenario, id);
+    expectFundersRepaid(scenario);
     return { recorded, recordedNums, poxAtStart, claimAt, clockThrough: currentPoxCycle(platform), claims };
   }
 
@@ -564,13 +648,8 @@ describe("sequential pot five-cycle three-participant audit", () => {
 
   beforeEach(() => {
     snapshot("pre-boot", ids());
-    try {
-      const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, platform);
-      record("boot", "init-admin-late", platform, `${platform}.init-admin-late`, "deployContract", initAdmin.result);
-    } catch (error) {
-      const msg = error instanceof Error ? error.message : String(error);
-      findings.push(`boot init-admin-late runtime: ${msg}`);
-    }
+    const initAdmin = simnet.deployContract("init-admin-late", initAdminSrc, { clarityVersion: 7 }, platform);
+    record("boot", "init-admin-late", platform, `${platform}.init-admin-late`, "deployContract", initAdmin.result);
     const genesisHash = simnet.callReadOnlyFn(
       "stackspots",
       "is-contract-allowed-hash",
@@ -635,7 +714,7 @@ describe("sequential pot five-cycle three-participant audit", () => {
       "",
       `- Participants: **${JOINERS}** (wallet_1, wallet_3, wallet_4)`,
       `- Deploy / start at PoX **cycle ${DEPLOY_POX_CYCLE}** → recorded windows **c${REWARD_CYCLES.join(", c")}**`,
-      `- Claim window for cycle N: current-pox > N, then **+${REWARD_RELEASE_OFFSET} burn (~3 days)** before claim (c3@4+3d, c4@5+3d, c5@6+3d)`,
+      `- Claim window for cycle N: current-pox > N, then **+${REWARD_RELEASE_OFFSET} burn (~3 days)** before claim (c2@3+3d, c3@4+3d, c4@5+3d)`,
       `- Source copies: \`${resolve("contracts/sequential.clar")}\``,
       `- Genesis: init-admin-late, sequential hash allowlist, stackspot-sponsor allowlist, Fastpool threshold ${THRESHOLD_STAKE_USTX}`,
       "",
@@ -675,12 +754,16 @@ describe("sequential pot five-cycle three-participant audit", () => {
   });
 
   it("boot: genesis sequential hash and Fastpool threshold", () => {
-    expect(stx(`${platform}.fastpool`) >= THRESHOLD_STAKE_USTX || stx(lp) >= 0n).toBe(true);
-    const genesis = log.find((r) => r.step === "genesis-sequential-hash-allowed");
-    expect(genesis).toBeTruthy();
+    expect(
+      simnet.callReadOnlyFn("stackspots", "is-contract-allowed-hash", [selfOf(platform, "sequential")], platform).result
+    ).toBeBool(true);
+    expect(
+      simnet.callReadOnlyFn("stackspots", "validate-platform-sponsor-contract", [selfOf(platform, "stackspot-sponsor")], platform).result
+    ).toBeBool(true);
+    expect(stx(`${platform}.fastpool`)).toBeGreaterThanOrEqual(BigInt(FASTPOOL_LIQ));
   });
 
-  it("C1 — cycle-1 deploy, claim windows c3, c4, c5 (through cycle 6)", () => {
+  it("C1 — cycle-1 deploy, claim windows c2, c3, c4 (through cycle 5)", () => {
     const name = "seq-c1";
     ensureDeployAtCycle1("C1");
     deploySeq("C1", name, potDeployer);
@@ -690,12 +773,11 @@ describe("sequential pot five-cycle three-participant audit", () => {
     expect(stx(potId(potDeployer, name))).toBe(BigInt(JOIN * JOINERS + POT_SPONSOR));
     const poxAtStart = currentPoxCycle(platform);
     expect(resultLabel(startSeq("C1", potDeployer, name).result)).toBe("ok");
-    const run = runRewardWindowClaims("C1", potDeployer, name, poxAtStart, [3, 4, 5], []);
-    expect(run.recordedNums).toEqual([...REWARD_CYCLES]);
+    const run = runRewardWindowClaims("C1", potDeployer, name, poxAtStart, [2, 3, 4], []);
     summaries.push({ scenario: "C1", platformSponsors: 0, potSponsors: 1, ...run });
   });
 
-  it("C2 — cycle-1 deploy, skip c3, claim c4 and c5", () => {
+  it("C2 — cycle-1 deploy, skip c2, claim c3 and c4", () => {
     const name = "seq-c2";
     ensureDeployAtCycle1("C2");
     deploySeq("C2", name, potDeployer);
@@ -704,12 +786,11 @@ describe("sequential pot five-cycle three-participant audit", () => {
     addPotSponsors("C2", potId(potDeployer, name), 1);
     const poxAtStart = currentPoxCycle(platform);
     expect(resultLabel(startSeq("C2", potDeployer, name).result)).toBe("ok");
-    const run = runRewardWindowClaims("C2", potDeployer, name, poxAtStart, [4, 5], []);
-    expect(run.recordedNums).toEqual([...REWARD_CYCLES]);
+    const run = runRewardWindowClaims("C2", potDeployer, name, poxAtStart, [3, 4], []);
     summaries.push({ scenario: "C2", platformSponsors: 0, potSponsors: 1, ...run });
   });
 
-  it("C3 — cycle-1 deploy, skip c3 and c4, claim c5 only", () => {
+  it("C3 — cycle-1 deploy, skip c2 and c3, claim c4 only", () => {
     const name = "seq-c3";
     ensureDeployAtCycle1("C3");
     deploySeq("C3", name, potDeployer);
@@ -718,14 +799,13 @@ describe("sequential pot five-cycle three-participant audit", () => {
     addPotSponsors("C3", potId(potDeployer, name), 1);
     const poxAtStart = currentPoxCycle(platform);
     expect(resultLabel(startSeq("C3", potDeployer, name).result)).toBe("ok");
-    const run = runRewardWindowClaims("C3", potDeployer, name, poxAtStart, [5], []);
-    expect(run.recordedNums).toEqual([...REWARD_CYCLES]);
+    const run = runRewardWindowClaims("C3", potDeployer, name, poxAtStart, [4], []);
     summaries.push({ scenario: "C3", platformSponsors: 0, potSponsors: 1, ...run });
   });
 
-  it("S2 — cycle-1 copy + genesis platform sponsor, claim c3,c4,c5", () => {
+  it("S2 — cycle-1 copy + genesis platform sponsor, claim c2,c3,c4", () => {
     const funded = fundGenesisPlatformSponsor("S2");
-    findings.push(`S2 genesis-sponsor-platform ${resultLabel(funded.result)}`);
+    expectResult("S2 genesis-sponsor-platform", funded.result);
     ensureDeployAtCycle1("S2");
     const name = "seq-s2";
     deploySeq("S2", name, potDeployer);
@@ -735,13 +815,14 @@ describe("sequential pot five-cycle three-participant audit", () => {
     addPotSponsors("S2", potId(potDeployer, name), 1);
     const poxAtStart = currentPoxCycle(platform);
     expect(resultLabel(startSeq("S2", potDeployer, name).result)).toBe("ok");
-    const run = runRewardWindowClaims("S2", potDeployer, name, poxAtStart, [3, 4, 5], [
+    const run = runRewardWindowClaims("S2", potDeployer, name, poxAtStart, [2, 3, 4], [
       Cl.contractPrincipal(platform, "stackspot-sponsor"),
     ]);
+    expectSponsorPaid("S2", genesisSponsor);
     summaries.push({ scenario: "S2", platformSponsors: 1, potSponsors: 1, genesisSponsor: resultLabel(funded.result), ...run });
   });
 
-  it("S3 — cycle-1 copy + two platform-sponsor copies, claim c3,c4,c5", () => {
+  it("S3 — cycle-1 copy + two platform-sponsor copies, claim c2,c3,c4", () => {
     const s1 = deployPlatformSponsorCopy("sponsor-1");
     const s2 = deployPlatformSponsorCopy("sponsor-2");
     expect(s1.funded).toBe("ok");
@@ -759,10 +840,12 @@ describe("sequential pot five-cycle three-participant audit", () => {
     expect(stx(potId(potDeployer, name))).toBe(BigInt(JOIN * JOINERS + POT_SPONSOR * 2));
     const poxAtStart = currentPoxCycle(platform);
     expect(resultLabel(startSeq("S3", potDeployer, name).result)).toBe("ok");
-    const run = runRewardWindowClaims("S3", potDeployer, name, poxAtStart, [3, 4, 5], [
+    const run = runRewardWindowClaims("S3", potDeployer, name, poxAtStart, [2, 3, 4], [
       Cl.contractPrincipal(platform, "sponsor-1"),
       Cl.contractPrincipal(platform, "sponsor-2"),
     ]);
+    expectSponsorPaid("S3", `${platform}.sponsor-1`);
+    expectSponsorPaid("S3", `${platform}.sponsor-2`);
     summaries.push({ scenario: "S3", platformSponsors: 2, potSponsors: 2, copies: { s1, s2 }, ...run });
   });
 
@@ -773,22 +856,23 @@ describe("sequential pot five-cycle three-participant audit", () => {
     ensureDeployAtCycle1("S5");
     deploySeq("S5", name, owner);
     const cDeploy = claimOnce("S5", "claim-after-deploy", owner, name, extra, []);
-    findings.push(`S5 claim-after-deploy ${resultLabel(cDeploy.result)}`);
+    expectResult("S5 claim-after-deploy", cDeploy.result, ERR_CLAIM_NOT_REACHED);
     const init = initSeq("S5", name, owner, []);
     expect(resultLabel(init.result)).toBe("ok");
     const cInit = claimOnce("S5", "claim-after-init", owner, name, extra, []);
-    findings.push(`S5 claim-after-init ${resultLabel(cInit.result)}`);
-    call("S5", "join-only-w1", id, "join-pot", [Cl.uint(JOIN)], j1);
+    expectResult("S5 claim-after-init", cInit.result, ERR_CLAIM_NOT_REACHED);
+    expectResult("S5 join-only-w1", call("S5", "join-only-w1", id, "join-pot", [Cl.uint(JOIN)], j1).result);
     const cPartial = claimOnce("S5", "claim-after-one-join", owner, name, j1, []);
-    findings.push(`S5 claim-after-one-join ${resultLabel(cPartial.result)}`);
-    call("S5", "join-w3", id, "join-pot", [Cl.uint(JOIN)], j2);
-    call("S5", "join-w4", id, "join-pot", [Cl.uint(JOIN)], j3);
+    expectResult("S5 claim-after-one-join", cPartial.result, ERR_CLAIM_NOT_REACHED);
+    expectResult("S5 join-w3", call("S5", "join-w3", id, "join-pot", [Cl.uint(JOIN)], j2).result);
+    expectResult("S5 join-w4", call("S5", "join-w4", id, "join-pot", [Cl.uint(JOIN)], j3).result);
     addPotSponsors("S5", id, 1);
     const cPreStart = claimOnce("S5", "claim-before-start", owner, name, j1, []);
-    findings.push(`S5 claim-before-start ${resultLabel(cPreStart.result)}`);
+    expectResult("S5 claim-before-start", cPreStart.result, ERR_CLAIM_NOT_REACHED);
     expect(resultLabel(startSeq("S5", owner, name).result)).toBe("ok");
     const cImmediate = claimOnce("S5", "claim-immediately-after-start", owner, name, j1, []);
-    findings.push(`S5 claim-immediately-after-start ${resultLabel(cImmediate.result)}`);
+    expectResult("S5 claim-immediately-after-start", cImmediate.result, ERR_CLAIM_NOT_REACHED);
+    expect(stx(id), "S5 early claims move no STX").toBe(BigInt(JOIN * JOINERS + POT_SPONSOR));
     summaries.push({
       scenario: "S5",
       afterDeploy: resultLabel(cDeploy.result),
@@ -799,24 +883,17 @@ describe("sequential pot five-cycle three-participant audit", () => {
     });
   });
 
-  it("S6 — genesis .sequential (updated Clarinet source) at cycle 1, claim c3,c4,c5", () => {
+  it("S6 — genesis .sequential (updated Clarinet source) at cycle 1, claim c2,c3,c4", () => {
     const name = "sequential";
     const owner = platform;
     ensureDeployAtCycle1("S6");
-    const genesisAllowed = log.find((r) => r.step === "genesis-sequential-hash-allowed");
-    findings.push(`S6 genesis-hash ${genesisAllowed?.result}`);
-    const init = initSeq("S6", name, owner, []);
-    findings.push(`S6 genesis-init ${resultLabel(init.result)}`);
-    if (resultLabel(init.result) !== "ok") {
-      summaries.push({ scenario: "S6", init: resultLabel(init.result), skipped: true });
-      return;
-    }
+    expectResult("S6 genesis-init", initSeq("S6", name, owner, []).result);
     joinThree("S6", genesisSeq);
     addPotSponsors("S6", genesisSeq, 1);
     const poxAtStart = currentPoxCycle(platform);
     const started = startSeq("S6", owner, name);
-    findings.push(`S6 genesis-start ${resultLabel(started.result)}`);
-    const run = runRewardWindowClaims("S6", owner, name, poxAtStart, [3, 4, 5], []);
+    expectResult("S6 genesis-start", started.result);
+    const run = runRewardWindowClaims("S6", owner, name, poxAtStart, [2, 3, 4], []);
     summaries.push({ scenario: "S6", genesis: true, start: resultLabel(started.result), ...run });
   });
 
@@ -825,39 +902,41 @@ describe("sequential pot five-cycle three-participant audit", () => {
     ensureDeployAtCycle1("S7");
     deploySeq("S7", name, potDeployer);
     const id = potId(potDeployer, name);
-    call(
-      "S7",
-      "init-unauth",
-      id,
-      "init-pot",
-      [Cl.uint(JOIN), Cl.uint(MAX_PARTS), Cl.stringAscii(name), selfOf(potDeployer, name), Cl.list([])],
-      extra
-    );
-    const ok = initSeq("S7", name, potDeployer, []);
-    expect(resultLabel(ok.result)).toBe("ok");
+    const expectS7 = (step: string, fn: string, amount: number, caller: string, expected = "ok") => {
+      const res = call("S7", step, id, fn, [Cl.uint(amount)], caller);
+      expectResult(`S7 ${step}`, res.result, expected);
+      return res;
+    };
+    const unauth = initSeq("S7", name, potDeployer, [], extra);
+    expectResult("S7 init-unauth", unauth.result, "err u1102"); // err_admin_only
+    expectResult("S7 init", initSeq("S7", name, potDeployer, []).result);
     const dup = initSeq("S7", name, potDeployer, []);
-    findings.push(`S7 init-dup ${resultLabel(dup.result)}`);
-    call("S7", "join-zero", id, "join-pot", [Cl.uint(0)], j1);
-    call("S7", "join-below-min", id, "join-pot", [Cl.uint(JOIN - 1)], j1);
-    call("S7", "join-ok-w1", id, "join-pot", [Cl.uint(JOIN)], j1);
-    call("S7", "join-dup", id, "join-pot", [Cl.uint(JOIN)], j1);
+    expectResult("S7 init-dup", dup.result, "err u1409"); // err_already_init
+    expectS7("join-zero", "join-pot", 0, j1, "err u1301"); // err_insufficient_amount
+    expectS7("join-below-min", "join-pot", JOIN - 1, j1, "err u1301");
+    expectS7("join-ok-w1", "join-pot", JOIN, j1);
+    expectS7("join-dup", "join-pot", JOIN, j1, "err u1201"); // err_duplicate_participant
     const under = startSeq("S7", potDeployer, name);
-    findings.push(`S7 start-underfilled ${resultLabel(under.result)}`);
-    call("S7", "join-w3", id, "join-pot", [Cl.uint(JOIN)], j2);
-    call("S7", "join-w4", id, "join-pot", [Cl.uint(JOIN)], j3);
-    const fourth = call("S7", "join-fourth", id, "join-pot", [Cl.uint(JOIN)], extra);
-    findings.push(`S7 join-fourth ${resultLabel(fourth.result)}`);
-    call("S7", "sponsor-zero", id, "join-pot-as-sponsor", [Cl.uint(0)], potSponsorA);
-    call("S7", "sponsor-ok", id, "join-pot-as-sponsor", [Cl.uint(POT_SPONSOR)], potSponsorA);
-    call("S7", "sponsor-dup", id, "join-pot-as-sponsor", [Cl.uint(POT_SPONSOR)], potSponsorA);
-    expect(resultLabel(startSeq("S7", potDeployer, name).result)).toBe("ok");
-    const afterStart = call("S7", "join-after-start", id, "join-pot", [Cl.uint(JOIN)], extra);
-    findings.push(`S7 join-after-start ${resultLabel(afterStart.result)}`);
-    const poxAtStart = currentPoxCycle(platform);
-    mineClaimWindow("S7", 4);
-    const first = claimOnce("S7", "claim-c3", potDeployer, name, j1, []);
-    const twice = claimOnce("S7", "claim-twice-same-height", potDeployer, name, j1, []);
-    findings.push(`S7 claim-1 ${resultLabel(first.result)} claim-twice ${resultLabel(twice.result)}`);
+    expectResult("S7 start-underfilled", under.result, "err u1303"); // err_insufficient_reward
+    expectS7("join-w3", "join-pot", JOIN, j2);
+    expectS7("join-w4", "join-pot", JOIN, j3);
+    const fourth = expectS7("join-fourth", "join-pot", JOIN, extra, "err u1405"); // err_max_participants_reached
+    expectS7("sponsor-zero", "join-pot-as-sponsor", 0, potSponsorA, "err u1301");
+    expectS7("sponsor-ok", "join-pot-as-sponsor", POT_SPONSOR, potSponsorA);
+    expectS7("sponsor-dup", "join-pot-as-sponsor", POT_SPONSOR, potSponsorA, "err u1202"); // err_duplicate_sponsor
+    expect(stx(id), "S7 only accepted payments are in the pot").toBe(BigInt(JOIN * JOINERS + POT_SPONSOR));
+    expectResult("S7 start", startSeq("S7", potDeployer, name).result);
+    const afterStart = expectS7("join-after-start", "join-pot", JOIN, extra, "err u1401"); // err_pot_join_closed
+    const firstCycle = REWARD_CYCLES[0];
+    mineClaimWindow("S7", firstCycle + 1);
+    const before = sbtcOfReceivers(potDeployer);
+    const first = claimOnce("S7", `claim-c${firstCycle}`, potDeployer, name, claimer, []);
+    expectResult("S7 first claim", first.result);
+    expectWinnersPaid(`S7 c${firstCycle}`, potDeployer, name, firstCycle, 1, before);
+    const afterFirst = sbtcOfReceivers(potDeployer);
+    const twice = claimOnce("S7", "claim-twice-same-height", potDeployer, name, claimer, []);
+    expectResult("S7 second claim in the same window", twice.result, ERR_CLAIM_NOT_REACHED);
+    expect(sbtcOfReceivers(potDeployer), "S7 the second claim pays nobody").toEqual(afterFirst);
     summaries.push({
       scenario: "S7",
       initDup: resultLabel(dup.result),
@@ -869,7 +948,7 @@ describe("sequential pot five-cycle three-participant audit", () => {
     });
   });
 
-  it("S8 — two updated sequential copies, shared c3/c4/c5 windows through cycle 6", () => {
+  it("S8 — two updated sequential copies, shared c2/c3/c4 windows through cycle 5", () => {
     deployPlatformSponsorCopy("sponsor-1");
     deployPlatformSponsorCopy("sponsor-2");
     ensureDeployAtCycle1("S8");
@@ -897,26 +976,28 @@ describe("sequential pot five-cycle three-participant audit", () => {
     const recordedB = parseCycles(
       simnet.callReadOnlyFn(potId(potDeployer, "seq-s8b"), "get-reward-cycles", [], potDeployer).result
     );
+    expect(poxAtStart, "S8 start cycle").toBe(DEPLOY_POX_CYCLE);
+    expect(recordedA.map((row) => Number(row.cycle)), "S8a recorded cycles").toEqual([...REWARD_CYCLES]);
+    expect(recordedB.map((row) => Number(row.cycle)), "S8b recorded cycles").toEqual([...REWARD_CYCLES]);
     const claimsA: Record<string, unknown>[] = [];
     const claimsB: Record<string, unknown>[] = [];
     for (const rewardCycle of REWARD_CYCLES) {
       const actual = mineClaimWindow("S8", rewardCycle + 1);
-      const ca = claimOnce(
-        "S8a",
-        `claim-c${rewardCycle}`,
-        potDeployer,
-        "seq-s8a",
-        joiners[(rewardCycle - REWARD_CYCLES[0]) % JOINERS]!.address,
-        []
-      );
+      const beforeA = sbtcOfReceivers(potDeployer);
+      const ca = claimOnce("S8a", `claim-c${rewardCycle}`, potDeployer, "seq-s8a", claimer, []);
+      expectResult(`S8a claim c${rewardCycle}`, ca.result);
+      expectWinnersPaid(`S8a c${rewardCycle}`, potDeployer, "seq-s8a", rewardCycle, 1, beforeA);
+      const beforeB = sbtcOfReceivers(potDeployer);
       const cb = claimOnce(
         "S8b",
         `claim-c${rewardCycle}`,
         potDeployer,
         "seq-s8b",
-        joiners[(rewardCycle - REWARD_CYCLES[0]) % JOINERS]!.address,
+        claimer,
         [Cl.contractPrincipal(platform, "sponsor-1"), Cl.contractPrincipal(platform, "sponsor-2")]
       );
+      expectResult(`S8b claim c${rewardCycle}`, cb.result);
+      expectWinnersPaid(`S8b c${rewardCycle}`, potDeployer, "seq-s8b", rewardCycle, 1, beforeB);
       snapshot(`S8-post-c${rewardCycle}`, ids({ "seq-s8a": potId(potDeployer, "seq-s8a"), "seq-s8b": potId(potDeployer, "seq-s8b") }));
       findings.push(`S8 c${rewardCycle} windowPox=${actual} a=${resultLabel(ca.result)} b=${resultLabel(cb.result)}`);
       claimsA.push({
@@ -942,7 +1023,11 @@ describe("sequential pot five-cycle three-participant audit", () => {
         },
       });
     }
-    if (currentPoxCycle(platform) < CLOCK_THROUGH_CYCLE) mineUntilPoxAtLeast("S8", CLOCK_THROUGH_CYCLE);
+    expectPotSettled("S8a", potId(potDeployer, "seq-s8a"));
+    expectPotSettled("S8b", potId(potDeployer, "seq-s8b"));
+    expectFundersRepaid("S8");
+    expectSponsorPaid("S8b", `${platform}.sponsor-1`);
+    expectSponsorPaid("S8b", `${platform}.sponsor-2`);
     summaries.push({ scenario: "S8", poxAtStart, recordedA, recordedB, claimsA, claimsB, clockThrough: currentPoxCycle(platform) });
   });
 });

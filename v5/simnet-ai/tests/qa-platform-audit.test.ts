@@ -3,7 +3,7 @@
  * Records every simnet transaction and writes reports/ artifacts.
  */
 import { afterAll, describe, expect, it } from "vitest";
-import { Cl, ClarityType } from "@stacks/transactions";
+import { Cl, ClarityType, cvToString } from "@stacks/transactions";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
@@ -13,7 +13,6 @@ import {
   ensureJoinWindow,
   fundAndStakeFastpoolThreshold,
   mineUntilBurnHeight,
-  payoutPotFromFastpool,
   potRewardRelease,
   setProtocolTxSink,
   FASTPOOL_FUND_USTX,
@@ -37,8 +36,8 @@ const SPONSOR_BOOST = 2 * STX;
 const PLATFORM_SPONSOR_AMOUNT = 40_000_000;
 const PLATFORM_SPONSOR_CYCLES = 10;
 const STAKE_CYCLES = 1;
-/** Sequential pot-b: one claim per reward-cycle, including the unlock cycle. */
-const SEQ_CLAIM_ROUNDS = 7;
+/** Sequential pot-b: one claim after the stake has ended pays every winner. */
+const SEQ_CLAIM_ROUNDS = 1;
 const SEQ_STAKE_CYCLES = MAX_PARTS;
 
 const RULE_LIST = Cl.list([
@@ -256,33 +255,9 @@ function balancesMarkdown(rows: AuditTxRow[]): string {
   return lines.join("\n");
 }
 
-function qualifyProtocolRefs(source: string, protocolDeployer: string): string {
-  const replacements: Array<[string, string]> = [
-    [".stackspot-pots-trait.stackspot-pots-trait", `'${protocolDeployer}.stackspot-pots-trait.stackspot-pots-trait`],
-    [".stackspot-sponsor-trait.stackspot-sponsor-trait", `'${protocolDeployer}.stackspot-sponsor-trait.stackspot-sponsor-trait`],
-    [".stackspot-vrf", `'${protocolDeployer}.stackspot-vrf`],
-    [".stackspots", `'${protocolDeployer}.stackspots`],
-    [".sim-pox-5", `'${protocolDeployer}.sim-pox-5`],
-    [".fastpool", `'${protocolDeployer}.fastpool`],
-    [".sbtc-token", `'${protocolDeployer}.sbtc-token`],
-  ];
-  let next = source;
-  for (const [i, [from]] of replacements.entries()) next = next.replaceAll(from, `__DEP_${i}__`);
-  for (const [i, [, to]] of replacements.entries()) next = next.replaceAll(`__DEP_${i}__`, to);
-  return next;
-}
-
-function stripDeployTimeLogPreInit(source: string): string {
-  return source.replace(/\n\(contract-call\? [^\n]+ log-pre-init PRE_INIT_LOG\)\s*$/, "\n");
-}
-
-function potSource(kind: "jackpot" | "sequential" | "crowd-fund", protocol: string, opts?: { qualify?: boolean; strip?: boolean }): string {
-  const raw = kind === "jackpot" ? jackpotSrc : kind === "sequential" ? sequentialSrc : crowdFundSrc;
-  const qualify = opts?.qualify !== false;
-  const strip = opts?.strip !== false;
-  let next = qualify ? qualifyProtocolRefs(raw, protocol) : raw;
-  if (strip) next = stripDeployTimeLogPreInit(next);
-  return next;
+/** The sources name their dependencies by full address, so every deployer publishes them unchanged. */
+function potSource(kind: "jackpot" | "sequential" | "crowd-fund"): string {
+  return kind === "jackpot" ? jackpotSrc : kind === "sequential" ? sequentialSrc : crowdFundSrc;
 }
 
 function nextTxid(clock = chainClock()): string {
@@ -476,6 +451,10 @@ async function flushReports(): Promise<void> {
 }
 
 describe("QA + Clarity auditor — platform battery", () => {
+  // The pots enforced these rules until the rewrite in c170edd. Open question: bring them back or drop them for good?
+  it.todo("INI-05: init-pot rejects max-participants 0");
+  it.todo("JN-02, JN-03, SPN-02, SPN-03: the pot owner and the platform treasury cannot join or sponsor the pot");
+
   it(
     "maps functions, roles, deployments, activation, pots, sponsors, joins, events, and lifecycle",
     async () => {
@@ -585,7 +564,7 @@ describe("QA + Clarity auditor — platform battery", () => {
           `| Pot | Kind | Deployer | Contract | Stake cycles |`,
           `| --- | --- | --- | --- | ---: |`,
           `| pot-a | jackpot | ${potADeployer} | \`${potADeployer}.pot-a\` | ${STAKE_CYCLES} |`,
-          `| pot-b | sequential | ${potBDeployer} | \`${potBDeployer}.pot-b\` | ${SEQ_STAKE_CYCLES} (${SEQ_CLAIM_ROUNDS} claim rounds) |`,
+          `| pot-b | sequential | ${potBDeployer} | \`${potBDeployer}.pot-b\` | ${SEQ_STAKE_CYCLES} (${SEQ_CLAIM_ROUNDS} claim) |`,
           `| pot-c | crowd-fund | ${potCDeployer} | \`${potCDeployer}.pot-c\` | ${STAKE_CYCLES} |`,
           "",
           "## PoX cycles",
@@ -637,9 +616,9 @@ describe("QA + Clarity auditor — platform battery", () => {
           ),
         },
         genesisPots: {
-          jackpotInit: stringify(simnet.callReadOnlyFn("jackpot", "get-pot-is-init", [], admin).result),
-          sequentialInit: stringify(simnet.callReadOnlyFn("sequential", "get-pot-is-init", [], admin).result),
-          crowdFundInit: stringify(simnet.callReadOnlyFn("crowd-fund", "get-pot-is-init", [], admin).result),
+          jackpotInit: stringify(simnet.getDataVar("jackpot", "initiated")),
+          sequentialInit: stringify(simnet.getDataVar("sequential", "initiated")),
+          crowdFundInit: stringify(simnet.getDataVar("crowd-fund", "initiated")),
         },
       };
       writeJson("qa-pre-test-snapshot.json", snapshot);
@@ -784,7 +763,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         [Cl.uint(1)],
         unauthorized,
         "unauthorized",
-        "err u1102"
+        "err u1101"
       );
       callFn(
         "admin",
@@ -796,17 +775,6 @@ describe("QA + Clarity auditor — platform battery", () => {
         unauthorized,
         "unauthorized",
         "err u1101"
-      );
-      callFn(
-        "admin",
-        "ADM-08",
-        "log-pre-init from EOA (unauthorized contract hash)",
-        "stackspots",
-        "log-pre-init",
-        [Cl.buffer(new Uint8Array(1))],
-        unauthorized,
-        "unauthorized",
-        "err u1110"
       );
       callFn(
         "admin",
@@ -837,22 +805,11 @@ describe("QA + Clarity auditor — platform battery", () => {
         "DEP-01",
         "incorrect dependencies (unqualified .stackspots on wallet publisher)",
         "qa-bad-deps",
-        potSource("jackpot", admin, { qualify: false, strip: true }),
+        potSource("jackpot").replaceAll(`'${admin}.`, "."),
         potADeployer,
         "potADeployer",
         "err",
         "publisher.stackspots does not exist"
-      );
-      deployFn(
-        "deploy",
-        "DEP-02",
-        "unauthorized deploy still calling log-pre-init",
-        "qa-bad-preinit",
-        potSource("jackpot", admin, { qualify: true, strip: false }),
-        potADeployer,
-        "potADeployer",
-        "err",
-        "copy hash is not allowlisted at deploy-time log-pre-init"
       );
 
       const potA = deployFn(
@@ -860,7 +817,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "DEP-03",
         "pot-a jackpot copy (wallet_1)",
         "pot-a",
-        potSource("jackpot", admin),
+        potSource("jackpot"),
         potADeployer,
         "potADeployer",
         "ok"
@@ -870,7 +827,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "DEP-04",
         "pot-b sequential copy (wallet_2)",
         "pot-b",
-        potSource("sequential", admin),
+        potSource("sequential"),
         potBDeployer,
         "potBDeployer",
         "ok"
@@ -880,7 +837,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "DEP-05",
         "pot-c crowd-fund copy (wallet_3)",
         "pot-c",
-        potSource("crowd-fund", admin),
+        potSource("crowd-fund"),
         potCDeployer,
         "potCDeployer",
         "ok"
@@ -915,18 +872,6 @@ describe("QA + Clarity auditor — platform battery", () => {
       watch("pot-b", potBId);
       watch("pot-c", potCId);
 
-      callFn(
-        "deploy",
-        "DEP-09",
-        "genesis jackpot init from treasury deployer",
-        "jackpot",
-        "init-pot",
-        [Cl.uint(STAKE_CYCLES), Cl.uint(MIN_AMOUNT), Cl.uint(MAX_PARTS), Cl.stringAscii("genesis-jp"), Cl.contractPrincipal(admin, "jackpot"), Cl.list([])],
-        admin,
-        "admin",
-        "err u1101",
-        "tx-sender == platform-treasury cannot mint pot NFT"
-      );
 
       ensureJoinWindow(admin, [fastpool], 40);
 
@@ -969,7 +914,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         ],
         potADeployer,
         "potADeployer",
-        "err u1105"
+        "err u1202"
       );
       callFn(
         "init",
@@ -992,17 +937,6 @@ describe("QA + Clarity auditor — platform battery", () => {
       );
       callFn(
         "init",
-        "INI-05",
-        "sequential init max-participants 0",
-        potBId,
-        "init-pot",
-        [Cl.uint(MIN_AMOUNT), Cl.uint(0), Cl.stringAscii("seq-zero"), selfB, Cl.list([])],
-        potBDeployer,
-        "potBDeployer",
-        "err u1202"
-      );
-      callFn(
-        "init",
         "INI-06",
         "jackpot init max-participants 101",
         potAId,
@@ -1010,7 +944,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         [Cl.uint(STAKE_CYCLES), Cl.uint(MIN_AMOUNT), Cl.uint(101), Cl.stringAscii("neg-max"), selfA, Cl.list([])],
         potADeployer,
         "potADeployer",
-        "err u1202"
+        "err u1203"
       );
 
       callFn(
@@ -1032,21 +966,10 @@ describe("QA + Clarity auditor — platform battery", () => {
         "sponsor-platform below minimum",
         "stackspot-sponsor",
         "sponsor-platform",
-        [Cl.uint(1), Cl.uint(PLATFORM_SPONSOR_CYCLES), RULE_LIST],
+        [Cl.uint(1), Cl.uint(PLATFORM_SPONSOR_CYCLES), Cl.stringAscii("logo"), Cl.stringAscii("description"), RULE_LIST],
         admin,
         "admin",
         "err u1301"
-      );
-      callFn(
-        "sponsor-platform",
-        "PSP-02",
-        "update-rule-set from unauthorized",
-        "stackspot-sponsor",
-        "update-rule-set",
-        [RULE_LIST],
-        unauthorized,
-        "unauthorized",
-        "err u1304"
       );
       callFn(
         "sponsor-platform",
@@ -1065,7 +988,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "sponsor-platform happy path (10 cycles)",
         "stackspot-sponsor",
         "sponsor-platform",
-        [Cl.uint(PLATFORM_SPONSOR_AMOUNT), Cl.uint(PLATFORM_SPONSOR_CYCLES), RULE_LIST],
+        [Cl.uint(PLATFORM_SPONSOR_AMOUNT), Cl.uint(PLATFORM_SPONSOR_CYCLES), Cl.stringAscii("logo"), Cl.stringAscii("description"), RULE_LIST],
         admin,
         "admin",
         "ok"
@@ -1101,7 +1024,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         [Cl.uint(STAKE_CYCLES), Cl.uint(MIN_AMOUNT), Cl.uint(MAX_PARTS), Cl.stringAscii("pot-a-2"), selfA, Cl.list([])],
         potADeployer,
         "potADeployer",
-        "err u1411"
+        "err u1409"
       );
       caseRow(
         "INI-09",
@@ -1112,16 +1035,15 @@ describe("QA + Clarity auditor — platform battery", () => {
         eventsHavePrint(initLife.events, "696e69742d706f74") ? "print" : "missing",
         eventsHavePrint(initLife.events, "696e69742d706f74")
       );
-      const ticket = simnet.callReadOnlyFn(potAId, "get-platform-sponsor-ticket", [platformSponsor], potADeployer);
+      const ticket = simnet.getMapEntry(potAId, "platform-sponsor-tickets", platformSponsor);
       caseRow(
         "INI-11",
         "init",
         "platform sponsor ticket stored on pot",
         potAId,
-        "some uint",
-        stringify(ticket.result),
-        stringify(ticket.result).includes("some") || stringify(ticket.result).includes("uint"),
-        stringify(ticket.result)
+        "(some (tuple (state true) (ticket u1)))",
+        ticket ? cvToString(ticket) : "none",
+        ticket !== undefined && cvToString(ticket) === "(some (tuple (state true) (ticket u1)))"
       );
       caseRow(
         "INI-12",
@@ -1163,11 +1085,11 @@ describe("QA + Clarity auditor — platform battery", () => {
         "ST-01",
         "start pot-a before target (no participants)",
         potAId,
-        "start-stackspot-jackpot",
+        "start-pot",
         [selfA],
         starter,
         "starter",
-        "err u1410"
+        "err u1303"
       );
 
       // --- 7. Individual pot sponsor stress ---
@@ -1177,44 +1099,10 @@ describe("QA + Clarity auditor — platform battery", () => {
         "join-pot-as-sponsor amount 0",
         potAId,
         "join-pot-as-sponsor",
-        [Cl.uint(0), Cl.principal(potSponsor)],
+        [Cl.uint(0)],
         potSponsor,
         "potSponsor",
-        "err u1302"
-      );
-      callFn(
-        "pot-sponsor",
-        "SPN-02",
-        "join-pot-as-sponsor as platform treasury",
-        potAId,
-        "join-pot-as-sponsor",
-        [Cl.uint(SPONSOR_BOOST), Cl.principal(admin)],
-        admin,
-        "admin",
-        "err u1101"
-      );
-      callFn(
-        "pot-sponsor",
-        "SPN-03",
-        "join-pot-as-sponsor as pot admin",
-        potAId,
-        "join-pot-as-sponsor",
-        [Cl.uint(SPONSOR_BOOST), Cl.principal(potADeployer)],
-        potADeployer,
-        "potADeployer",
-        "err u1101"
-      );
-      callFn(
-        "pot-sponsor",
-        "SPN-04",
-        "join-pot-as-sponsor caller != sponsor principal",
-        potAId,
-        "join-pot-as-sponsor",
-        [Cl.uint(SPONSOR_BOOST), Cl.principal(potSponsor)],
-        unauthorized,
-        "unauthorized",
-        "err",
-        "stx-transfer-memo? requires tx-sender == sponsor"
+        "err u1301"
       );
       const boost = callFn(
         "pot-sponsor",
@@ -1222,7 +1110,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "join-pot-as-sponsor happy path",
         potAId,
         "join-pot-as-sponsor",
-        [Cl.uint(SPONSOR_BOOST), Cl.principal(potSponsor)],
+        [Cl.uint(SPONSOR_BOOST)],
         potSponsor,
         "potSponsor",
         "ok"
@@ -1233,10 +1121,10 @@ describe("QA + Clarity auditor — platform battery", () => {
         "duplicate join-pot-as-sponsor",
         potAId,
         "join-pot-as-sponsor",
-        [Cl.uint(SPONSOR_BOOST), Cl.principal(potSponsor)],
+        [Cl.uint(SPONSOR_BOOST)],
         potSponsor,
         "potSponsor",
-        "err u1105"
+        "err u1202"
       );
       caseRow(
         "SPN-07",
@@ -1253,7 +1141,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "sequential join-pot-as-sponsor",
         potBId,
         "join-pot-as-sponsor",
-        [Cl.uint(SPONSOR_BOOST), Cl.principal(potSponsor)],
+        [Cl.uint(SPONSOR_BOOST)],
         potSponsor,
         "potSponsor",
         "ok"
@@ -1265,7 +1153,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "crowd-fund join-pot-as-sponsor",
         potCId,
         "join-pot-as-sponsor",
-        [Cl.uint(SPONSOR_BOOST), Cl.principal(potSponsor)],
+        [Cl.uint(SPONSOR_BOOST)],
         potSponsor,
         "potSponsor",
         "ok"
@@ -1281,29 +1169,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         [Cl.uint(MIN_AMOUNT - 1)],
         wallet4,
         "participant",
-        "err u1302"
-      );
-      callFn(
-        "join",
-        "JN-02",
-        "join as pot-a admin",
-        potAId,
-        "join-pot",
-        [Cl.uint(MIN_AMOUNT)],
-        potADeployer,
-        "potADeployer",
-        "err u1101"
-      );
-      callFn(
-        "join",
-        "JN-03",
-        "join as platform treasury",
-        potAId,
-        "join-pot",
-        [Cl.uint(MIN_AMOUNT)],
-        admin,
-        "admin",
-        "err u1101"
+        "err u1301"
       );
       const joinA = callFn(
         "join",
@@ -1325,7 +1191,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         [Cl.uint(MIN_AMOUNT)],
         participantAccounts[0].address,
         "participant",
-        "err u1104"
+        "err u1201"
       );
       participantAccounts.slice(1).forEach((person, i) => {
         callFn(
@@ -1375,7 +1241,6 @@ describe("QA + Clarity auditor — platform battery", () => {
         );
       });
 
-      const potValue = simnet.callReadOnlyFn(potAId, "get-pot-value", [], potADeployer);
       const expectedValue = BigInt(MIN_AMOUNT * participants.length + SPONSOR_BOOST);
       caseRow(
         "JN-13",
@@ -1383,8 +1248,8 @@ describe("QA + Clarity auditor — platform battery", () => {
         "lifecycle pot value = participants + sponsor principal",
         potAId,
         expectedValue.toString(),
-        unwrapOkUint(potValue.result).toString(),
-        unwrapOkUint(potValue.result) === expectedValue
+        stxBalance(potAId).toString(),
+        stxBalance(potAId) === expectedValue
       );
 
       callFn(
@@ -1396,14 +1261,14 @@ describe("QA + Clarity auditor — platform battery", () => {
         [selfA],
         closer,
         "closer",
-        "err u1409"
+        "err u1408"
       );
       callFn(
         "start",
         "ST-02",
         "start with wrong pot trait",
         potAId,
-        "start-stackspot-jackpot",
+        "start-pot",
         [wrongSelf],
         starter,
         "starter",
@@ -1415,7 +1280,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "ST-03",
         "start pot-a jackpot",
         potAId,
-        "start-stackspot-jackpot",
+        "start-pot",
         [selfA],
         starter,
         "starter",
@@ -1426,7 +1291,7 @@ describe("QA + Clarity auditor — platform battery", () => {
         "ST-04",
         "repeat start",
         potAId,
-        "start-stackspot-jackpot",
+        "start-pot",
         [selfA],
         starter,
         "starter",
@@ -1446,15 +1311,15 @@ describe("QA + Clarity auditor — platform battery", () => {
       caseRow(
         "ST-05",
         "events",
-        "start-stackspot-jackpot print",
+        "start-pot print",
         potAId,
         "print",
-        eventsHavePrint(startLife.events, "73746172742d737461636b73706f742d6a61636b706f74") ? "print" : "missing",
-        eventsHavePrint(startLife.events, "73746172742d737461636b73706f742d6a61636b706f74")
+        eventsHavePrint(startLife.events, "73746172742d706f74") ? "print" : "missing",
+        eventsHavePrint(startLife.events, "73746172742d706f74")
       );
 
-      callFn("start", "ST-06", "start pot-b sequential", potBId, "start-stackspot-sequential-pot", [selfB], starter, "starter", "ok");
-      callFn("start", "ST-07", "start pot-c crowdfund", potCId, "start-stackspot-crowdfund", [selfC], starter, "starter", "ok");
+      callFn("start", "ST-06", "start pot-b sequential", potBId, "start-pot", [selfB], starter, "starter", "ok");
+      callFn("start", "ST-07", "start pot-c crowdfund", potCId, "start-pot", [selfC], starter, "starter", "ok");
 
       callFn(
         "claim",
@@ -1476,7 +1341,6 @@ describe("QA + Clarity auditor — platform battery", () => {
 
       const release = potRewardRelease(potAId, potADeployer);
       mineUntilBurnHeight(admin, release);
-      payoutPotFromFastpool(admin, potAId, potADeployer);
 
       const claim = callFn(
         "claim",
@@ -1528,48 +1392,45 @@ describe("QA + Clarity auditor — platform battery", () => {
         "claimer/starter/winner share sBTC; STX principal is refunded"
       );
 
-      // Sequential pot-b: one claim per reward-cycle across 7 rounds (6 winners + leftover yield).
-      for (let round = 1; round <= SEQ_CLAIM_ROUNDS; round += 1) {
-        const seqRelease = potRewardRelease(potBId, potBDeployer);
-        if (simnet.burnBlockHeight <= seqRelease) {
-          mineUntilBurnHeight(admin, seqRelease);
-        }
-        payoutPotFromFastpool(admin, potBId, potBDeployer);
-        const seqClaim = callFn(
-          "claim",
-          `SEQ-CL-${String(round).padStart(2, "0")}`,
-          `claim pot-b sequential reward-cycle round ${round}/${SEQ_CLAIM_ROUNDS}`,
-          potBId,
-          "claim-pot-reward",
-          [selfB, Cl.list([])],
-          closer,
-          "closer",
-          "ok"
-        );
-        caseRow(
-          `SEQ-CL-EV-${String(round).padStart(2, "0")}`,
-          "events",
-          `pot-b sequential claim ${round} print`,
-          potBId,
-          "print",
-          eventsHavePrint(seqClaim.events, "636c61696d2d706f742d726577617264") ? "print" : "missing",
-          eventsHavePrint(seqClaim.events, "636c61696d2d706f742d726577617264")
-        );
-      }
-      findings.push(
-        `Sequential pot-b: ${SEQ_CLAIM_ROUNDS} claim rounds after start (6 winner payouts then leftover Fastpool yield). Chain at ${clockLabel()}.`
+      // Sequential pot-b: after the stake has ended one claim pays every winner and returns the STX.
+      mineUntilBurnHeight(admin, potRewardRelease(potBId, potBDeployer));
+      const claimSequential = (caseId: string, title: string, expected: string) =>
+        callFn("claim", caseId, title, potBId, "claim-pot-reward", [selfB, Cl.list([])], closer, "closer", expected);
+      const winnersSbtcBefore = participants.map((p) => sbtcBalance(p));
+      const seqClaim = claimSequential("SEQ-CL-01", "claim pot-b sequential pays all due winners", "ok");
+      caseRow(
+        "SEQ-CL-EV-01",
+        "events",
+        "pot-b sequential claim print",
+        potBId,
+        "print",
+        eventsHavePrint(seqClaim.events, "636c61696d2d706f742d726577617264") ? "print" : "missing",
+        eventsHavePrint(seqClaim.events, "636c61696d2d706f742d726577617264")
       );
-
-      const ticketId = unwrapOkUint(
-        (() => {
-          const raw = ticket.result as { value?: { value?: { value?: unknown } } };
-          const inner = raw?.value?.value?.value ?? raw?.value;
-          if (typeof inner === "bigint" || typeof inner === "number") {
-            return { type: ClarityType.ResponseOk, value: inner };
-          }
-          return ticket.result as { type?: number; value?: unknown };
-        })()
+      const unpaid = participants.filter((p, i) => {
+        const row = simnet.getMapEntry(potBId, "reward-cycles", Cl.uint(i));
+        return !cvToString(row).includes("(claimed true)") || sbtcBalance(p) <= winnersSbtcBefore[i]!;
+      });
+      caseRow(
+        "SEQ-CL-02",
+        "claim",
+        "every pot-b winner was paid",
+        potBId,
+        "0 unpaid",
+        `${unpaid.length} unpaid`,
+        unpaid.length === 0
       );
+      caseRow(
+        "SEQ-CL-03",
+        "claim",
+        "pot-b is empty after the claim (sats: only a rounding rest)",
+        potBId,
+        `0 uSTX, < ${MAX_PARTS} sats`,
+        `${stxBalance(potBId)} uSTX, ${sbtcBalance(potBId)} sats`,
+        stxBalance(potBId) === 0n && sbtcBalance(potBId) < BigInt(MAX_PARTS)
+      );
+      claimSequential("SEQ-CL-04", "a second claim has nothing to pay", "err u1303");
+      findings.push(`Sequential pot-b: one claim after the stake has ended paid all ${participants.length} winners. Chain at ${clockLabel()}.`);
 
       callFn(
         "sponsor-platform",
@@ -1577,19 +1438,12 @@ describe("QA + Clarity auditor — platform battery", () => {
         "claim-sponsor-reward after pot claim (closer is not ticket NFT owner / not contract-caller)",
         "stackspot-sponsor",
         "claim-sponsor-reward",
-        [selfA, Cl.uint(ticketId > 0n ? ticketId : 1n)],
+        [selfA, Cl.uint(1)],
         closer,
         "closer",
-        "ok",
-        "non-pot caller skips yield transfer and still returns ok"
+        "err u1304",
+        "only the pot itself can collect its sponsor reward (V5-01)"
       );
-      findings.push(
-        "sponsor-platform transfers STX into stackspot-sponsor then calls sim-pox-5.stake as tx-sender (not as-contract), so lock uses the caller wallet rather than the contract's received STX."
-      );
-      findings.push(
-        "init-admin: genesis top-level (update-contract-hash) allowlists hashes, but a later admin public call still succeeds — `initialized` does not block the first public invocation in this simnet (ADM-01)."
-      );
-
       // --- 10. Cross-contract ---
       const potInfo = simnet.callReadOnlyFn("stackspots", "get-pot-info", [selfA], admin);
       caseRow(
@@ -1665,14 +1519,13 @@ describe("QA + Clarity auditor — platform battery", () => {
       const lastTx = txLog[txLog.length - 1];
       if (firstTx && lastTx) {
         findings.push(
-          `Chain coverage: PoX cycle ${firstTx.poxCycle} burn ${firstTx.burnBlock} (burns ${firstTx.cycleStartBurn}–${firstTx.cycleEndBurn}) → cycle ${lastTx.poxCycle} burn ${lastTx.burnBlock} (burns ${lastTx.cycleStartBurn}–${lastTx.cycleEndBurn}). Cycle length is ${CYCLE_LENGTH} burn blocks. Jackpot/crowd-fund stake ${STAKE_CYCLES} cycle; sequential pot-b stakes ${SEQ_STAKE_CYCLES} cycles with ${SEQ_CLAIM_ROUNDS} claim rounds; platform sponsor stakes ${PLATFORM_SPONSOR_CYCLES} cycles.`
+          `Chain coverage: PoX cycle ${firstTx.poxCycle} burn ${firstTx.burnBlock} (burns ${firstTx.cycleStartBurn}–${firstTx.cycleEndBurn}) → cycle ${lastTx.poxCycle} burn ${lastTx.burnBlock} (burns ${lastTx.cycleStartBurn}–${lastTx.cycleEndBurn}). Cycle length is ${CYCLE_LENGTH} burn blocks. Jackpot/crowd-fund stake ${STAKE_CYCLES} cycle; sequential pot-b stakes ${SEQ_STAKE_CYCLES} cycles with ${SEQ_CLAIM_ROUNDS} claim; platform sponsor stakes ${PLATFORM_SPONSOR_CYCLES} cycles.`
         );
       }
 
       await flushReports();
-      const knownDefects = new Set(["ADM-01", "CTR-init-admin"]);
       const unexpected = matrix
-        .filter((r) => !r.pass && !knownDefects.has(r.id))
+        .filter((r) => !r.pass)
         .map((r) => `${r.id}: ${r.title} expected ${r.expected} got ${r.actual}`);
       expect(txLog.length).toBeGreaterThan(40);
       expect(unexpected, unexpected.join("\n")).toEqual([]);

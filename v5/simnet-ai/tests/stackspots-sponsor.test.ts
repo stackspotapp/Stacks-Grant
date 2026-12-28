@@ -59,7 +59,7 @@ describe("sponsor-platform stackspots log", () => {
     const { result, events } = simnet.callPublicFn(
       "stackspot-sponsor",
       "sponsor-platform",
-      [Cl.uint(40_000_000), Cl.uint(10), RULE_LIST],
+      [Cl.uint(40_000_000), Cl.uint(10), Cl.stringAscii("https://example.com/logo.png"), Cl.stringAscii("Example sponsor"), RULE_LIST],
       deployer
     );
     expect(result).toBeOk(Cl.bool(true));
@@ -70,16 +70,8 @@ describe("sponsor-platform stackspots log", () => {
   });
 
   it("binds sponsor tickets on pot init and logs them", () => {
-    const source = readFileSync(resolve("contracts/jackpot.clar"), "utf8")
-      .replaceAll(".stackspot-pots-trait.stackspot-pots-trait", `'${deployer}.stackspot-pots-trait.stackspot-pots-trait`)
-      .replaceAll(".stackspot-sponsor-trait.stackspot-sponsor-trait", `'${deployer}.stackspot-sponsor-trait.stackspot-sponsor-trait`)
-      .replaceAll(".stackspot-vrf", `'${deployer}.stackspot-vrf`)
-      .replaceAll(".stackspots", `'${deployer}.stackspots`)
-      .replaceAll(".sim-pox-5", `'${deployer}.sim-pox-5`)
-      .replaceAll(".fastpool", `'${deployer}.fastpool`)
-      .replaceAll(".sbtc-token", `'${deployer}.sbtc-token`)
-      .replace(/\n\(contract-call\? [^\n]+ log-pre-init PRE_INIT_LOG\)\s*$/, "\n");
-
+    // The source names its dependencies by full address, so any wallet can publish it unchanged
+    const source = readFileSync(resolve("contracts/jackpot.clar"), "utf8");
     const deployed = simnet.deployContract("jp-ticket", source, { clarityVersion: 7 }, wallet1);
     expect(deployed.result).not.toBeErr();
 
@@ -108,13 +100,11 @@ describe("sponsor-platform stackspots log", () => {
     );
     expect(result).toBeOk(Cl.bool(true));
 
-    const ticket = simnet.callReadOnlyFn(
-      `${wallet1}.jp-ticket`,
-      "get-platform-sponsor-ticket",
-      [sponsor],
-      wallet1
-    );
-    expect(ticket.result).toBeOk(Cl.some(Cl.uint(1)));
+    const ticket = simnet.getMapEntry(`${wallet1}.jp-ticket`, "platform-sponsor-tickets", sponsor);
+    expect(ticket).toBeSome(Cl.tuple({ ticket: Cl.uint(1), state: Cl.bool(true) }));
+    // The sponsor knows the pot by the same ticket
+    const bound = simnet.getMapEntry("stackspot-sponsor", "ticket-of-pot", self);
+    expect(bound).toBeSome(Cl.uint(1));
 
     const payload = JSON.stringify(events);
     expect(payload).toContain("73706f6e736f722d636f6e7472616374"); // "sponsor-contract"

@@ -21,7 +21,6 @@ import {
   CYCLE_LENGTH,
   ensureJoinWindow,
   mineUntilBurnHeight,
-  payoutPotFromFastpool,
   potPoolConfig,
   potRewardRelease,
   THRESHOLD_STAKE_USTX,
@@ -154,40 +153,9 @@ type PotRef = {
 const jackpotSrc = readFileSync(resolve("contracts/jackpot.clar"), "utf8");
 const sequentialSrc = readFileSync(resolve("contracts/sequential.clar"), "utf8");
 
-/** Rewrite `.name` deps so a non-deployer publisher still calls the core protocol. */
-function qualifyProtocolRefs(source: string, protocolDeployer: string): string {
-  const replacements: Array<[string, string]> = [
-    [".stackspot-pots-trait.stackspot-pots-trait", `'${protocolDeployer}.stackspot-pots-trait.stackspot-pots-trait`],
-    [".stackspot-sponsor-trait.stackspot-sponsor-trait", `'${protocolDeployer}.stackspot-sponsor-trait.stackspot-sponsor-trait`],
-    [".stackspot-vrf", `'${protocolDeployer}.stackspot-vrf`],
-    [".stackspots-trait.stackspots-trait", `'${protocolDeployer}.stackspots-trait.stackspots-trait`],
-    [".stackspots-vrf", `'${protocolDeployer}.stackspots-vrf`],
-    [".stackspots", `'${protocolDeployer}.stackspots`],
-    [".sim-pox-5", `'${protocolDeployer}.sim-pox-5`],
-    [".fastpool", `'${protocolDeployer}.fastpool`],
-    [".sbtc-token", `'${protocolDeployer}.sbtc-token`],
-  ];
-  let next = source;
-  for (const [i, [from]] of replacements.entries()) {
-    next = next.replaceAll(from, `__DEP_${i}__`);
-  }
-  for (const [i, [, to]] of replacements.entries()) {
-    next = next.replaceAll(`__DEP_${i}__`, to);
-  }
-  return next;
-}
-
-/**
- * Template pots call `log-pre-init` at deploy, which requires a registered NFT.
- * Copies are not registered yet, so drop that top-level call from the published source.
- */
-function stripDeployTimeLogPreInit(source: string): string {
-  return source.replace(/\n\(contract-call\? [^\n]+ log-pre-init PRE_INIT_LOG\)\s*$/, "\n");
-}
-
-function potSource(kind: "jackpot" | "sequential", protocolDeployer: string): string {
-  const raw = kind === "jackpot" ? jackpotSrc : sequentialSrc;
-  return stripDeployTimeLogPreInit(qualifyProtocolRefs(raw, protocolDeployer));
+/** The sources name their dependencies by full address, so every deployer publishes them unchanged. */
+function potSource(kind: "jackpot" | "sequential"): string {
+  return kind === "jackpot" ? jackpotSrc : sequentialSrc;
 }
 
 describe("StacksPotAccelerationProposal — parameter model", () => {
@@ -260,8 +228,8 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
     async () => {
       const accounts = simnet.getAccounts();
       const platform = accounts.get("deployer")!;
-      const jackpotQualified = potSource("jackpot", platform);
-      const sequentialQualified = potSource("sequential", platform);
+      const jackpotQualified = potSource("jackpot");
+      const sequentialQualified = potSource("sequential");
       let jackpotHashAllowed = false;
       let sequentialHashAllowed = false;
       const namedWallets = [
@@ -318,16 +286,11 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
       const ledger: TxRow[] = [];
       const reportPath = resolve("reports/StacksPotAccelerationProposal-tx-breakdown.xlsx");
 
+      const sbtcBalance = (address: string) =>
+        unwrapOkUint(simnet.callReadOnlyFn("sbtc-token", "get-balance", [Cl.principal(address)], platform).result);
       const potBalances = (pot: PotRef) => {
         const stx = stxBalance(pot.id);
-        const btc = unwrapOkUint(
-          simnet.callReadOnlyFn(
-            "sbtc-token",
-            "get-balance",
-            [Cl.contractPrincipal(pot.address, pot.name)],
-            pot.address
-          ).result
-        );
+        const btc = sbtcBalance(pot.id);
         return { stx: formatStx(stx), btc: formatBtc(btc) };
       };
 
@@ -455,19 +418,15 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
           expect(isOk(init.result), failMsg(`init ${pot.name}`, init.result)).toBe(true);
           activateTxs += 1;
 
-          const potType = simnet.callReadOnlyFn(pot.id, "get-pot-type", [], pot.address);
-          expect(potType.result).toBeOk(Cl.stringAscii(pot.tier.type));
-          const minAmount = simnet.callReadOnlyFn(pot.id, "get-pot-min-amount", [], pot.address);
-          expect(minAmount.result).toBeOk(Cl.uint(ustx(pot.tier.entryMinStx)));
-          const maxParts = simnet.callReadOnlyFn(pot.id, "get-pot-max-participants", [], pot.address);
-          expect(maxParts.result).toBeOk(Cl.uint(pot.tier.minParticipants));
+          expect(simnet.getDataVar(pot.id, "pot-min-amount")).toBeUint(ustx(pot.tier.entryMinStx));
+          expect(simnet.getDataVar(pot.id, "pot-max-participants")).toBeUint(pot.tier.minParticipants);
 
           const sponsorBefore = stxBalance(sponsor);
           const sponsorSnap = potBalances(pot);
           const boost = simnet.callPublicFn(
             pot.id,
             "join-pot-as-sponsor",
-            [Cl.uint(ustx(pot.tier.boostPerPotStx)), Cl.principal(sponsor)],
+            [Cl.uint(ustx(pot.tier.boostPerPotStx))],
             sponsor
           );
           expect(isOk(boost.result), failMsg(`sponsor ${pot.name}`, boost.result)).toBe(true);
@@ -502,12 +461,8 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
             );
           }
 
-          const value = simnet.callReadOnlyFn(pot.id, "get-pot-value", [], pot.address);
-          expect(value.result).toBeOk(
-            Cl.uint(ustx(pot.tier.potTargetStx + pot.tier.boostPerPotStx))
-          );
-          const last = simnet.callReadOnlyFn(pot.id, "get-last-participant", [], pot.address);
-          expect(last.result).toBeOk(Cl.uint(pot.tier.minParticipants));
+          expect(stxBalance(pot.id)).toBe(BigInt(ustx(pot.tier.potTargetStx + pot.tier.boostPerPotStx)));
+          expect(simnet.getDataVar(pot.id, "last-pot-participant")).toBeUint(pot.tier.minParticipants);
 
           const startWindows = potPoolConfig(pot.id, pot.address);
           expect(
@@ -515,8 +470,7 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
             `start ${pot.name} must be before join-end ${startWindows.joinEnd}`
           ).toBeLessThan(startWindows.joinEnd);
 
-          const startFn =
-            pot.tier.type === "jackpot" ? "start-stackspot-jackpot" : "start-stackspot-sequential-pot";
+          const startFn = "start-pot";
           const startSnap = potBalances(pot);
           const started = simnet.callPublicFn(
             pot.id,
@@ -554,7 +508,23 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
         mineUntilBurnHeight(platform, claimReleaseHeight(startPox), thresholdStakers);
         expect(currentPoxCycle(platform), "jackpot claim must be PoX cycle start+2").toBe(claimPox);
 
-        const claimAtRewardWindow = (pot: PotRef, round: number | "" = "") => {
+        /** After its only claim a pot has ended, is empty, and every winner was paid. */
+        const expectPotPaidOut = (pot: PotRef) => {
+          expect(stxBalance(pot.id), `${pot.name}: STX left in the pot`).toBe(0n);
+          expect(sbtcBalance(pot.id), `${pot.name}: sats left in the pot`).toBeLessThan(BigInt(pot.tier.minParticipants));
+          expect(simnet.getDataVar(pot.id, "pot-session-ended"), `${pot.name}: session ended`).toBeBool(true);
+          if (pot.tier.type === "sequential") {
+            for (let i = 0; i < pot.tier.minParticipants; i += 1) {
+              expect(simnet.getMapEntry(pot.id, "reward-cycles", Cl.uint(i)), `${pot.name}: winner ${i}`).toBeSome(
+                Cl.tuple({ "winner-id": Cl.uint(i), cycle: Cl.uint(startPox + 1 + i), claimed: Cl.bool(true) })
+              );
+            }
+          } else {
+            expect(simnet.getDataVar(pot.id, "winners-values"), `${pot.name}: winner was drawn`).not.toBeNone();
+          }
+        };
+
+        const claimAtRewardWindow = (pot: PotRef) => {
           const release = potRewardRelease(pot.id, pot.address);
           if (simnet.burnBlockHeight <= release) {
             mineUntilBurnHeight(platform, release, thresholdStakers);
@@ -566,7 +536,6 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
           if (pot.tier.type === "jackpot") {
             expect(currentPoxCycle(platform)).toBe(claimPox);
           }
-          payoutPotFromFastpool(platform, pot.id, pot.address);
           const claimSnap = potBalances(pot);
           const claimed = simnet.callPublicFn(
             pot.id,
@@ -574,8 +543,8 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
             [Cl.contractPrincipal(pot.address, pot.name), Cl.list([])],
             participants[0]
           );
-          const label = round === "" ? `claim ${pot.name}` : `claim ${pot.name} #${round}`;
-          expect(isOk(claimed.result), failMsg(label, claimed.result)).toBe(true);
+          expect(isOk(claimed.result), failMsg(`claim ${pot.name}`, claimed.result)).toBe(true);
+          expectPotPaidOut(pot);
           record(
             pot,
             "claim-pot-reward",
@@ -595,10 +564,8 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
         }
 
         for (const pot of sequentials) {
-          const rounds = pot.tier.minParticipants;
-          for (let round = 0; round < rounds; round += 1) {
-            claimAtRewardWindow(pot, round);
-          }
+          // After the last cycle one claim pays every winner
+          claimAtRewardWindow(pot);
           closeTxs += 1;
         }
 
@@ -620,14 +587,8 @@ describe("StacksPotAccelerationProposal — 10-cycle campaign", () => {
       const byFn = (fn: string) => ledger.filter((r) => r.functionName === fn && r.result === "ok");
       expect(byFn("join-pot")).toHaveLength(PROGRAM.joinTxs);
       expect(byFn("join-pot-as-sponsor")).toHaveLength(TOTAL_POTS);
-      expect(
-        byFn("start-stackspot-jackpot").length + byFn("start-stackspot-sequential-pot").length
-      ).toBe(TOTAL_POTS);
-      expect(byFn("claim-pot-reward")).toHaveLength(
-        TIER_A.potsPerCycle * PROGRAM_CYCLES +
-          TIER_B.potsPerCycle * PROGRAM_CYCLES +
-          TIER_C.minParticipants * TIER_C.potsPerCycle * PROGRAM_CYCLES
-      );
+      expect(byFn("start-pot")).toHaveLength(TOTAL_POTS);
+      expect(byFn("claim-pot-reward")).toHaveLength(TOTAL_POTS);
       expect(ledger.every((r) => r.cycle >= 1 && r.cycle <= PROGRAM_CYCLES)).toBe(true);
       expect(ledger.every((r) => r.month === Math.ceil(r.cycle / 2))).toBe(true);
       } finally {
