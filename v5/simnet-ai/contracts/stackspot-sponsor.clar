@@ -137,7 +137,7 @@
         (owner-check_ (asserts! (is-eq (nft-get-owner? pot-ticket ticket-id) (some pot)) err-not-token-owner))
         (ticket-check_ (asserts! (is-eq (map-get? ticket-of-pot pot) (some ticket-id)) err-not-token-owner))
         (rewards-cycle (get-reward-cycles))
-        (pulled-rewards (try! (fold pull-pool-reward rewards-cycle (ok {success: true, reward: u0, fee: u0}))))
+        (pulled-rewards (try! (pull-pool-rewards rewards-cycle)))
         (sbtc-yield (unwrap-panic (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.sbtc-token get-balance current-contract)))
         (is-locked (> (get locked (stx-account current-contract)) u0))
         (memo (to-consensus-buff? "claim-sponsor-reward"))
@@ -358,7 +358,7 @@
   ;; Crystallize Fastpool signer rewards, settle this staker share, then pay sBTC here.
   ;; sim-pox-5.claim-rewards is signer-only (Fastpool). This contract must call fastpool.claim-rewards.
   ;; fastpool.payout requires pending from settle-staker-rewards; payout alone is err u1016.
-  (define-private (pull-pool-reward (reward-cycle uint) (res (response {success: bool, reward: uint, fee: uint} uint)))
+  (define-private (settle-pool-reward (reward-cycle uint) (res (response {success: bool, reward: uint, fee: uint} uint)))
     (let
       (
         (prior (try! res))
@@ -374,26 +374,34 @@
           (staker-earned (get earned pot-earned))
           (fee (get fees pot-earned))
         )
-        (if (and (> staker-earned u0) (is-ok (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool settle-staker-rewards current-contract reward-cycle none)))
-          (begin
-            (try! (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool payout current-contract))
-            (ok {success: true, reward: (+ (get reward prior) staker-earned), fee: (+ (get fee prior) fee)})
-          )
-          (ok {success: true, reward: (get reward prior), fee: (+ (get fee prior) fee)})
-        )
+        (and (> staker-earned u0) (is-ok (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool settle-staker-rewards current-contract reward-cycle none)))
+        (ok {success: true, reward: (get reward prior), fee: (+ (get fee prior) fee)})
       )
     )
   )
 
-  ;; ================================
+  ;; Settle all cycles, then collect everything Fastpool owes this contract. Anyone can settle a cycle
+  ;; without paying it out, so pending rewards are collected in any case (V5-13).
+  (define-private (pull-pool-rewards (cycles (list 100 uint)))
+    (let (
+        (settled (try! (fold settle-pool-reward cycles (ok {success: true, reward: u0, fee: u0}))))
+        (pending (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool get-pending-payout current-contract))
+      )
+      (and (> pending u0) (> (get amount (try! (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.fastpool payout current-contract))) u0))
+      (ok (merge settled {reward: pending}))
+    )
+  )
+
+;; ================================
 
 ;; rules check functions
   ;; rule-0: checkes if pot balance meets the required amount for sponsore rewards
-  (define-private (check-rule-0 (pot-contract <stackspot-pots-trait>)) (and (>= (stx-get-balance (contract-of pot-contract)) (default-to u0 (get required (get-rule u0)))) (default-to false (get state (get-rule u0)))))
+  ;; pot-value is the staked amount. The pot's own STX balance is 0 while the STX is locked and after it was returned (V5-14)
+  (define-private (check-rule-0 (pot-contract <stackspot-pots-trait>)) (and (>= (get pot-value (unwrap! (contract-call? pot-contract get-pot-details) false)) (default-to u0 (get required (get-rule u0)))) (default-to false (get state (get-rule u0)))))
   ;; rule-1: checkes if pot participants meets the required number for sponsore rewards
-  (define-private (check-rule-1 (pot-contract <stackspot-pots-trait>)) (and (>= (get pot-participants-count (unwrap! (contract-call? pot-contract get-pot-details) false)) (default-to u0 (get required (get-rule u0)))) (default-to false (get state (get-rule u0)))))
+  (define-private (check-rule-1 (pot-contract <stackspot-pots-trait>)) (and (>= (get pot-participants-count (unwrap! (contract-call? pot-contract get-pot-details) false)) (default-to u0 (get required (get-rule u1)))) (default-to false (get state (get-rule u1)))))
   ;; rule-2: checkes if pot started before the required time window for sponsore rewards
-  (define-private (check-rule-2 (pot-contract <stackspot-pots-trait>)) (and (<= (get pot-lock-burn-height (unwrap! (contract-call? pot-contract get-pot-details) false)) (default-to u0 (get required (get-rule u0)))) (default-to false (get state (get-rule u0)))))
+  (define-private (check-rule-2 (pot-contract <stackspot-pots-trait>)) (and (<= (get pot-lock-burn-height (unwrap! (contract-call? pot-contract get-pot-details) false)) (default-to u0 (get required (get-rule u2)))) (default-to false (get state (get-rule u2)))))
 ;; ================================
 
 ;; read only functions

@@ -33,15 +33,17 @@ Defaults: `--seed=4 --runs=5 --actions=60`, about 10 seconds. A run is reported 
 
 Contrast: running the same campaign with the pre-fix `stackspot-sponsor.clar` (`git show 84223fd:v5/simnet-ai/contracts/stackspot-sponsor.clar`) fails at step 23. The sponsor sent 600 sats to the honest pot, more than its 300-sat score.
 
-## Evidence for open findings: `npm run fuzz:findings` (expected to fail)
+## Properties for V5-02, V5-03 and V5-05: `npm run fuzz:findings`
 
-| Finding | Check | How it fails today |
+These failed before the fixes and must pass now; the table shows the old failures.
+
+| Finding | Check | How it failed before the fix |
 |---|---|---|
 | V5-02 | `stackspot-vrf` `test-random-uint-ignores-sender` | The random value differs between the caller and the contract as `tx-sender` (`err u9000`) |
 | V5-03 | pots: `invariant-started-pot-never-cancelled` | Campaign `--strict`, seed 4: a started pot is cancelled at step 3 |
 | V5-05 | pots: `invariant-unjoined-pot-never-cancelled` | `rv . crowd-fund invariant --seed=7`: `init-pot`, then a non-participant's `cancel-pot` returns `(ok true)` |
 
-`.rendezvous-regressions/` holds the saved counterexamples (crowd-fund, sequential, stackspot-vrf). `rv ... --regr` keeps failing until the pots and the VRF are fixed.
+`.rendezvous-regressions/` holds the saved counterexamples (crowd-fund, sequential, stackspot-vrf). `rv ... --regr` replays them.
 
 ## Limits
 

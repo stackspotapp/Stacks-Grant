@@ -327,16 +327,6 @@ export function payoutFastpoolToStaker(platform: string, staker: string, rewardC
   emitCall(platform, "fastpool", "claim-staker-rewards", platform, "platform", stakerClaim.result);
 }
 
-export function payoutPotFromFastpool(platform: string, potId: string, sender: string): void {
-  const meta = simnet.callReadOnlyFn(potId, "get-staking-meta", [], sender);
-  const data = tupleFromCv(meta.result);
-  const next = Number(uintFromCv(data["next-reward-cycle"]));
-  const first = Number(uintFromCv(data["first-reward-cycle"]));
-  const n = Number(uintFromCv(data["staked-cycles"]));
-  const cycle = n <= 1 ? next || first : next;
-  payoutFastpoolToStaker(platform, potId, cycle);
-}
-
 export function ensureNotPreparePhase(platform: string): void {
   const cycle = Number(
     uintFromCv(simnet.callReadOnlyFn("sim-pox-5", "current-pox-reward-cycle", [], platform).result)

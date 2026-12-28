@@ -162,8 +162,25 @@
 ;; -------------------------Admin Ends------------------------------------------
 
 ;; Read only functions
+  ;; Admin rights count only when the admin calls directly or through a contract they published
+  ;; themselves (init-admin, their own pots). Any other contract the admin calls could otherwise use
+  ;; their rights (V5-04).
   (define-read-only (is-admin)
-    (default-to false (map-get? admins tx-sender))
+    (and
+      (default-to false (map-get? admins tx-sender))
+      (or
+        (is-eq contract-caller tx-sender)
+        (is-eq (get-publisher contract-caller) (some tx-sender))
+      )
+    )
+  )
+
+  ;; Standard principal that published a contract
+  (define-read-only (get-publisher (contract principal))
+    (match (principal-destruct? contract)
+      parts (match (principal-construct? (get version parts) (get hash-bytes parts)) publisher (some publisher) construct-error_ none)
+      destruct-error_ none
+    )
   )
 
   (define-read-only (can-deploy-pot)
@@ -253,6 +270,7 @@
         (asserts! (is-eq tx-sender owner) ERR_UNAUTHORIZED)
         (asserts! (> (len contract-hash) u0) ERR_INVALID_ARGUMENT_VALUE)
         (asserts! (is-eq (contract-of contract) contract-caller) ERR_UNAUTHORIZED)
+        (asserts! (is-eq contract-address contract-caller) ERR_UNAUTHORIZED) ;; A contract can only register itself (V5-09)
 
         (try! (mint contract-address))        
 

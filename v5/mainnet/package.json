@@ -5,7 +5,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "verify-deployer": "node scripts/verify-deployer.mjs"
+    "verify-deployer": "node scripts/verify-deployer.mjs",
+    "verify-templates": "node scripts/verify-templates.mjs"
   },
   "license": "ISC",
   "dependencies": {
