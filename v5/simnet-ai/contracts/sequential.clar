@@ -951,6 +951,7 @@
           (total-participants-delegations (- total-delgations (var-get sponsor-amount)))
           (is-locked (> (get locked (stx-account current-contract)) u0))
         )
+        (asserts! (var-get initiated) err_not_initiated) ;; Ensures the pot is initialized
         (asserts! (is-none (var-get lock-burn-height)) err_too_early)
         (asserts! (not is-locked) err_too_early)
         (match (var-get first-user-joined)
@@ -1004,7 +1005,9 @@
             })))
           )
           (print payload)
-          (try! (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspots log-cancel-pot payload))
+          ;; The registry rejects the log once this pot's code is no longer approved. That must not keep
+          ;; the STX here: such a pot cannot start either, so cancelling is the only way out (V5-23).
+          (is-ok (contract-call? 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.stackspots log-cancel-pot payload))
         )
 
         ;; Execution complete

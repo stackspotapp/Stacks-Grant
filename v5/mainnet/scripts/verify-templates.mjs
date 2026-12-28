@@ -52,6 +52,11 @@ export function checkTemplates(root) {
     const path = plan.match(new RegExp(`contract-name: ${name}\\n(?:(?!- transaction-type)[^\\n]*\\n)*?\\s*path: (\\S+)`))?.[1];
     if (path !== `published/${name}.clar`) problems.push(`the deployment plan publishes ${name} from ${path ?? "nowhere"}, expected published/${name}.clar`);
   }
+
+  // A set published by two accounts would mix registries: the templates name DEPLOYER's contracts
+  const senders = [...plan.matchAll(/expected-sender: (\S+)/g)].map(([, sender]) => sender);
+  const others = [...new Set(senders.filter((sender) => sender !== DEPLOYER))];
+  if (!senders.length || others.length) problems.push(`the deployment plan publishes from ${others.join(", ") || "nowhere"}, expected ${DEPLOYER}`);
   return { hashes, problems };
 }
 

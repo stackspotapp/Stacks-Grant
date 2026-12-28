@@ -12,9 +12,9 @@
 ;; published it. So only sources that name all contracts with full addresses may be approved: with
 ;; `.stackspots`, a copy would use the contracts of its own publisher (V5-18).
 ;; `npm run verify-templates` prints the values and checks the files.
-(define-constant CROWD_FUND_HASH 0xf2449d340e4210f118dcbc31b7db5f8d05005c7c342ca75bc4ef6aecadd3d063)
-(define-constant JACKPOT_HASH 0x98b3dc16f23733e35bf43f05b728116b3cbc7226804dd348b90abc76260155ff)
-(define-constant SEQUENTIAL_HASH 0x85233e73d654a5f86d3b91eff9d7ec670802d590c74fc6f98345fcf3a41a2694)
+(define-constant CROWD_FUND_HASH 0xd8ba85a7ce8e95cf118e3584d7881fff0725544c7efd2e2ccd6900a7038126ab)
+(define-constant JACKPOT_HASH 0x23fefb30e08b912b017bd6454be6608238fdb923e288a53bcf409e1442ae5cb2)
+(define-constant SEQUENTIAL_HASH 0xebb8302d687a4a15e542844a1e18ba2409790a91ffa49820878de8cc861fb6db)
 (define-constant STACKSPOT_SPONSOR_HASH 0x4f2e1b13cf5840ff0fc14bf687a6aa7f5b1813858588163525d5281fe5ec1efe)
 
 (define-data-var initialized bool false)
