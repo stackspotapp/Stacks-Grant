@@ -1,5 +1,5 @@
 /**
- * Regression tests for the v5 pot findings V5-02, V5-04, V5-06, V5-08, V5-09, V5-12 to V5-15 and V5-19 to V5-22.
+ * Regression tests for the v5 pot findings V5-02, V5-04, V5-06, V5-08, V5-09, V5-12 to V5-15 and V5-19 to V5-23.
  * V5-18 (template hashes) is in template-hashes.test.ts.
  * Each test replays the attack or failure and asserts who ends up with the STX and sBTC.
  * Pots run with the STX lock model (tests/lock-model.ts), because simnet does not lock staked STX.
@@ -17,7 +17,7 @@ const KINDS: Kind[] = ["jackpot", "crowd-fund", "sequential"];
 const STX = 1_000_000;
 const STAKE = 100 * STX;
 const CYCLE = 2_100;
-const ERR = { unauthorized: 1101, notAllowlisted: 1110, invalidArgument: 1203, insufficientReward: 1303, winnerNotSet: 1305, claimNotReached: 1402, tooEarly: 1408, sessionEnded: 1411, sponsorsMissing: 1414, sponsorNotAllowed: 1415 };
+const ERR = { unauthorized: 1101, notAllowlisted: 1110, invalidArgument: 1203, insufficientReward: 1303, winnerNotSet: 1305, cancelled: 1404, claimNotReached: 1402, tooEarly: 1408, notInitiated: 1410, sessionEnded: 1411, sponsorsMissing: 1414, sponsorNotAllowed: 1415 };
 
 const accounts = simnet.getAccounts();
 const wallet = (n: number) => accounts.get(`wallet_${n}`)!;
@@ -602,6 +602,38 @@ describe("V5-22 sponsor rewards that arrive after the last claim are paid out", 
     pot.donateSbtc(1);
     expect(pot.claim()).toBeOk(Cl.bool(true));
     expect(Math.min(...received())).toBeGreaterThan(0);
+  });
+});
+
+describe("V5-23 a pot that has not started can be cancelled without its approval", () => {
+  it.each(KINDS)("%s: returns all STX after the approval was removed", (kind) => {
+    const pot = new Pot(kind);
+    must(pot.init().result, "init-pot");
+    const before = [alice, sponsorWallet].map(stxOf);
+    must(call(pot.id, "join-pot", [Cl.uint(STAKE)], alice), "join-pot");
+    must(call(pot.id, "join-pot-as-sponsor", [Cl.uint(50 * STX)], sponsorWallet), "join as sponsor");
+    pot.allow(false);
+    const cancel = (sender = anyone) => call(pot.id, "cancel-pot", [pot.cv], sender);
+    expect(cancel()).toBeErr(Cl.uint(ERR.tooEarly)); // the waiting time still applies
+
+    simnet.mineEmptyBurnBlocks(CYCLE + 100);
+    expect(cancel()).toBeOk(Cl.bool(true));
+    expect([alice, sponsorWallet].map(stxOf)).toEqual(before);
+    expect(stxOf(pot.id)).toBe(0);
+    expect(simnet.getDataVar(pot.id, "pot-cancelled")).toBeBool(true);
+    expect(call(pot.id, "join-pot", [Cl.uint(STAKE)], bob)).toBeErr(Cl.uint(ERR.cancelled));
+  });
+
+  it.each(KINDS)("%s: an approved pot still reports its cancellation to the registry", (kind) => {
+    const pot = new Pot(kind);
+    expect(call(pot.id, "cancel-pot", [pot.cv], owner)).toBeErr(Cl.uint(ERR.notInitiated)); // before init-pot
+    must(pot.init().result, "init-pot");
+    must(call(pot.id, "join-pot", [Cl.uint(STAKE)], alice), "join-pot");
+    simnet.mineEmptyBurnBlocks(CYCLE + 100);
+    const { result, events } = simnet.callPublicFn(pot.id, "cancel-pot", [pot.cv], anyone);
+    expect(result).toBeOk(Cl.bool(true));
+    const printedBy = events.filter((event) => event.event === "print_event").map((event) => (event.data as any).contract_identifier);
+    expect(printedBy).toEqual([pot.id, `${deployer}.stackspots`]);
   });
 });
 

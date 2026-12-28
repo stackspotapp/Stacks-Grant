@@ -49,6 +49,7 @@ describe("mainnet deployment files", () => {
     ["the plan publishes a source without addresses", "deployments/default.mainnet-plan.yaml", "published/jackpot.clar", "contracts/jackpot.clar", 1],
     ["a published source uses a name without an address", "published/sequential.clar", `'${DEPLOYER}.stackspots`, ".stackspots", 3],
     ["a source changed after its hash was set", "published/crowd-fund.clar", "u5) u100", "u6) u100", 2],
+    ["one contract is published by another account", "deployments/default.mainnet-plan.yaml", `expected-sender: ${DEPLOYER}`, "expected-sender: SP000000000000000000002Q6VF78", 1],
     ["contracts/ and published/ differ", "contracts/stackspot-sponsor.clar", "(define-constant", "(define-constant  ", 1],
   ])("reports when %s", (_label, path, from, to, problems) => {
     change(path, from, to);
